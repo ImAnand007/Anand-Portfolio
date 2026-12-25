@@ -13,7 +13,7 @@ if (location.protocol === 'file:') {
 } else {
   retry.addEventListener('click', () => location.reload());
   const timeout = setTimeout(() => {
-    showStartupError('The studio is taking longer than expected. Reload to try again.');
+    showStartupError('Still waiting for the studio controls. Check your connection to the server.');
   }, 12000);
 
   startup.addEventListener('studio-started', ({ detail }) => {

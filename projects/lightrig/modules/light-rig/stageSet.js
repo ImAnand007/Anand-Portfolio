@@ -22,7 +22,7 @@ function stroke(ctx, points, color, width) {
 // sit in the upper wall and along the kick plate, clear of the portrait.
 function wallFinish(ctx, width, height) {
   const wash = ctx.createLinearGradient(0, 0, 0, height);
-  for (const [t, color] of [[0,'#17222e'], [.27,'#293d4d'], [.59,'#253240'], [.83,'#1a2530'], [1,'#141c24']]) {
+  for (const [t, color] of [[0,'#121d29'], [.34,'#24394a'], [.58,'#1a2736'], [.85,'#141e2a'], [1,'#0f1922']]) {
     wash.addColorStop(t, color);
   }
   ctx.fillStyle = wash;
@@ -36,20 +36,25 @@ function wallFinish(ctx, width, height) {
     ctx.translate(4, 0);
     stroke(ctx, seam, '#3a4952', 2);
     ctx.translate(-4, 0);
-    stroke(ctx, [[0,82],[62,82],[86,106],[384,106]], '#12212d', 7);
-    stroke(ctx, [[35,384],[62,357],[330,357],[356,331],[384,331]], '#14232c', 3);
-    const strip = [[73,82],[97,106],[i % 2 ? 290 : 360,106]];
-    ctx.shadowColor = '#4294a1';
-    ctx.shadowBlur = 16;
-    stroke(ctx, strip, '#42717e', 6);
+    stroke(ctx, [[27,158],[71,158],[99,186],[384,186]], '#0c1823', 9);
+    stroke(ctx, [[36,336],[59,313],[329,313],[355,287],[384,287]], '#101b27', 3);
+    const strip = [[76,158],[104,186],[i % 2 ? 290 : 364,186]];
+    ctx.shadowColor = '#47d4e0';
+    ctx.shadowBlur = 22;
+    stroke(ctx, strip, '#4eabb5', 5);
+    stroke(ctx, [[27,203],[27,282]], '#387888', 5);
     ctx.shadowBlur = 0;
-    stroke(ctx, strip, '#83bdc6', 2.6);
+    stroke(ctx, strip, '#a2e4e8', 2.5);
+    stroke(ctx, [[27,203],[27,282]], '#76bec8', 2);
     for (let vent = 0; vent < 9; vent++) {
       const x = 63 + vent * 7;
-      stroke(ctx, [[x,370],[x-5,378]], '#0e1a23', 3);
+      stroke(ctx, [[x,326],[x-5,334]], '#0e1a23', 3);
     }
-    stroke(ctx, [[0,417],[384,417]], '#101c25', 13);
-    stroke(ctx, [[15,415],[365,415]], i % 2 ? '#426473' : '#567e87', 2.5);
+    // Keep a clear portrait backdrop between the illuminated side panels.
+    if (i !== 2) {
+      stroke(ctx, [[0,475],[384,475]], '#09151f', 13);
+      stroke(ctx, [[15,473],[365,473]], i % 2 ? '#487d89' : '#60a1a7', 2.5);
+    }
     ctx.restore();
   }
 }
@@ -70,7 +75,7 @@ function chamber() {
     for (let i = 0; i <= segments; i++) {
       const u = i / segments, a = (u - .5) * Math.PI * 2;
       v.push(12 * r * Math.sin(a), y, 6 - 11 * r * Math.cos(a));
-      uv.push(u + .021, Math.max(0, y / 6.4));
+      uv.push(u + .032, Math.max(0, y / 6.4));
       if (!j || !i) continue;
       const d = j * (segments + 1) + i, b = d - (segments + 1);
       indices.push(b-1, b, d, b-1, d, d-1);
@@ -114,7 +119,7 @@ function deckFinish(ctx, width, height) {
     ctx.rotate(a);
     stroke(ctx, [[2.68,0],[major ? 2.81 : 2.735,0]], major ? '#68828b' : '#475963', major ? .028 : .018);
     ctx.restore();
-    if (major) arc(1.55, a + .07, a + .29, '#53818a', .028);
+    if (major) arc(1.55, a + .07, a + .29, '#599da3', .028);
   }
 }
 

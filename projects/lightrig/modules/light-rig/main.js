@@ -303,20 +303,32 @@ function reportStartup(message = '') {
   $('startup').dispatchEvent(new CustomEvent('studio-started', { detail: message }));
 }
 
+let bustAttempt = 0;
+async function loadSubject() {
+  const attempt = ++bustAttempt;
+  const notice = $('subject-status');
+  notice.hidden = true;
+  const showRetry = () => {
+    if (attempt === bustAttempt) notice.hidden = false;
+  };
+  const timer = setTimeout(showRetry, 6000);
+  try {
+    await studio.loadBust(attempt);
+    if (attempt === bustAttempt) notice.hidden = true;
+  } catch (error) {
+    console.warn('Could not load the marble bust', error);
+    showRetry();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 try {
   studio = new StudioScene($('view'), {
     onSelect: select,
     onMove: () => change(() => {}),
     onCommit: commit,
     onOrbit: () => press($('views'), 'view', ''),
-    onReady: error => {
-      if (error) reportStartup(error.message);
-      else {
-        for (const b of dialog.querySelectorAll('[data-export=sheet], [data-export=png]')) b.disabled = false;
-        reportStartup();
-        focusView.hidden = false;
-      }
-    },
   });
 } catch (error) {
   console.error(error);
@@ -327,3 +339,10 @@ press($('views'), 'view', view);
 render();
 $('reset').disabled = false;
 $('open-export').disabled = false;
+if (studio) {
+  for (const b of dialog.querySelectorAll('[data-export=sheet], [data-export=png]')) b.disabled = false;
+  focusView.hidden = false;
+  reportStartup();
+  $('retry-subject').addEventListener('click', loadSubject);
+  loadSubject();
+}

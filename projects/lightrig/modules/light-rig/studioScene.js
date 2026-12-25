@@ -16,9 +16,9 @@ const views = {
 };
 
 export class StudioScene {
-  constructor(canvas, { onSelect, onMove, onCommit, onReady, onOrbit }) {
+  constructor(canvas, { onSelect, onMove, onCommit, onOrbit }) {
     this.canvas = canvas;
-    this.events = { onSelect, onMove, onCommit, onReady };
+    this.events = { onSelect, onMove, onCommit };
     this.renderer = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -33,6 +33,7 @@ export class StudioScene {
     this.controls.addEventListener('change', () => this.dirty = true);
     this.controls.addEventListener('start', () => {
       this.flight = null;
+      this.activeView = null;
       onOrbit();
     });
     this.mode = 'rgb';
@@ -52,16 +53,55 @@ export class StudioScene {
     this.scene.add(this.subject);
     this.ambient = new THREE.HemisphereLight(0xdfe7ff, 0x77706a, 0);
     this.scene.add(this.ambient);
-    new GLTFLoader().load(new URL('../../assets/bust/marble_bust_01_2k.gltf', import.meta.url).href, ({ scene }) => {
-      const size = new THREE.Box3().setFromObject(scene).getSize(new THREE.Vector3());
-      scene.scale.setScalar(.9 / size.y);
-      const box = new THREE.Box3().setFromObject(scene), center = box.getCenter(new THREE.Vector3());
-      scene.position.add(new THREE.Vector3(-center.x, .9 - box.min.y, -center.z));
-      scene.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
-      this.subject.add(scene);
-      this.dirty = true;
-      this.events.onReady();
-    }, undefined, () => this.events.onReady(new Error('The bust model could not be loaded.')));
+    // The studio always has a surface to light, even when the model is offline.
+    this.sphere = new THREE.Mesh(new THREE.SphereGeometry(.36, 64, 40),
+      new THREE.MeshStandardMaterial({ color: 0xd5d4d1, roughness: .37 }));
+    this.sphere.position.y = 1.26;
+    this.sphere.castShadow = this.sphere.receiveShadow = true;
+    this.subject.add(this.sphere);
+  }
+
+  async loadBust(attempt) {
+    const manager = new THREE.LoadingManager();
+    this.bustRequest = manager;
+    // Three shares pending requests by URL. A retry must be able to overtake a stalled one.
+    if (attempt > 1) manager.setURLModifier(url => url + '?retry=' + attempt);
+    // Give the mesh neutral maps immediately. Each full-resolution image can then
+    // arrive independently, without holding up the mesh or the other textures.
+    manager.addHandler(/\.jpg$/i, {
+      load: (url, ready) => {
+        const pixel = document.createElement('canvas');
+        pixel.width = pixel.height = 1;
+        const ctx = pixel.getContext('2d');
+        ctx.fillStyle = url.includes('_nor_') ? '#8080ff' : url.includes('_diff_') ? '#d5d4d1' : '#ffffff';
+        ctx.fillRect(0, 0, 1, 1);
+        const texture = new THREE.CanvasTexture(pixel);
+        ready(texture);
+        const image = new Image();
+        image.onload = () => {
+          if (this.bustRequest !== manager) return;
+          texture.dispose(); // Release the 1px GPU allocation before changing dimensions.
+          texture.image = image;
+          texture.needsUpdate = true;
+          this.dirty = true;
+        };
+        image.src = manager.resolveURL(url);
+      },
+    });
+    const url = new URL('../../assets/bust/marble_bust_01_2k.gltf', import.meta.url);
+    const { scene } = await new GLTFLoader(manager).loadAsync(url.href);
+    if (this.bustRequest !== manager) return;
+    const size = new THREE.Box3().setFromObject(scene).getSize(new THREE.Vector3());
+    if (!Number.isFinite(size.y) || size.y <= 0) throw new Error('Empty bust geometry');
+    scene.scale.setScalar(.9 / size.y);
+    const box = new THREE.Box3().setFromObject(scene), center = box.getCenter(new THREE.Vector3());
+    scene.position.add(new THREE.Vector3(-center.x, .9 - box.min.y, -center.z));
+    scene.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+    this.subject.remove(this.sphere);
+    this.sphere.geometry.dispose();
+    this.sphere.material.dispose();
+    this.subject.add(scene);
+    this.dirty = true;
   }
 
   buildLights() {
@@ -119,14 +159,22 @@ export class StudioScene {
 
   setMode(mode) { this.mode = mode; this.dirty = true; }
   setGear(on) { this.gear = on; this.dirty = true; }
-  setSpin(on) { this.flight = null; this.controls.autoRotate = on; this.dirty = true; }
+  setSpin(on) {
+    this.flight = null;
+    if (on) this.activeView = null;
+    this.controls.autoRotate = on;
+    this.dirty = true;
+  }
 
   setView(name, animate = true) {
+    this.activeView = name;
     const [position, target] = views[name].map(v => new THREE.Vector3(...v));
     // Step back on narrow screens so the whole set stays in frame.
-    const fit = (name === 'front' ? .85 : 1.24) / this.camera.aspect;
+    const fit = (name === 'front' ? .85 : 1.28) * this.camera.zoom / this.camera.aspect;
     position.sub(target).multiplyScalar(Math.min(2, Math.max(1, fit))).add(target);
-    // Drain residual orbit damping before sampling the flight's starting pose.
+    // Discard orbit inertia without jumping ahead of the last visible pose.
+    const aim = this.controls.target.clone();
+    const eye = this.camera.position.clone();
     this.controls.enableDamping = false;
     this.controls.update();
     this.controls.enableDamping = true;
@@ -138,8 +186,9 @@ export class StudioScene {
       this.dirty = true;
       return;
     }
-    const aim = this.controls.target.clone();
-    const from = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(aim));
+    this.controls.target.copy(aim);
+    this.camera.position.copy(eye);
+    const from = new THREE.Spherical().setFromVector3(eye.sub(aim));
     const to = new THREE.Spherical().setFromVector3(position.sub(target));
     this.flight = { start: performance.now(), aim, target, from, to, turn: angleDelta(from.theta, to.theta, 2 * Math.PI) };
   }
@@ -213,8 +262,12 @@ export class StudioScene {
     if (!w || !h) return;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.setSize(w, h, false);
+    const aspectChanged = this.camera.aspect !== w / h;
     this.camera.aspect = w / h;
+    // Once the camera reaches the back wall, fit tall screens with the lens.
+    this.camera.zoom = Math.min(1, this.camera.aspect / .64);
     this.camera.updateProjectionMatrix();
+    if (aspectChanged && this.activeView) this.setView(this.activeView, Boolean(this.flight));
     this.draw();
   }
 

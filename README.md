@@ -10,7 +10,7 @@ I study electronics and communication engineering at Haldia Institute of Technol
 
 [Take the lamp](https://imanand007.github.io/Anand-Portfolio/#room) and move it inside the room. Aim at the gold sensor to switch off the lights. Hold still for a couple of seconds to stop the fan. The lamp returns to its holder when you leave.
 
-To inspect the ESP32, choose **Expand**, drag to rotate it or use the arrow keys. Select **Back** to see the underside, or zoom in on the antenna, module and USB port.
+To inspect the ESP32, choose **Expand**, drag to rotate it or use the arrow keys. Select **Back** to see the underside.
 
 ## Explore the work
 

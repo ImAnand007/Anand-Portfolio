@@ -292,8 +292,18 @@ h1 span{display:inline-block}
 .fixture:before{content:"";position:absolute;bottom:-9px;left:-16px;width:34px;height:15px;border:3px solid #243447;box-shadow:inset 0 0 0 1px #87eeed;border-radius:50%;rotate:-21deg;z-index:1}
 .fixture:after{content:"";position:absolute;bottom:-9px;left:-9px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,#c2cfd2);border:1px solid #86919a}
 .lit .fixture:after{background:#fff3ae;box-shadow:0 0 22px 7px #ffce63}
-.room-plan .fan{position:absolute;left:56%;top:7%;width:16%;height:5%;border-radius:50%;background:#a4754d}
-.occupied .fan{animation:fan .5s linear infinite alternate}@keyframes fan{to{transform:scaleX(.16)}}
+.room-plan .fan{position:absolute;left:41%;top:1%;width:34%;height:14%}
+.room-plan .fan g{transform-origin:center;animation:fan .68s linear infinite paused}
+.occupied .fan g{animation-play-state:running}
+@keyframes fan{to{transform:rotate(-360deg)}}
+.room-plan .motor{position:absolute;left:55%;top:6%;width:6%;height:5%;border-radius:40%;background:linear-gradient(#52697e,#152334);border-bottom:2px solid #528989}
+.room-plan .motor:before{content:"";position:absolute;bottom:100%;height:200%;left:45%;width:10%;background:#152334}
+.room-plan .resident{position:absolute;left:56%;height:52%;width:16%;bottom:2%;color:#264153}
+.resident .wrist{transform-origin:62px 72px;transition:transform .45s ease}
+.resident .face{transform-origin:38px 32px;transition:transform .4s ease}
+.occupied .motor{border-color:#54ffde}
+.occupied .wrist{transform:rotate(105deg);color:#54ffde}
+.occupied .face{transform:rotate(-15deg)}
 .rendered .room-plan,.no-gl .brd,.no-gl .cam,.no-gl .hardware{display:none}
 
 /* 03 projects: on a wide screen, scrolling down moves the row sideways */
@@ -584,7 +594,33 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
  </div>
  <dialog id="inspect-board" aria-label="Inspect the ESP32 board"></dialog></div>
- <div><div class="maq" data-model="room" role="img" aria-label="Interactive cutaway of the smart room with two lamps, a ceiling fan, a movement sensor and a light sensor"><div class="room-plan" aria-hidden="true"><span class="sensor"></span><span class="window"></span><span class="desk"></span><span class="fixture a"></span><span class="fixture second"></span><span class="fan"></span></div></div>
+ <div><div class="maq" data-model="room" role="img" aria-label="Interactive cutaway of the smart room with two lamps, a ceiling fan, a person wearing a smartwatch, a movement sensor and a light sensor"><div class="room-plan" aria-hidden="true"><span class="sensor"></span><span class="window"></span><span class="desk"></span><span class="fixture a"></span><span class="fixture second"></span>
+   <svg class="fan" viewBox="0 0 200 200" preserveAspectRatio="none">
+    <g fill="#30445a" stroke="#a4bfcd">
+     <path id="wing" d="M100 94C126 95 173 66 198 103Q202 112 177 112L100 105Z"/>
+     <use href="#wing" transform="rotate(120 100 100)"/><use href="#wing" transform="rotate(240 100 100)"/>
+    </g>
+   </svg>
+   <span class="motor"></span>
+   <svg class="resident" viewBox="0 0 80 200">
+    <path fill="#374050" d="M20 96H62L59 187H44L39 115L24 187H8Z"/>
+    <path fill="#fff" d="M8 184H24V196H1Q1 189 8 184M44 184H59V196H34Q34 189 44 184"/>
+    <path fill="#b96e49" d="M31 24H47V47H31ZM10 97H19L16 117Q8 124 8 115Z"/>
+    <path fill="#245371" d="M8 98L12 56Q12 44 31 40H47Q67 42 69 56V77H61V102H18V74L20 63L20 98Z"/>
+    <path fill="#f5f2e8" d="M30 41Q38 47 47 41L42 102H32Z"/>
+    <g class="face">
+     <path fill="#b96e49" d="M26 13Q25 4 39 4Q55 7 49 25L43 33L31 35Q25 35 25 25L22 23Z"/>
+     <path fill="#191b24" d="M26 14Q13 4 30 2Q56 -3 51 18L47 24L44 17L41 11Z"/>
+     <circle cx="29" cy="19" r="1.5"/><circle cx="39" cy="19" r="1.5"/>
+    </g>
+    <g class="wrist">
+     <path fill="#b96e49" d="M56 89H66L64 114Q62 123 54 116Z"/>
+     <rect x="54" y="65" width="16" height="32" rx="7" fill="#245371"/>
+     <rect x="54" y="96" width="13" height="8" rx="2" fill="#152334"/>
+     <rect x="56" y="97" width="8" height="6" rx="1" fill="currentColor"/>
+    </g>
+   </svg>
+  </div></div>
  <dl class="out"><div><dt>Movement</dt><dd id="oMove">No</dd></div><div><dt>Light</dt><dd id="oLight">100%</dd></div><div><dt>Lamps</dt><dd id="oLamp">Off</dd></div><div><dt>Fan</dt><dd id="oFan">Off</dd></div></dl></div></div>
 </section>
 
@@ -652,5 +688,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><span>Anand Kumar, Haldia and Bokaro</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=d918e5afde16" defer></script>
+<script src="site.js?v=0fdb90bdb717" defer></script>
 </body></html>

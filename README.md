@@ -1,28 +1,38 @@
-# Anand Kumar · Interactive portfolio
+# Anand Kumar / Interactive portfolio
 
-**[Open the live portfolio](https://imanand007.github.io/Anand-Portfolio/?from=github)** · [Browse all nine projects](https://imanand007.github.io/Anand-Portfolio/#projects) · [Project board](https://github.com/users/ImAnand007/projects/2)
+**I make tools you can open.**
 
-[![Anand Kumar’s portfolio homepage with a hanging lamp and a portrait by Howrah Bridge](.github/portfolio.jpg)](https://imanand007.github.io/Anand-Portfolio/?from=github)
+Electronics, software and photography, collected in one interactive portfolio.
+
+[Explore the portfolio](https://imanand007.github.io/Anand-Portfolio/?from=github) | [Browse projects](https://imanand007.github.io/Anand-Portfolio/#projects) | [Project board](https://github.com/users/ImAnand007/projects/2)
+
+[![The portfolio homepage with a hanging lamp and a portrait by Howrah Bridge](.github/portfolio.jpg)](https://imanand007.github.io/Anand-Portfolio/?from=github)
 
 I study electronics and communication engineering at Haldia Institute of Technology. This is where I share the circuits I build, the software I write and the photographs I take.
 
-## Inside the portfolio
+---
 
-| [Smart Room](https://imanand007.github.io/Anand-Portfolio/#room) | [Photographs](https://imanand007.github.io/Anand-Portfolio/#photos) |
+## Explore the site
+
+| [01 / Smart Room](https://imanand007.github.io/Anand-Portfolio/#room) | [02 / Photographs](https://imanand007.github.io/Anand-Portfolio/#photos) |
 | --- | --- |
-| [![The room with a ceiling fan, lamps and a light sensor](photos/previews/room.webp)](https://imanand007.github.io/Anand-Portfolio/#room) | [![The menu with five photographs arranged in a rotating fan](.github/photographs.jpg)](https://imanand007.github.io/Anand-Portfolio/#photos) |
-| Take the lamp and aim it at the gold sensor to turn off the lights. Hold still for two seconds to stop the fan. The lamp returns to its holder when you leave. | Open **Menu** and point to **Photographs**. On a phone, the photos appear as soon as you open the menu. Swipe through the prints or select the center photo to enlarge it. |
-
-To inspect the ESP32 in the [Smart Room](https://imanand007.github.io/Anand-Portfolio/#room), choose **Expand** and drag to rotate it or use the arrow keys. Select **Back** to see the underside.
+| ![Interactive Smart Room](photos/previews/room.webp) | ![Photographs in the portfolio menu](.github/photographs.jpg) |
+| Aim the lamp at the gold sensor to turn off the lights; hold it still for two seconds to stop the fan. Select Expand to rotate the ESP32 model. | Open Menu and point to Photographs. On a phone, open the menu, then swipe through the prints or select the center photo to enlarge it. |
 
 ## Projects
 
-Open **Menu** and choose **Projects** to jump to any of the nine builds. Seven run in the browser, including [AcousticRoom](https://imanand007.github.io/Anand-Portfolio/projects/acousticroom/index.html), [LightRig](https://imanand007.github.io/Anand-Portfolio/projects/lightrig/index.html) and [GlyphTrace](https://imanand007.github.io/Anand-Portfolio/projects/glyphtrace/index.html).
+Open Menu and choose Projects to jump into any of the nine builds. Seven run in the browser.
 
-**[Play Compute Ascension](https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/play/index.html)**
+| Try a build | Explore |
+| --- | --- |
+| [AcousticRoom](https://imanand007.github.io/Anand-Portfolio/projects/acousticroom/index.html) | Arrange speakers in 3D and export a multichannel WAV. |
+| [LightRig](https://imanand007.github.io/Anand-Portfolio/projects/lightrig/index.html) | Explore studio lighting with movable lamps and an exposure check. |
+| [GlyphTrace](https://imanand007.github.io/Anand-Portfolio/projects/glyphtrace/index.html) | Find clips by colour and brightness and export a cut list. |
+
+[Browse all nine projects](https://imanand007.github.io/Anand-Portfolio/#projects) | [Play Compute Ascension](https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/play/index.html)
 
 ## Run locally
 
-This repository contains the published static site. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). Serving it over HTTP lets the interactive demos load their assets.
+This repository contains the published static site. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). Serving over HTTP lets the interactive demos load their assets.
 
 The 3D models use Three.js. Font and library notices are in [licenses](licenses/).

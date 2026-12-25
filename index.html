@@ -99,17 +99,66 @@ section{position:relative}
 /* full-screen menu */
 dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;color:var(--ink);background:var(--bg)}
 html:has(dialog[open]){overflow:hidden}
-#menu[open]{display:grid;grid-template-columns:1fr minmax(240px,32vw);gap:5vw;padding:22px var(--g) 34px;align-items:center;animation:drop .5s var(--e)}
+#menu[open]{display:grid;grid-template-columns:1fr min(44vw,640px);gap:min(4vw,72px);padding:22px var(--g) 34px;align-items:center;animation:drop .5s var(--e)}
 @keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-#menu ol a{display:flex;align-items:baseline;gap:22px;text-decoration:none;font-size:clamp(32px,min(5.2vw,8.4svh),72px);line-height:1.08;transition:translate .3s var(--e),color .2s}
+#menu ol a{display:flex;width:fit-content;align-items:baseline;gap:22px;text-decoration:none;font-size:clamp(32px,min(5.2vw,8.4svh),72px);line-height:1.08;transition:translate .3s var(--e),color .2s}
 #menu ol span{font:600 14px/1 Archivo;font-stretch:100%;color:var(--accent);width:22px}
 #menu ol a:is(:hover,:focus-visible){translate:14px 0;color:var(--accent)}
 #menu .close{position:absolute;right:var(--g);top:16px;min-height:44px;font-weight:650}
-.peek{position:relative;height:min(52svh,470px);border-radius:14px;overflow:hidden;background:var(--surface)}
-.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.08;transition:opacity .35s,scale .7s var(--e)}
-.peek img.on{opacity:1;scale:1}
-.side p{margin-top:18px;display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600}
+.side{min-width:0;container-type:inline-size}
+.peek{position:relative;height:clamp(292px,55svh,490px);isolation:isolate}
+.peek>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
+.peek>.on{opacity:1;visibility:visible;transition-delay:0s;z-index:1}
+.peek>img{object-fit:cover;border-radius:14px}
+.peek>.portrait{object-position:50% top;width:min(100%,59svh,520px);margin-inline:auto}
+.project-index{display:grid;grid-template-columns:minmax(0,1fr) 35%;gap:4%;align-items:center}
+.featured{display:grid;text-align:left;min-width:0;gap:6px}
+.cover{position:relative;aspect-ratio:1.6;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 8px 22px #1514271a}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .22s}
+.cover .index-poster,.cover img.selected{opacity:1}
+.featured strong{margin-top:12px;font-size:clamp(23px,5cqw,34px);line-height:1.05}
+.featured small{font-size:15px;color:var(--soft)}
+.project-names{display:grid;grid-auto-rows:1fr}
+.project-names button{display:flex;gap:10px;align-items:center;line-height:1.15;font-weight:620;font-size:clamp(14px,2.6cqw,17px);border-bottom:1px solid var(--line);min-height:clamp(32px,5.6svh,48px);text-align:left}
+.project-names span,.frame-number{font-weight:600;font-size:12px;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+.project-names button.selected{color:var(--accent);border-color:currentColor}
+.project-names button.selected span{font-size:0}
+.project-names button.selected span:before{content:"→";font-size:16px}
+
+/* The five front prints follow an arc. The rest return behind them out of sight. */
+.dial{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+.prints{position:relative;container-type:size;touch-action:pan-y;user-select:none;isolation:isolate;cursor:zoom-in;overflow:clip;overflow-clip-margin:16px}
+.standby{position:absolute;inset:0;margin:auto;max-height:100%;border-radius:8px}
+.print{position:absolute;top:50%;left:50%;height:auto;width:min(40cqw,65cqh);aspect-ratio:4/5;object-fit:cover;
+ border:clamp(4px,1.2cqw,8px) solid #fffdf6;border-radius:5px;box-shadow:0 5px 18px #261c1833,0 1px 4px #261c1826;
+ transform:translate(-50%,-50%) translate(calc(var(--slot)*14cqw),calc(var(--depth)*var(--depth)*4.6% - 5%)) rotate(calc(var(--slot)*13deg)) scale(calc(1 - var(--depth)*.11));
+ opacity:0;pointer-events:none;transition:transform .72s var(--e),opacity .38s}
+.print.visible{opacity:1;pointer-events:auto;cursor:pointer}
+.dial-bar{display:flex;gap:6px;align-items:center;border-block:1px solid var(--line);padding:9px 0}
+.dial-bar strong{flex:1;min-width:0;line-height:1.2;font-weight:640;font-size:clamp(15px,3.2cqw,20px);margin-inline:2cqw}
+.dial-bar button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+.dial-bar button:is(:hover,:focus-visible),.dial-bar .pause{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.dial-bar svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pause svg{width:16px;stroke-width:3}
+.pause:not(.paused) path+path,.pause.paused path:first-child{display:none}
+.pause.paused path+path{fill:currentColor;stroke:none}
+.side p{margin-top:18px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;font-weight:600}
 .side a{min-height:34px;display:inline-flex;align-items:center}
+@container(max-width:480px){
+ .project-index{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:16px}
+ .featured{height:100%;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:1fr auto;align-items:end}
+ .cover{grid-column:1/-1;aspect-ratio:auto;height:100%;background:none;box-shadow:none}
+ .featured strong{margin:0;font-size:20px}
+ .featured small{font-size:13px}
+ .project-names{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
+ .project-names button{font-size:clamp(12px,3.5cqw,15px);min-height:38px;justify-content:center;text-align:center}
+ .project-names span{display:none}
+ .dial-bar{gap:4px;padding-block:5px}
+}
+@container(max-width:360px){
+ .frame-number,.featured small{display:none}
+ .dial-bar strong{margin:0}
+}
 
 /* projects in the menu: a tree that grows out of the word */
 #menu.grown{overflow:hidden}
@@ -324,7 +373,7 @@ h1 span{display:inline-block}
 .else{margin:26px 0 14px}.mail{font-weight:650;overflow-wrap:anywhere}
 .arrive{display:grid;justify-items:center;gap:26px}
 .pic{position:relative;width:min(100%,400px);aspect-ratio:.86;padding:11px;background:#fffdf6;box-shadow:0 16px 40px #46301924;rotate:2deg}
-.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% top}
 .landed{position:absolute;width:140px;height:140px;left:-34px;top:-66px;opacity:0;filter:drop-shadow(0 9px 6px #0004)}
 .landed.on{opacity:1;animation:perch .5s var(--e)}
 @keyframes perch{0%{transform:none}35%{transform:translateY(7px) rotate(5deg)}100%{transform:none}}
@@ -383,7 +432,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .root,.root>ul>li{grid-template-columns:minmax(0,1fr);gap:10px}.root>a{font-size:42px}
  .root>ul{gap:20px;padding-left:34px;grid-template-columns:minmax(0,1fr)}#tree ul ul{padding-left:34px}
  #tree ul ul{grid-template-columns:minmax(0,1fr)}#tree li button{grid-template-columns:14px 58px minmax(0,1fr);gap:3px 12px;min-height:56px;padding:4px 6px}#tree img{width:58px;height:42px;grid-row:1/3;grid-column:2}#tree span{grid-row:1/3}#tree strong{overflow-wrap:anywhere;align-self:end;grid-column:3}#tree small{align-self:start;line-height:1.2;grid-column:3}
- #menu[open]{grid-template-columns:1fr;align-content:center;gap:26px}.peek{display:none}
+ #menu[open]{grid-template-columns:minmax(0,1fr);align-content:safe center;gap:2svh;padding-block:54px 12px}
+ #menu .close{top:6px}
+ #menu ol a{font-size:clamp(27px,min(10vw,5.2svh),48px);line-height:1.12;gap:10px}
+ .side{width:min(100%,480px);justify-self:center}
+ .peek{height:clamp(178px,37svh,360px)}
+ .peek>img{width:min(100%,46svh);margin:auto}
+ .peek>.portrait{width:min(100%,36svh)}
+ .side p{margin-top:6px;font-size:15px;justify-content:center;gap:4px 14px}
+ .dial{gap:0}
  .hang{grid-template-columns:repeat(3,1fr);grid-auto-rows:38vw;gap:7px}
  #view p a{display:flex;justify-content:center;margin:0}
  .hang b{opacity:1;padding:26px 10px 8px;font-size:14px}
@@ -429,7 +486,29 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <dialog id="menu" aria-label="Site menu"><button type="button" class="close">Close</button>
 <nav class="menulist" aria-label="Main"><ol class="cond">
 <li><a href="#who" data-peek="0"><span>1</span>Who I am</a></li><li><a href="#room" data-peek="1"><span>2</span>Smart room</a></li><li><a href="#projects" data-peek="2"><span>3</span>Projects</a></li><li><a href="#photos" data-peek="3"><span>4</span>Photographs</a></li><li><a href="#podcasts" data-peek="4"><span>5</span>Podcasts</a></li><li><a href="#resume" data-peek="5"><span>6</span>Résumé</a></li><li><a href="#contact" data-peek="6"><span>7</span>Contact</a></li></ol></nav>
-<div class="side"><div class="peek" aria-hidden="true"><img class="on" src="photos/scarf.webp" alt="" loading="lazy"><img src="photos/previews/room.webp" alt="" loading="lazy"><img src="photos/previews/projects.webp" alt="" loading="lazy"><img src="photos/previews/stage.webp" alt="" loading="lazy"><img src="photos/previews/mic.webp" alt="" loading="lazy"><img src="photos/previews/resume.webp" alt="" loading="lazy"><img src="photos/railing.webp" alt="" loading="lazy"></div>
+<div class="side"><div class="peek">
+ <img class="on portrait" src="photos/scarf.webp" alt="" loading="lazy">
+ <img src="photos/previews/room.webp" alt="" loading="lazy">
+ <div class="project-index" role="group" aria-label="Project previews" inert>
+  <button type="button" class="featured">
+   <span class="cover"><img class="index-poster" src="photos/previews/projects.webp" alt="" loading="lazy"></span>
+   <strong class="cond"></strong><small></small>
+  </button>
+  <div class="project-names"></div>
+ </div>
+ <div class="dial" role="region" aria-roledescription="carousel" aria-label="Photographs" inert>
+  <button type="button" class="prints" aria-label="Enlarge photograph"><img class="standby" src="photos/previews/stage.webp" alt="" loading="lazy"></button>
+  <div class="dial-bar">
+   <span class="frame-number"></span><strong></strong>
+   <button type="button" class="prev" aria-label="Previous photograph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <button type="button" class="pause" aria-label="Pause rotation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/><path d="M7 4l12 8-12 8z"/></svg></button>
+   <button type="button" class="next" aria-label="Next photograph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <img src="photos/previews/mic.webp" alt="" loading="lazy">
+ <img src="photos/previews/resume.webp" alt="" loading="lazy">
+ <img class="portrait" src="photos/railing.webp" alt="" loading="lazy">
+</div>
 <p><a href="mailto:kranand1807@gmail.com">Email</a><a href="https://www.linkedin.com/in/anand-kumar-343918375" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/kumar._.anand_007/" target="_blank" rel="noopener noreferrer">Instagram</a></p></div>
 <div id="tree" hidden><button type="button" class="b q" id="treeback">Back to menu</button><svg aria-hidden="true"></svg><div class="root"><a class="cond" href="#projects">Projects</a><ul></ul></div></div></dialog>
 

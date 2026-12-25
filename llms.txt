@@ -1,0 +1,27 @@
+# Anand Kumar
+
+> Electronics and Communication Engineering student (B.Tech, 2025 to 2029) at Haldia Institute of Technology, from Bokaro Steel City, Jharkhand, India. Leans towards hardware, also builds browser tools, photographs events and films podcasts.
+
+## Work
+- Smart room IoT project: a tabletop room run by an ESP32. A motion sensor and a light sensor decide when lamps and a fan run; a relay cuts the power when the room is empty.
+- Photography team, Kshitij, IIT Kharagpur.
+- Filmed podcasts with the faculty of Haldia Institute of Technology.
+- Head of Content, 64xEngineers (April 2025 to present).
+- Campus Ambassador, UNLOX (January 2026 to present).
+
+## Software projects
+- [AcousticRoom](projects/acousticroom/index.html): Place speakers around a listener in 3D and hear the difference. It works out delay and gain for each channel, from 5.1 to 7.1.2, and exports the mix as a WAV. Built with JavaScript, Web Audio, Canvas.
+- [LightRig](projects/lightrig/index.html): A photo studio in the browser. Drag four lamps around a marble bust, read the exposure in false colour, then export a shot sheet for the real set. Built with Three.js, WebGL shaders.
+- [GlyphTrace](projects/glyphtrace/index.html): Drop in raw footage and find a shot by how it looks: bright, dark, warm, cool. Pin the good ones in order and export a cut list for the editor. The video stays on your computer. Built with JavaScript, Canvas.
+- [LifeOS](projects/lifeos/index.html): A private planner with tasks, calendar, habits, money, notes and goals. LifeForge lets you try a different version of your day before you commit to it. Everything stays in the browser. Built with TypeScript, WebGL, no frameworks.
+- [Compute Ascension](projects/compute-ascension/index.html), playable in the browser: a game about growing one processor into a datacenter, with a practice bench that teaches PC bottlenecks. Built with Godot.
+- [LensVeil](projects/lensveil/index.html): an event gallery with face search. Take or upload a selfie to find your photos; the search runs in the browser. Built with Next.js and React.
+- [Six Hands](projects/sixhands/index.html): a page that builds a complete website for a smart room as you scroll, drawn by six animated cursors on one canvas. Built with JavaScript. The idea was inspired by a page called Ghost Crew.
+- [Jarvis](projects/jarvis/index.html): a Windows desktop assistant for typed or spoken commands, with an offline wake word. Built with Python, JavaScript and WebView2.
+- [SkyDive](projects/skydive/index.html): a Windows desktop agent that carries out typed requests with the mouse and keyboard, and asks before risky actions. Built with Rust, Tauri and React.
+
+## Contact
+- Résumé: Anand-Kumar-Resume.pdf
+- Email: kranand1807@gmail.com
+- LinkedIn: https://www.linkedin.com/in/anand-kumar-343918375
+- Instagram: https://www.instagram.com/kumar._.anand_007/

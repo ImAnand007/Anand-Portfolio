@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyDive | Anand Kumar</title><meta name="description" content="A Windows desktop agent that carries out typed requests with the mouse and keyboard, and asks before risky actions.">
+<meta property="og:title" content="SkyDive | Anand Kumar"><meta property="og:description" content="A Windows desktop agent that carries out typed requests with the mouse and keyboard, and asks before risky actions.">
+<link rel="icon" href="data:,"><script src="../../theme.js"></script><link rel="stylesheet" href="../shared/page.css"></head>
+<body><header><a href="../../index.html#projects">Anand <i>Kumar</i></a></header>
+<main><h1>SkyDive</h1><p class="lead">Type a request. SkyDive looks at the screen, picks one action at a time and carries it out with the real mouse and keyboard.</p><p class="tech">Rust, Tauri, React, Claude API</p>
+<div class="main"><figure><div class="frame"><img src="panel.webp" alt="Three SkyDive panels: ready for a request, working through steps, and asking before replacing a file" width="1280" height="800"></div><figcaption>The panel waiting, working, and asking before it replaces a file.</figcaption></figure></div>
+<h2>How it stays safe</h2><dl><div><dt>Checks first</dt><dd>It looks up the target again before every action. If the window or button has changed, it does not click.</dd></div><div><dt>Asks you</dt><dd>Sending, installing, paying and deleting need your approval, one action at a time. The rules go by words and context, so an unusual button name can slip past.</dd></div><div><dt>Refuses</dt><dd>Password fields, password managers, Windows security prompts and card numbers are off limits.</dd></div><div><dt>Hands back</dt><dd>Move your mouse or press a key and you take over at once.</dd></div><div><dt>Privacy</dt><dd>During a task, screenshots go to Anthropic’s Claude service. SkyDive saves none of them on the computer.</dd></div></dl>
+<a class="back" href="../../index.html#projects">Back to projects</a></main></body></html>

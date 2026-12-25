@@ -1,0 +1,15 @@
+# Private or old material. Never upload these.
+_instagram_photos/
+_film_version/
+_first_version/
+_gpt_version/
+_old_version/
+_source/
+.github/workflows/check.yml
+CHECKLIST.md
+README.txt
+
+node_modules/
+.env*
+*.zip
+*.log

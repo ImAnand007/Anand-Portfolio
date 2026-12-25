@@ -1,0 +1,9 @@
+/* The colour themes: three light, three dark. The page and the project pages share this file.
+   d1, d2 and d3 are extra paints for the lamp, project cards and loading page.
+   Palettes come from pinterest.com/ideas/website-color-palette. In-between shades keep the text readable. */
+:root,[data-tone=petal]{color-scheme:light;--bg:#fff7e6;--ink:#2d3a47;--soft:#4d5965;--accent:#943846;--paper:#fffcf5;--surface:#f7c8d3;--line:#ecd3c8;--glow:#a8b58a;--glow-ink:#1f2a35;--sand:#dfe6ee;--d1:#b46a72;--d2:#a9b7c6;--d3:#6f8599}
+[data-tone=lotus]{color-scheme:light;--bg:#f7f4d5;--ink:#0a3323;--soft:#3e5c49;--accent:#105666;--paper:#fdfcee;--surface:#dfe3b4;--line:#d5d5a8;--glow:#d3968c;--glow-ink:#0a2a1d;--sand:#f1d6cb;--d1:#839958;--d2:#105666;--d3:#d3968c}
+[data-tone=tide]{color-scheme:light;--bg:#f6fafd;--ink:#0a1931;--soft:#43566f;--accent:#275680;--paper:#fff;--surface:#b3cfe5;--line:#c9dceb;--glow:#7fb0d6;--glow-ink:#0a1931;--sand:#dceaf5;--d1:#4a7fa7;--d2:#1a3d63;--d3:#6b93b8}
+[data-tone=ember]{color-scheme:dark;--bg:#1b2632;--ink:#eee9df;--soft:#c9c1b1;--accent:#ffb162;--paper:#243242;--surface:#2c3b4d;--line:#415267;--glow:#ffb162;--glow-ink:#1b2632;--sand:#141c26;--d1:#a35139;--d2:#c9c1b1;--d3:#e07a4f}
+[data-tone=pine]{color-scheme:dark;--bg:#0c3b2e;--ink:#eef1e8;--soft:#bdd0bd;--accent:#ffba00;--paper:#114837;--surface:#165241;--line:#2f6a55;--glow:#ffba00;--glow-ink:#0c3b2e;--sand:#082c22;--d1:#bb8a52;--d2:#e6e9e2;--d3:#6d9773}
+[data-tone=plum]{color-scheme:dark;--bg:#190019;--ink:#fbe4d8;--soft:#d3b3b8;--accent:#f0aba6;--paper:#2a0f33;--surface:#2b124c;--line:#522b5b;--glow:#dfb6b2;--glow-ink:#190019;--sand:#3a1b47;--d1:#854f6c;--d2:#6a3f8f;--d3:#fbe4d8}

@@ -1,0 +1,31 @@
+@import "tones.css";
+@font-face{font-family:Sans;src:url(sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Serif;src:url(serif.woff2) format("woff2");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Sans,system-ui,sans-serif}
+html{background:var(--bg)}
+main,header{max-width:1160px;margin:auto;padding-inline:clamp(20px,5vw,60px)}
+header{padding-block:28px}
+a{color:inherit}
+header a{display:inline-block;padding:10px 0;font-weight:700;text-decoration:none}
+header i{font:italic 400 1.1em Serif,serif;color:var(--accent)}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+h1{margin:7vh 0 18px;font-size:clamp(42px,7vw,92px);line-height:.95;letter-spacing:-.03em;font-weight:850}
+h1 i{font:italic 400 1em Serif,serif;color:var(--accent);letter-spacing:-.03em}
+.lead{max-width:36em;margin:0;font-size:clamp(18px,1.8vw,22px);color:var(--ink)}
+.tech{margin:16px 0 0;color:var(--accent);font-weight:600;font-size:16px}
+video,img{display:block;width:100%;height:auto}
+figure{margin:0}
+.frame{border-radius:20px;padding:clamp(10px,2.6vw,34px);background:var(--glow)}.pair figure:nth-child(2) .frame,.main+.main .frame{background:var(--d1)}.main+.main+.main .frame{background:var(--d3)}.frame>*{border-radius:9px}
+.main{margin:52px 0 0}
+figcaption{margin-top:14px;color:var(--soft);font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:72px}
+h2{margin:88px 0 8px;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.04em;line-height:1.1}
+dl{margin:24px 0 0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0;color:var(--soft)}
+.play{display:inline-block;margin:32px 0 0;padding:16px 30px;border-radius:99px;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none}.play:hover{background:var(--ink);color:var(--bg)}.play+small{display:block;margin-top:12px;color:var(--soft);font-size:15px}
+.back{display:inline-block;margin:64px 0 100px;padding:16px 28px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.back:hover{background:var(--accent);color:var(--bg)}
+@media(max-width:760px){.pair{grid-template-columns:1fr}dl div{grid-template-columns:1fr;gap:4px}h2{margin-top:64px}}

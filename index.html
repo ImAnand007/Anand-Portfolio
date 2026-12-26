@@ -254,7 +254,8 @@ html:has(dialog[open]){overflow:hidden}
 
 /* 02 smart room */
 .room{background:linear-gradient(145deg,var(--paper),var(--surface));z-index:1}
-.rg{display:grid;grid-template-columns:.8fr 1.2fr;gap:5%;align-items:center}
+.rg{display:grid;grid-template-columns:.8fr 1.2fr;grid-template-areas:"intro demo" "board demo";gap:22px 5%;align-items:center}
+.rg>div:first-child{grid-area:intro}.room-display{grid-area:demo}.hardware{grid-area:board}
 .rg>*,.about>*,.cvg>*,.end>*{min-width:0}
 .room h2{margin-bottom:20px}
 .room-display,.hardware{
@@ -268,9 +269,13 @@ html:has(dialog[open]){overflow:hidden}
 .cam,.brd,.mc,.maq canvas{filter:drop-shadow(0 14px 12px #152d2729) drop-shadow(0 3px 2px #30241618)}
 .lamp-tools,.room-instructions{display:none}
 .lamp-ready .room-instructions{display:block;margin-top:12px}
-.lamp-ready .lamp-tools{display:flex;margin-top:20px}
+.lamp-ready .lamp-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#room-motion{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-weight:650}
+#room-motion:enabled:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+#room-signal{color:var(--soft);font-size:14px;margin-top:12px;min-height:1.4em}
+html:not(.carrying) #holder:enabled .mount{filter:drop-shadow(0 4px 5px var(--glow))}
 .carrying #room-lamp{background:var(--accent)}
-.hardware{margin-top:26px;min-height:180px}
+.hardware{min-height:180px}
 .board-stage{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;align-items:center}
 .brd{height:clamp(142px,12.5vw,187px);width:100%;cursor:grab;touch-action:none;user-select:none}
 .brd:active,.brd:active canvas{cursor:grabbing}
@@ -315,44 +320,49 @@ html:has(dialog[open]){overflow:hidden}
 .occupied .face{transform:rotate(-15deg)}
 .rendered .room-plan,.no-gl .brd,.no-gl .cam,.no-gl .hardware{display:none}
 
-/* 03 projects: on a wide screen, scrolling down moves the row sideways */
+/* 03 projects */
 .work{
  --bg:#112630;--paper:#1a3640;--ink:#f2f8f6;--soft:#c1d6d7;--accent:#a2e3cd;--line:#40606a;
  color:var(--ink);background:radial-gradient(ellipse at top right,#224b51,transparent 64%),var(--bg);
 }
-.pin{padding:clamp(60px,7vw,110px) 0}
-.reeling .pin{position:sticky;top:0;height:100svh;overflow:hidden;padding:calc(var(--bar) + 2.4svh) 0 2.6svh;display:flex;flex-direction:column;justify-content:safe center}
-.reeling{scroll-margin-top:calc(var(--bar)*-1)}
-.work .head{padding:0 var(--g);margin-bottom:clamp(18px,3svh,40px)}
-.work h2{font-size:clamp(36px,min(4.4vw,7.6svh),68px)}
-.reel-nav{display:none;align-items:center;gap:10px}
-.js .reel-nav{display:flex}
-.reel-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:22px}
-.reel-nav button:hover:not(:disabled){background:var(--accent);color:var(--bg)}
-.reel-nav button:disabled{cursor:default;opacity:.45}
-.count{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-.reel{display:flex;gap:clamp(16px,2vw,30px);padding:4px var(--g) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none}
-.work:not(.reeling) .reel{padding-right:max(var(--g),calc(100vw - min(84vw,430px) - min(70vw,360px) - var(--g)))}
-.reeling .reel{overflow:visible;width:max-content;will-change:transform}
-.reel li:nth-child(4n+1){--tint:var(--glow)}.reel li:nth-child(4n+2){--tint:var(--d1)}.reel li:nth-child(4n+3){--tint:var(--d3)}.reel li:nth-child(4n){--tint:var(--d2)}
-.reel li{flex:none;width:min(84vw,430px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:17px}
-.reeling .reel li{width:clamp(390px,min(47vw,(100svh - 385px)*1.55),680px)}
-.shot{position:relative;overflow:hidden;width:100%;aspect-ratio:1.78;border-radius:16px 16px 0 0;cursor:zoom-in;background:color-mix(in srgb,var(--tint) 16%,var(--bg));border-bottom:1px solid var(--line)}
-.shot img{width:100%;height:100%;object-fit:contain;transition:transform .5s var(--e)}
-.shot:is(:hover,:focus-visible) img{transform:scale(1.025)}
-.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:12px clamp(12px,1.45vw,21px) 16px}
-.info small{grid-column:1/-1;font-size:14px;color:var(--accent);font-weight:600}
-.info h3{font-size:clamp(24px,2.25vw,36px);font-weight:760;line-height:1.1;letter-spacing:-.035em}
-.info .t{font-size:16.5px;line-height:1.45;grid-column:1;margin-top:3px}
-.info .act{grid-column:2;grid-row:2/4;display:grid;justify-items:center;gap:6px;font-size:14px}
-.info .b{min-height:44px;padding:8px clamp(12px,1.5vw,22px);background:var(--accent);color:var(--bg)}
-.info .b:hover{background:var(--ink)}
-.reel .last{width:min(70vw,360px);justify-content:center;padding:24px;border-style:dashed;background:transparent}
-.reel .last p{font-size:clamp(44px,4.8vw,76px);line-height:.95}
-.reel .last i{font-size:1.1em}
-.bar{height:2px;margin:clamp(6px,1.4svh,18px) var(--g) 0;background:var(--line);flex:none}
-.bar:after{content:"";display:block;height:100%;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:left}
-.work:not(.reeling) .bar{display:none}
+.work .head{margin-bottom:clamp(22px,3vw,40px)}
+.work-jump{min-height:44px;display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:650}
+.project-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.project-showcase li{
+ display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+ box-shadow:0 15px 22px -20px #000b;
+}
+.shot{position:relative;overflow:hidden;width:100%;aspect-ratio:1.67;cursor:zoom-in;background:var(--bg)}
+.shot img{width:100%;height:100%;object-fit:contain;transition:transform .45s var(--e)}
+.shot:is(:hover,:focus-visible) img{transform:scale(1.04)}
+.project-showcase .shot{border-radius:15px 15px 0 0;border-bottom:1px solid var(--line)}
+.info{min-width:0}
+.info small{font-size:13px;color:var(--accent);font-weight:620;line-height:1.35}
+.info h3{font-weight:760;letter-spacing:-.025em;line-height:1.1}
+.info .t{font-size:16px;line-height:1.45}
+.info .act{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px}
+.info .b{min-height:44px;padding:8px 14px}
+.project-showcase .info{display:flex;flex-direction:column;flex:1;gap:8px;padding:clamp(14px,1.65vw,24px)}
+.project-showcase h3{font-size:clamp(20px,2.1vw,32px)}
+.project-showcase .act{order:1;margin-top:auto;padding-top:6px}
+.project-showcase .b{background:var(--accent);color:var(--bg)}
+.project-showcase .b:hover{background:var(--ink)}
+.project-library{scroll-margin-top:16px;margin-top:clamp(36px,5vw,68px)}
+.project-library>h3{font-size:clamp(24px,2.45vw,36px);line-height:1.15;margin-bottom:16px}
+.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,3vw,46px);border-bottom:1px solid var(--line)}
+.project-list li{display:grid;grid-template-columns:clamp(72px,9vw,136px) minmax(0,1fr);gap:clamp(10px,1.5vw,20px);align-items:start;border-top:1px solid var(--line);padding:16px 0}
+.project-list .shot{margin-top:3px;border-radius:7px;border:1px solid var(--line)}
+.project-list .info{display:flex;flex-direction:column;gap:4px}
+.project-list h3{font-size:clamp(18px,1.55vw,24px)}
+.project-list .act{order:1}
+.project-list .b{background:none;color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:4px 0;border:0}
+.project-list .b:hover{color:var(--ink);background:none}
+.project-list .info .t{font-size:14px}
+.hero-resume{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:14px}
+@media(max-width:740px){
+ .project-showcase,.project-list{grid-template-columns:minmax(0,1fr)}
+ .project-showcase .info{padding:16px}
+}
 
 /* 04 photographs */
 .ex{background:var(--sand)}
@@ -360,6 +370,14 @@ html:has(dialog[open]){overflow:hidden}
 .cam{width:clamp(150px,16vw,240px);aspect-ratio:1.32;flex:none}
 .ex .t{max-width:30ch;margin-bottom:14px}
 .hang{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(130px,14vw,212px);grid-auto-flow:dense;gap:clamp(8px,.9vw,14px)}
+.gallery-dial{max-width:1080px;margin-inline:auto}
+.gallery-dial .prints{height:clamp(240px,48vw,470px)}
+.gallery-dial .print{width:min(42cqw,77cqh);aspect-ratio:4/5}
+.gallery-dial .print.visible{filter:brightness(calc(1 - var(--depth)*.13))}
+.gallery-dial .print.current{object-fit:contain;background:#fffdf6}
+.gallery-dial .dial-bar{width:min(100%,660px);margin-inline:auto}
+.gallery-dial .dial-bar strong{font-size:clamp(13px,2.15vw,18px);margin-inline:4px}
+.gallery-grid[hidden],.gallery-dial[hidden]{display:none}
 .set{font-size:clamp(24px,2.4vw,36px);font-weight:760;margin:0 0 16px}.set i{font-size:1.12em}.hang+.set{margin-top:clamp(36px,4.5vw,64px)}
 .tall{grid-row:span 2}.wide{grid-column:span 2}.big{grid-area:span 2/span 2}
 .hang button,.hang img{width:100%;height:100%;display:block}
@@ -372,6 +390,8 @@ html:has(dialog[open]){overflow:hidden}
 /* 05 podcasts */
 .pod{display:grid;grid-template-columns:1fr 1.15fr;gap:4%;align-items:center;padding-block:clamp(44px,5vw,84px)}
 .pod .big{margin:18px 0 24px;max-width:34ch}
+#mic-preview[aria-pressed=true]{color:var(--bg);background:var(--ink)}
+@media(prefers-reduced-motion:reduce){.playing .wave span{transform:scaleY(.75)}}
 .mc{display:grid;pointer-events:none;width:100%;height:clamp(255px,27vw,420px)}
 .mc:before{content:"";position:absolute;inset:0;border-radius:18px;border:1px solid var(--line);background:radial-gradient(ellipse at center,var(--glow),var(--surface) 79%)}
 .mc canvas{transition:transform .28s var(--e)}.mc:hover canvas{transform:scale(1.035)}
@@ -469,9 +489,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .head{flex-direction:column;align-items:flex-start;gap:14px}
  .work .head{flex-direction:row;align-items:end;flex-wrap:wrap}
  .rg,.about,.pod,.end{grid-template-columns:minmax(0,1fr);gap:30px}
+ .rg{grid-template-areas:"intro" "demo" "board";gap:18px}
  .cvg{grid-template-columns:minmax(0,1fr);gap:22px}
  .deck{width:76%}
- .board-stage{grid-template-columns:1.15fr 1fr}.brd{height:124px}.hardware{min-height:0;margin-top:18px}
+ .board-stage{grid-template-columns:1.15fr 1fr}.brd{height:124px}.hardware{min-height:0}
  #tree{align-items:start;padding-top:80px}
  .root,.root>ul>li{grid-template-columns:minmax(0,1fr);gap:10px}.root>a{font-size:42px}
  .root>ul{gap:20px;padding-left:34px;grid-template-columns:minmax(0,1fr)}#tree ul ul{padding-left:34px}
@@ -496,8 +517,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  #vx{right:12px;top:12px}#vn,#vp{top:auto;bottom:12px}#vp{left:12px}#vn{right:12px}#view p{font-size:14px;bottom:22px}
 }
 @media(max-height:620px) and (min-width:741px) and (min-aspect-ratio:3/4){.ui .big{display:none}}
-@media(max-height:810px){.reeling .head .eye{display:none}}
-@media(max-width:360px){.cam{width:88px}.ex .head>div:last-child{width:100%}.ex .head>div>div:last-child{min-width:0}.nav .n i{display:none}.b{padding-inline:14px;font-size:15px}.info{grid-template-columns:1fr}.info .act{grid-column:1;grid-row:auto;justify-items:start;margin-top:8px}}
+@media(max-width:360px){.cam{width:88px}.ex .head>div:last-child{width:100%}.ex .head>div>div:last-child{min-width:0}.nav .n i{display:none}.b{padding-inline:14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.pre{display:none}}
 
 @media (max-width:359px){.root>ul{padding-left:22px}#tree ul ul{padding-left:22px}#tree strong{font-size:17px}#tree li button{gap:3px 8px}}
@@ -590,7 +610,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="ui">
   <p class="claim cond"><span class="sr">I make rooms that notice you, tools you can open and pictures that stay.</span><span aria-hidden="true">I make<span class="rot"><i class="on">rooms that notice you.</i><i>tools you can open.</i><i>pictures that stay.</i><i>games about chips.</i></span></span></p>
   <p class="big">I study electronics at Haldia Institute of Technology. I build hardware and software, and I photograph what is around me.</p>
-  <div class="row"><a class="b" href="#projects">See the work <span aria-hidden="true">↘</span></a><a class="b q" href="Anand-Kumar-Resume.pdf" download>Download résumé</a></div></div></div>
+  <div class="row"><a class="b" href="#projects">Selected work <span aria-hidden="true">↘</span></a><a class="b q" href="#room">Try the Smart Room</a></div><a class="hero-resume" href="Anand-Kumar-Resume.pdf" download>Download résumé</a></div></div>
  </div><div class="back" aria-hidden="true"><span class="deva" lang="hi">आनन्द</span></div></div>
 </div></section>
 
@@ -614,16 +634,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="room pad" id="room"><div class="rg"><div>
  <p class="eye"><b>2</b>Smart room</p><h2>It knows <i>you’re there</i></h2>
  <p class="t">I built this room around an ESP32. Motion starts the fan and, when it’s dark, switches on the lights.</p>
- <p class="t room-instructions">Move the lamp over the gold sensor to switch the lights off. Hold still for two seconds to stop the fan too.</p>
- <div class="lamp-tools"><button type="button" id="room-lamp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v4M7 16.8A6.5 6.5 0 1 1 18.5 12M16.9 17.2A6.5 6.5 0 0 1 9.7 19"/><path d="M5.4 12c-2.4 1.8-3.8 3.6-3.2 4.8 1 2.1 6.1 1.1 11.2-1.1 5.2-2.2 9.2-5.8 8.4-7.6-.4-.9-1.8-1.1-4-.9"/></svg><span>Take lamp</span></button><span id="lamp-status" class="sr" role="status"></span></div>
- <div class="hardware">
-  <div class="board-stage">
-   <div class="brd" data-model="board" tabindex="0" role="group" aria-label="3D ESP32 development board" aria-describedby="spin-help"></div>
-   <div class="board-info"><p><strong>ESP32</strong><span id="spin-help">Drag or use arrow keys to rotate</span></p>
-   <div class="board-controls"><button type="button" data-side="front">Front</button><button type="button" data-side="back">Back</button><button type="button" id="inspect" aria-haspopup="dialog">Expand</button></div></div>
-  </div>
+ <p class="t room-instructions">Take the lamp and aim it at the gold sensor to switch off the lights. After two seconds without movement, the fan stops.</p>
  </div>
- <dialog id="inspect-board" aria-label="Inspect the ESP32 board"></dialog></div>
  <div class="room-display"><div class="maq" data-model="room" role="img" aria-label="Interactive cutaway of the smart room with two lamps, a ceiling fan, a person wearing a smartwatch, a movement sensor and a light sensor"><div class="room-plan" aria-hidden="true"><span class="sensor"></span><span class="window"></span><span class="desk"></span><span class="fixture a"></span><span class="fixture second"></span>
    <svg class="fan" viewBox="0 0 200 200" preserveAspectRatio="none">
     <g fill="#30445a" stroke="#a4bfcd">
@@ -651,27 +663,52 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     </g>
    </svg>
   </div></div>
- <dl class="out"><div><dt>Movement</dt><dd id="oMove">No</dd></div><div><dt>Light</dt><dd id="oLight">100%</dd></div><div><dt>Lamps</dt><dd id="oLamp">Off</dd></div><div><dt>Fan</dt><dd id="oFan">Off</dd></div></dl></div></div>
+ <div class="lamp-tools"><button type="button" id="room-lamp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v4M7 16.8A6.5 6.5 0 1 1 18.5 12M16.9 17.2A6.5 6.5 0 0 1 9.7 19"/><path d="M5.4 12c-2.4 1.8-3.8 3.6-3.2 4.8 1 2.1 6.1 1.1 11.2-1.1 5.2-2.2 9.2-5.8 8.4-7.6-.4-.9-1.8-1.1-4-.9"/></svg><span>Take lamp</span></button><button type="button" id="room-motion" aria-describedby="room-signal">Simulate motion</button><span id="lamp-status" class="sr" role="status"></span></div>
+ <p id="room-signal" role="status">Room idle · Fan and lights off</p><dl class="out"><div><dt>Movement</dt><dd id="oMove">No</dd></div><div><dt>Light</dt><dd id="oLight">100%</dd></div><div><dt>Lamps</dt><dd id="oLamp">Off</dd></div><div><dt>Fan</dt><dd id="oFan">Off</dd></div></dl></div>
+ <div class="hardware">
+  <div class="board-stage">
+   <div class="brd" data-model="board" tabindex="0" role="group" aria-label="3D ESP32 development board" aria-describedby="spin-help"></div>
+   <div class="board-info"><p><strong>ESP32</strong><span id="spin-help">Drag or use arrow keys to rotate</span></p>
+   <div class="board-controls"><button type="button" data-side="front">Front</button><button type="button" data-side="back">Back</button><button type="button" id="inspect" aria-haspopup="dialog">Expand</button></div></div>
+  </div>
+ </div>
+ <dialog id="inspect-board" aria-label="Inspect the ESP32 board"></dialog>
+ </div>
 </section>
 
-<section class="work" id="projects"><div class="pin">
- <div class="head"><div><p class="eye"><b>3</b>Projects</p><h2>Open one <i>and try it</i></h2></div><div class="reel-nav" role="group" aria-label="Browse projects"><button type="button" data-project-step="-1" aria-label="Previous project" disabled>←</button><p class="count" aria-hidden="true"><span>1</span> / 9</p><button type="button" data-project-step="1" aria-label="Next project">→</button></div></div>
- <ol class="reel"><li data-kind="web"><button type="button" class="shot" data-open data-cap="AcousticRoom" aria-label="Enlarge AcousticRoom screenshot"><img src="photos/previews/acousticroom.webp" alt="3D view of six speakers placed around a microphone in AcousticRoom" loading="lazy" width="960" height="600"></button><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3>AcousticRoom</h3><div class="act"><a class="b" href="projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
+<section class="work pad" id="projects">
+ <div class="head"><div><p class="eye"><b>3</b>Projects</p><h2>Selected <i>work</i></h2></div><a class="work-jump" href="#all-projects">All projects <span aria-hidden="true">↓</span></a></div>
+ <ol class="reel project-showcase" aria-label="Featured projects">
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="AcousticRoom" aria-label="Enlarge AcousticRoom screenshot"><img src="photos/previews/acousticroom.webp" alt="3D view of six speakers placed around a microphone in AcousticRoom" loading="lazy" width="960" height="600"></button><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3>AcousticRoom</h3><div class="act"><a class="b" href="projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
 <li data-kind="web"><button type="button" class="shot" data-open data-cap="LightRig" aria-label="Enlarge LightRig screenshot"><img src="photos/lightrig.webp" alt="A marble bust lit by pink and blue studio lights in LightRig" loading="lazy" width="1280" height="800"></button><div class="info"><small>Studio lighting. Three.js, WebGL shaders</small><h3>LightRig</h3><div class="act"><a class="b" href="projects/lightrig/index.html" target="_blank" rel="noopener" aria-label="Try LightRig">Try it</a></div><p class="t">Light a marble bust with four movable lamps, check the exposure and export a shot sheet for the set.</p></div></li>
+<li data-kind="play"><button type="button" class="shot" data-open data-cap="Compute Ascension" aria-label="Enlarge Compute Ascension screenshot"><img src="photos/previews/ascension.webp" alt="Live chip view in Compute Ascension with three processor clusters" loading="lazy" width="960" height="540"></button><div class="info"><small>Strategy game. Godot, GDScript</small><h3>Compute Ascension</h3><div class="act"><a class="b" href="projects/compute-ascension/play/index.html" target="_blank" rel="noopener" aria-label="Play Compute Ascension">Play it</a><a href="projects/compute-ascension/index.html" target="_blank" rel="noopener">Game details</a></div><p class="t">Grow one processor into a data centre, and learn what slows down a PC on the practice bench.</p></div></li>
+ </ol>
+ <div id="all-projects" class="project-library">
+  <h3>All projects</h3>
+  <ul class="reel project-list" aria-label="More projects">
 <li data-kind="web"><button type="button" class="shot" data-open data-cap="GlyphTrace" aria-label="Enlarge GlyphTrace screenshot"><img src="photos/previews/glyphtrace.webp" alt="GlyphTrace’s footage library with a grid of colour-coded film frames" loading="lazy" width="960" height="600"></button><div class="info"><small>Video search. JavaScript, Canvas</small><h3>GlyphTrace</h3><div class="act"><a class="b" href="projects/glyphtrace/index.html" target="_blank" rel="noopener" aria-label="Try GlyphTrace">Try it</a></div><p class="t">Find clips by colour and brightness, then export a cut list. The footage stays on your computer.</p></div></li>
 <li data-kind="web"><button type="button" class="shot" data-open data-cap="LifeOS" aria-label="Enlarge LifeOS screenshot"><img src="photos/lifeos.webp" alt="LifeOS’s welcome screen: a few questions beside a 3D apartment building that lights up as you answer" loading="lazy" width="1280" height="800"></button><div class="info"><small>Personal planner. TypeScript, WebGL, no frameworks</small><h3>LifeOS</h3><div class="act"><a class="b" href="projects/lifeos/index.html" target="_blank" rel="noopener" aria-label="Try LifeOS">Try it</a></div><p class="t">Plan a day around tasks, habits and goals. Try another schedule in LifeForge before committing to it.</p></div></li>
 <li data-kind="web"><button type="button" class="shot" data-open data-cap="LensVeil" aria-label="Enlarge LensVeil screenshot"><img src="photos/lensveil.webp" alt="LensVeil’s sample mountain album: a wide sunset cover, the people in it, and the photos below" loading="lazy" width="1280" height="800"></button><div class="info"><small>Event photography. Next.js, React, face recognition</small><h3>LensVeil</h3><div class="act"><a class="b" href="projects/lensveil/index.html" target="_blank" rel="noopener" aria-label="Try LensVeil">Try it</a></div><p class="t">Take or upload a selfie to find yourself in an album. The face search runs in your browser.</p></div></li>
 <li data-kind="play"><button type="button" class="shot" data-open data-cap="Six Hands" aria-label="Enlarge Six Hands screenshot"><img src="photos/sixhands.webp" alt="Six named cursors drawing a smart room website in Six Hands" loading="lazy" width="1280" height="800"></button><div class="info"><small>Scroll animation. JavaScript, Canvas</small><h3>Six Hands</h3><div class="act"><a class="b" href="projects/sixhands/index.html" target="_blank" rel="noopener" aria-label="Try Six Hands">Try it</a></div><p class="t">Scroll, and six cursors build a smart room’s website. At the end, one click turns its lamp on.</p></div></li>
-<li data-kind="play"><button type="button" class="shot" data-open data-cap="Compute Ascension" aria-label="Enlarge Compute Ascension screenshot"><img src="photos/previews/ascension.webp" alt="Live chip view in Compute Ascension with three processor clusters" loading="lazy" width="960" height="540"></button><div class="info"><small>Strategy game. Godot, GDScript</small><h3>Compute Ascension</h3><div class="act"><a class="b" href="projects/compute-ascension/play/index.html" target="_blank" rel="noopener" aria-label="Play Compute Ascension">Play it</a><a href="projects/compute-ascension/index.html" target="_blank" rel="noopener">Game details</a></div><p class="t">Grow one processor into a data centre, and learn what slows down a PC on the practice bench.</p></div></li>
 <li data-kind="desk"><button type="button" class="shot" data-open data-cap="Jarvis" aria-label="Enlarge Jarvis screenshot"><img src="photos/jarvis.webp" alt="Jarvis with a glowing blue sphere, four gauges and a short conversation" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop assistant. Python, JavaScript, WebView2</small><h3>Jarvis</h3><div class="act"><a class="b" href="projects/jarvis/index.html" target="_blank" rel="noopener" aria-label="See Jarvis">See it</a></div><p class="t">Say “Hey Jarvis” or type. It runs Windows shortcuts, sets reminders and works without an AI account.</p></div></li>
 <li data-kind="desk"><button type="button" class="shot" data-open data-cap="SkyDive" aria-label="Enlarge SkyDive screenshot"><img src="photos/skydive.webp" alt="SkyDive’s panel listing finished steps and asking before it replaces a file" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3>SkyDive</h3><div class="act"><a class="b" href="projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See SkyDive">See it</a></div><p class="t">Type a task and it works the mouse and keyboard for you. It asks first before anything risky.</p></div></li>
-<li class="last"><p class="cond">Seen<br>them <i>all.</i></p><p class="t">Next, the photographs.</p></li></ol>
- <div class="bar" aria-hidden="true"></div>
-</div></section>
+  </ul>
+ </div>
+</section>
 
 <section class="ex pad" id="photos">
  <div class="head"><div><p class="eye"><b>4</b>Photographs</p><h2>Whatever <i>the light does</i></h2></div><div><div class="cam" data-model="camera" aria-hidden="true"></div><div><p class="t">My latest posts on Instagram. I also photographed Kshitij at IIT Kharagpur.</p><a class="b" href="https://www.instagram.com/kumar._.anand_007/" target="_blank" rel="noopener noreferrer">@kumar._.anand_007</a></div></div></div>
- <ul class="hang">
+
+ <div class="dial gallery-dial" role="region" aria-roledescription="carousel" aria-label="Photographs" hidden>
+  <button type="button" class="prints" aria-label="Enlarge photograph"><img class="standby" src="photos/previews/stage.webp" alt="" loading="lazy"></button>
+  <div class="dial-bar">
+   <span class="frame-number"></span><strong></strong>
+   <button type="button" class="prev" aria-label="Previous photograph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <button type="button" class="pause" aria-label="Pause rotation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/><path d="M7 4l12 8-12 8z"/></svg></button>
+   <button type="button" class="next" aria-label="Next photograph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </div>
+<ul class="hang gallery-grid">
  <li class=""><button type="button" data-open data-post="https://www.instagram.com/p/DdUIMD6muXa/" data-cap="My travel diaries"><img src="photos/instagram/DdUIMD6muXa.jpg" alt="Collage of a leafy tree, green hills and a note reading my travel diaries" loading="lazy" width="1080" height="1080"><b>My travel diaries</b></button></li>
  <li class="big"><button type="button" data-open data-post="https://www.instagram.com/p/DdR1uZVkmFD/" data-cap="In the spotlight"><img src="photos/instagram/DdR1uZVkmFD.jpg" alt="Anand in a white T-shirt with arms folded under a warm wall light" loading="lazy" width="1080" height="1440"><b>In the spotlight</b></button></li>
  <li class="wide"><button type="button" data-open data-post="https://www.instagram.com/reel/DY6hZZaRTLX/" data-cap="Concert night"><img src="photos/instagram/DY6hZZaRTLX.jpg" alt="Stage lights above a concert crowd" loading="lazy" width="640" height="1136"><b>Concert night</b></button></li>
@@ -688,7 +725,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section class="pod pad" id="podcasts">
- <div><p class="eye"><b>5</b>Podcasts</p><h2>Teachers, <i>on record</i></h2><p class="t big">I film conversations with the people who teach me at Haldia Institute of Technology.</p></div>
+ <div><p class="eye"><b>5</b>Podcasts</p><h2>Teachers, <i>on record</i></h2><p class="t big">I film conversations with the people who teach me at Haldia Institute of Technology.</p><button type="button" id="mic-preview" class="b q" aria-pressed="false">Microphone preview</button></div>
  <div class="mc" data-model="mic" aria-hidden="true"><span class="wave"></span></div>
 </section>
 
@@ -718,5 +755,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><span>Anand Kumar, Haldia and Bokaro</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=510a0195d7e5" defer></script>
+<script src="site.js?v=9d0efa68dc3d" defer></script>
 </body></html>

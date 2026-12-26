@@ -366,6 +366,11 @@ html:not(.carrying) #holder:enabled .mount{filter:drop-shadow(0 4px 5px var(--gl
 .info{min-width:0}
 .info small{font-size:13px;color:var(--accent);font-weight:620;line-height:1.35}
 .info h3{font-weight:760;letter-spacing:-.025em;line-height:1.1}
+@supports (-webkit-text-stroke:1px currentColor){
+ @media(forced-colors:none){
+  .work .reel>li:is(:hover,:has(:focus-visible)) h3{-webkit-text-stroke:clamp(.7px,.075vw,1.15px) var(--accent);-webkit-text-fill-color:transparent}
+ }
+}
 .info .t{font-size:16px;line-height:1.45}
 .info .act{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px}
 .info .b{min-height:44px;padding:8px 14px}

@@ -104,17 +104,44 @@ html:not(.carrying) #holder:enabled:is(:hover,:focus-visible) .orbit{transform:r
 /* full-screen menu */
 dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;color:var(--ink);background:var(--bg)}
 html:has(dialog[open]){overflow:hidden}
-#menu[open]{display:grid;grid-template-columns:1fr min(44vw,640px);gap:min(4vw,72px);padding:22px var(--g) 34px;align-items:center;animation:drop .5s var(--e)}
+#menu{
+ --bg:#0c1624;--ink:#edf3f5;--accent:#ff9f84;--soft:#aab9c7;
+ --line:#4d6071;--surface:#20364a;--paper:#17293b;
+ background:radial-gradient(ellipse at 78% 14%,#1d4155 0%,#12283c 38%,transparent 73%),var(--bg);
+ color:var(--ink)
+}
+#menu[open]{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:min(5vw,80px);padding:66px var(--g) 28px;align-items:center;animation:drop .5s var(--e)}
 @keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-#menu ol a{display:flex;width:fit-content;align-items:baseline;gap:22px;text-decoration:none;font-size:clamp(32px,min(5.2vw,8.4svh),72px);line-height:1.08;transition:translate .3s var(--e),color .2s}
-#menu ol span{font:600 14px/1 Archivo;font-stretch:100%;color:var(--accent);width:22px}
-#menu ol a:is(:hover,:focus-visible){translate:14px 0;color:var(--accent)}
-#menu .close{position:absolute;right:var(--g);top:16px;min-height:44px;font-weight:650}
+.menu-masthead,#menu .close{position:absolute;top:14px;min-height:44px;display:flex;align-items:center;gap:15px;font-size:12px;font-weight:720;letter-spacing:.16em;text-transform:uppercase}
+.menu-masthead{left:var(--g);color:var(--soft);pointer-events:none}
+.menu-masthead strong{color:var(--accent)}
+#menu.grown .menu-masthead{visibility:hidden}
+#menu .close{right:var(--g);gap:12px}
+#menu .close span{position:relative;width:17px;height:17px}
+#menu .close span::before,#menu .close span::after{content:"";position:absolute;inset:8px 0 auto;height:1.5px;background:currentColor}
+#menu .close span::before{rotate:45deg}
+#menu .close span::after{rotate:-45deg}
+#menu ol{display:grid;gap:clamp(4px,1.1svh,10px)}
+#menu ol a{display:flex;width:fit-content;align-items:baseline;gap:clamp(14px,2vw,28px);text-decoration:none;font-size:clamp(30px,min(5.4vw,8.9svh),88px);line-height:1.04;text-transform:uppercase}
+.menu-title{font-weight:860;font-stretch:79%;letter-spacing:-.026em;transition:color .18s,translate .25s var(--e)}
+.menu-number{font:650 12px/1 Archivo,Arial,sans-serif;letter-spacing:.15em;color:var(--soft);font-variant-numeric:tabular-nums}
+#menu ol a:focus-visible{outline-width:2px;outline-offset:5px}
+#menu ol a:is(:hover,:focus-visible) .menu-number{color:var(--accent)}
+#menu ol a:is(:hover,:focus-visible) .menu-title{color:var(--accent);translate:5px 0}
+@supports (-webkit-text-stroke:1px currentColor){
+ #menu ol a:is(:hover,:focus-visible) .menu-title{-webkit-text-stroke:clamp(1px,.105vw,2px) var(--accent);-webkit-text-fill-color:transparent}
+}
+@media(forced-colors:active){
+ #menu ol a:is(:hover,:focus-visible) .menu-title{-webkit-text-stroke:0;-webkit-text-fill-color:currentColor}
+}
 .side{min-width:0;container-type:inline-size}
 .peek{position:relative;height:clamp(292px,55svh,490px);isolation:isolate}
 .peek>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
 .peek>.on{opacity:1;visibility:visible;transition-delay:0s;z-index:1}
-.peek>img{object-fit:cover;border-radius:14px}
+.peek>img{object-fit:cover;border-radius:9px;box-shadow:0 20px 42px #03111b55}
+@media(min-width:741px) and (min-aspect-ratio:3/4){
+ #menu .peek>.portrait{width:min(80%,48svh,430px);rotate:-2deg}
+}
 .peek>.portrait{object-position:50% top;width:min(100%,59svh,520px);margin-inline:auto}
 .project-index{display:grid;grid-template-columns:minmax(0,1fr) 35%;gap:4%;align-items:center}
 .featured{display:grid;text-align:left;min-width:0;gap:6px}
@@ -497,9 +524,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .root,.root>ul>li{grid-template-columns:minmax(0,1fr);gap:10px}.root>a{font-size:42px}
  .root>ul{gap:20px;padding-left:34px;grid-template-columns:minmax(0,1fr)}#tree ul ul{padding-left:34px}
  #tree ul ul{grid-template-columns:minmax(0,1fr)}#tree li button{grid-template-columns:14px 58px minmax(0,1fr);gap:3px 12px;min-height:56px;padding:4px 6px}#tree img{width:58px;height:42px;grid-row:1/3;grid-column:2}#tree span{grid-row:1/3}#tree strong{overflow-wrap:anywhere;align-self:end;grid-column:3}#tree small{align-self:start;line-height:1.2;grid-column:3}
- #menu[open]{grid-template-columns:minmax(0,1fr);align-content:safe center;gap:2svh;padding-block:54px 12px}
- #menu .close{top:6px}
- #menu ol a{font-size:clamp(27px,min(10vw,5.2svh),48px);line-height:1.12;gap:10px}
+ #menu[open]{grid-template-columns:minmax(0,1fr);align-content:safe center;gap:2.4svh;padding-block:54px 12px}
+ .menu-masthead,#menu .close{top:6px}
+ #menu ol a{font-size:clamp(26px,min(9.5vw,4.9svh),47px);line-height:1.04;gap:13px}
+ #menu ol{gap:4px}
  .side{width:min(100%,480px);justify-self:center}
  .peek{height:clamp(178px,37svh,360px)}
  .peek>img{width:min(100%,46svh);margin:auto}
@@ -571,9 +599,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <nav class="quick" aria-label="Quick links"><a href="#room">Smart room</a><a href="#projects">Projects</a><a href="#photos">Photographs</a><a href="#resume">Résumé</a></nav>
 <button id="tone" type="button"><span>Colours</span></button><button id="open" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button></header>
 
-<dialog id="menu" aria-label="Site menu"><button type="button" class="close">Close</button>
+<dialog id="menu" aria-label="Site menu">
+<p class="menu-masthead"><strong>Index</strong><span>Anand Kumar</span></p>
+<button type="button" class="close">Close <span aria-hidden="true"></span></button>
 <nav class="menulist" aria-label="Main"><ol class="cond">
-<li><a href="#who" data-peek="0"><span>1</span>Who I am</a></li><li><a href="#room" data-peek="1"><span>2</span>Smart room</a></li><li><a href="#projects" data-peek="2"><span>3</span>Projects</a></li><li><a href="#photos" data-peek="3"><span>4</span>Photographs</a></li><li><a href="#podcasts" data-peek="4"><span>5</span>Podcasts</a></li><li><a href="#resume" data-peek="5"><span>6</span>Résumé</a></li><li><a href="#contact" data-peek="6"><span>7</span>Contact</a></li></ol></nav>
+<li><a href="#who" data-peek="0"><span class="menu-number" aria-hidden="true">01</span><span class="menu-title">Who I am</span></a></li><li><a href="#room" data-peek="1"><span class="menu-number" aria-hidden="true">02</span><span class="menu-title">Smart room</span></a></li><li><a href="#projects" data-peek="2"><span class="menu-number" aria-hidden="true">03</span><span class="menu-title">Projects</span></a></li><li><a href="#photos" data-peek="3"><span class="menu-number" aria-hidden="true">04</span><span class="menu-title">Photographs</span></a></li><li><a href="#podcasts" data-peek="4"><span class="menu-number" aria-hidden="true">05</span><span class="menu-title">Podcasts</span></a></li><li><a href="#resume" data-peek="5"><span class="menu-number" aria-hidden="true">06</span><span class="menu-title">Résumé</span></a></li><li><a href="#contact" data-peek="6"><span class="menu-number" aria-hidden="true">07</span><span class="menu-title">Contact</span></a></li></ol></nav>
 <div class="side"><div class="peek">
  <img class="on portrait" src="photos/scarf.webp" alt="" loading="lazy">
  <img src="photos/previews/room.webp" alt="" loading="lazy">

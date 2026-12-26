@@ -498,17 +498,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .cvg{grid-template-columns:1fr 1fr}
  .hang{grid-template-columns:repeat(5,1fr);grid-auto-rows:22vw}.tall,.wide{grid-area:auto}
 }
-@media(max-width:740px),(max-aspect-ratio:3/4){
+@media(max-width:479px),(max-width:740px) and (min-height:640px) and (max-aspect-ratio:9/10),(max-aspect-ratio:3/4){
  .front{grid-template-columns:1fr;grid-template-rows:minmax(110px,1fr) auto;align-items:stretch;gap:clamp(12px,2.6svh,30px);padding-block:calc(var(--bar) + 10px) clamp(18px,3.6svh,40px)}
  .hero-portrait{grid-area:1/1;padding-bottom:28px}
  .hero-portrait figcaption{bottom:3px}
- .hero-portrait img{object-position:50% 39%}
  .intro{grid-area:2/1}
  .intro .eye{margin-bottom:8px}
  .front h1{font-size:clamp(37px,11vw,84px);margin-bottom:12px}
  .front h1 span{display:inline-block}
  .front h1 span+span{margin-inline-start:.08em}
  .claim{font-size:clamp(23px,6.4vw,40px)}
+}
+@media(max-width:740px),(max-aspect-ratio:3/4){
  .ui .big{display:none}
  .ui .row{gap:8px}
  .ui .row .b{padding-inline:clamp(12px,4vw,24px);font-size:clamp(14px,3.8vw,16px)}
@@ -639,7 +640,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="hero" id="top"><div class="stage">
  <div class="lines" aria-hidden="true"><p class="serif" data-dir="-1">rooms that notice you<s>•</s>tools you can open<s>•</s>nights worth a photograph<s>•</s>rooms that notice you<s>•</s>tools you can open</p><p class="cond" data-dir="1">Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film<s>•</s>Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film</p></div>
  <div class="card"><div class="front">
- <figure class="hero-portrait"><picture><source media="(max-width:740px),(max-aspect-ratio:3/4)" srcset="photos/hero-phone.webp"><img src="photos/hero.webp" alt="Anand in a denim jacket, with Howrah Bridge behind" width="1500" height="2065" fetchpriority="high"></picture><figcaption>Howrah Bridge, Kolkata</figcaption></figure>
+ <figure class="hero-portrait"><picture><source media="(max-width:479px),(max-width:740px) and (min-height:640px) and (max-aspect-ratio:9/10),(max-aspect-ratio:3/4)" srcset="photos/hero-phone.webp"><img src="photos/hero.webp" alt="Anand in a denim jacket, with Howrah Bridge behind" width="1500" height="2065" fetchpriority="high"></picture><figcaption>Howrah Bridge, Kolkata</figcaption></figure>
  <div class="intro"><p class="eye">Electronics, software and photography</p>
   <h1 aria-label="Anand Kumar"><span aria-hidden="true">Anand</span> <span aria-hidden="true">Kumar</span></h1>
   <div class="ui">

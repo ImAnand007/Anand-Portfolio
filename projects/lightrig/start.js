@@ -8,8 +8,8 @@ function showStartupError(message) {
 }
 
 if (location.protocol === 'file:') {
-  statusMessage.textContent = 'LightRig needs a local web server. Run npm start in the LightRig folder, then open the studio.';
-  document.getElementById('open-local').hidden = false;
+  statusMessage.textContent = 'Open the live demo to load the studio in your browser.';
+  document.getElementById('open-online').hidden = false;
 } else {
   retry.addEventListener('click', () => location.reload());
   const timeout = setTimeout(() => {
@@ -25,7 +25,6 @@ if (location.protocol === 'file:') {
   import('./modules/light-rig/main.js').catch(error => {
     clearTimeout(timeout);
     console.error('LightRig startup failed', error);
-    showStartupError('The studio files could not load. Reload the page or open LightRig on its local server.');
-    if (location.hostname !== 'localhost') document.getElementById('open-local').hidden = false;
+    showStartupError('The studio files could not load. Check your connection and reload the studio.');
   });
 }

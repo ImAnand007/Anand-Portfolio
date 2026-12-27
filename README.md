@@ -31,8 +31,10 @@ Open Menu and choose Projects to jump into any of the nine builds. Seven run in 
 
 [Browse all nine projects](https://imanand007.github.io/Anand-Portfolio/#projects) | [Play Compute Ascension](https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/play/index.html)
 
-## Run locally
+## Hosting
 
-This repository contains the published static site. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). Serving over HTTP lets the interactive demos load their assets.
+GitHub Pages serves the portfolio and its browser demos over HTTPS. Visitors can [open the portfolio](https://imanand007.github.io/Anand-Portfolio/) and launch any project directly. Jarvis and SkyDive have public project pages, and their apps run on Windows.
+
+For local development, serve the repository root with a static HTTP server such as `python -m http.server 8000 --bind 127.0.0.1`. The project buttons open the published demos.
 
 The 3D models use Three.js. Font and library notices are in [licenses](licenses/).

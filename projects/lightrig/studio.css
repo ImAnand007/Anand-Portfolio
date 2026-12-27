@@ -58,7 +58,7 @@ aside h2:not(:first-child) { margin-top: 26px }
 #status { margin: 0 }
 #subject-status { position: absolute; top: 66px; left: 18px; display: flex; gap: 9px; align-items: center; padding: 4px 4px 4px 11px; background: var(--glass); color: var(--dim); border: 1px solid var(--line); border-radius: 8px; font-size: 12px }
 #retry-subject { padding: 6px 9px; color: var(--accent) }
-#open-local { color: var(--accent) }
+#open-online { color: var(--accent) }
 #fixtures { display: grid; gap: 6px; margin-top: 10px }
 .fixture { display: flex; min-width: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--raise) }
 .fixture:hover, .fixture.selected { border-color: color-mix(in srgb, var(--c) 56%, var(--line)) }

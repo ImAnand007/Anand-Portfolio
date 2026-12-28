@@ -94,6 +94,15 @@ section{position:relative}
 .quick a:hover:after,.quick a[aria-current]:after{transform:none;transform-origin:left}
 #tone{gap:9px;padding:0 6px}
 #tone:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--line)}
+#tone-picker{position:fixed;inset:calc(var(--bar) + 8px) var(--g) auto auto;margin:0;box-sizing:border-box;width:min(340px,calc(100% - 2 * var(--g)));max-height:calc(100dvh - var(--bar) - 16px);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 14px 34px #0006}
+#tone-heading{margin:0 0 10px;font-size:14px;font-weight:700}
+.tone-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#tone-picker .tone-option{display:grid;grid-template-columns:clamp(25px,8vw,40px) minmax(0,1fr) 1em;gap:6px;width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:8px;text-align:left;font-size:13px;line-height:1.25}
+#tone-picker .tone-option:is(:hover,[aria-pressed=true]){border-color:var(--accent);background:var(--wash)}
+.tone-option:focus-visible{outline-offset:1px}
+.tone-swatch{height:22px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(90deg,var(--bg) 0 33%,var(--glow) 33% 66%,var(--accent) 66%)}
+.tone-check{visibility:hidden;color:var(--accent)}
+.tone-option[aria-pressed=true] .tone-check{visibility:visible}
 @keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 #open{gap:11px;padding-left:8px}
 #open:after{content:"";width:24px;height:9px;border:solid;border-width:2px 0}
@@ -607,7 +616,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  </g>
 </svg></button><a class="n" href="#top">Anand<i>Kumar</i></a>
 <nav class="quick" aria-label="Quick links"><a href="#room">Smart room</a><a href="#projects">Projects</a><a href="#photos">Photographs</a><a href="#resume">Résumé</a></nav>
-<button id="tone" type="button"><span>Colours</span></button><button id="open" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button></header>
+<button id="tone" type="button" popovertarget="tone-picker"><span>Colours</span></button>
+<div id="tone-picker" popover aria-labelledby="tone-heading" role="group">
+  <p id="tone-heading">Colour palette</p>
+  <div class="tone-options"></div>
+</div>
+<button id="open" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button></header>
 
 <dialog id="menu" aria-label="Site menu">
 <p class="menu-masthead"><strong>Index</strong><span>Anand Kumar</span></p>
@@ -795,5 +809,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><span>Anand Kumar, Haldia and Bokaro</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=9224384471fe" defer></script>
+<script src="site.js?v=c28034ba1b6a" defer></script>
 </body></html>

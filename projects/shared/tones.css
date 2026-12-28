@@ -1,23 +1,23 @@
-/* Keep the keys stable for saved preferences. The menu and Smart Room always use Midnight. */
+/* Keep the keys stable for saved preferences. The menu and Smart Room use Graphite. */
 :root,[data-tone=petal],#menu,#room{
  color-scheme:dark;
- --bg:#101923;--ink:#edf2f5;--soft:#b0beca;--accent:#76b7c1;
- --paper:#182530;--surface:#202f3c;--line:#4e6171;--sand:#131e29;
- --glow:#203846;--glow-ink:var(--ink);--wash:#172936;
- --print:#f0ede6;--print-ink:#202a32;
+ --bg:#1b1a18;--ink:#f2eee6;--soft:#c1b8ab;--accent:#d4a776;
+ --paper:#23211e;--surface:#2d2a26;--line:#75695a;--sand:#201e1b;
+ --glow:#382e24;--glow-ink:var(--ink);--wash:#29241e;
+ --print:#ede7dc;--print-ink:#282421;
 }
 [data-tone=lotus]{
- --accent:#c6ae79;--glow:#353128;--wash:#25282a;
+ --accent:#cfbd82;--glow:#333024;--wash:#28261e;
 }
 [data-tone=tide]{
- --accent:#8eafcf;--glow:#24374b;--wash:#1a2a3b;
+ --accent:#b7c2cb;--glow:#2d3338;--wash:#25292c;
 }
 [data-tone=ember]{
- --accent:#c8a08d;--glow:#382f2e;--wash:#27272c;
+ --accent:#dd9d85;--glow:#392b27;--wash:#2c231f;
 }
 [data-tone=pine]{
- --accent:#8bb7a3;--glow:#233a36;--wash:#192b2c;
+ --accent:#b5bf83;--glow:#2c3325;--wash:#24291f;
 }
 [data-tone=plum]{
- --accent:#b8a9c8;--glow:#333041;--wash:#252638;
+ --accent:#c9adca;--glow:#352b36;--wash:#292229;
 }

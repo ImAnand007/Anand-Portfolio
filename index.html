@@ -6,7 +6,7 @@
 <title>Anand Kumar | Hardware, software and photography</title>
 <meta name="description" content="Anand Kumar is an electronics student at Haldia Institute of Technology who builds IoT hardware and browser tools, photographs events and films podcasts. Try the projects and download the résumé.">
 <meta name="author" content="Anand Kumar">
-<meta name="theme-color" content="#1b1a18">
+<meta name="theme-color" content="#1c1f2a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' file:;style-src 'unsafe-inline';img-src 'self' data: blob: file:;font-src data:;connect-src https://api.web3forms.com;base-uri 'none';form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="profile"><meta property="og:title" content="Anand Kumar | Hardware, software and photography"><meta property="og:description" content="Explore Anand’s hardware, browser tools and photography, and try the lamp in his Smart Room."><link rel="canonical" href="https://imanand007.github.io/Anand-Portfolio/"><meta property="og:url" content="https://imanand007.github.io/Anand-Portfolio/"><meta property="og:image" content="https://imanand007.github.io/Anand-Portfolio/photos/poster.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -20,25 +20,35 @@
 /* Keep the keys stable for saved preferences. The menu and Smart Room use Graphite. */
 :root,[data-tone=petal],#menu,#room{
  color-scheme:dark;
- --bg:#1b1a18;--ink:#f2eee6;--soft:#c1b8ab;--accent:#d4a776;
- --paper:#23211e;--surface:#2d2a26;--line:#75695a;--sand:#201e1b;
- --glow:#382e24;--glow-ink:var(--ink);--wash:#29241e;
+ --bg:#1c1f2a;--ink:#f8f9ff;--soft:#ccd5e9;--accent:#a8baff;
+ --paper:#252a39;--surface:#30384b;--line:#69789b;--sand:#212637;
+ --glow:#394776;--glow-ink:var(--ink);--wash:#292f4b;
  --print:#ede7dc;--print-ink:#282421;
 }
 [data-tone=lotus]{
- --accent:#cfbd82;--glow:#333024;--wash:#28261e;
+ --bg:#272016;--accent:#ffd46d;--soft:#efdbc0;
+ --paper:#32291c;--surface:#423521;--line:#96805a;--sand:#2e2619;
+ --glow:#634617;--wash:#3d2e1a;
 }
 [data-tone=tide]{
- --accent:#b7c2cb;--glow:#2d3338;--wash:#25292c;
+ --bg:#12252f;--accent:#64ddff;--soft:#c3deec;
+ --paper:#1b303d;--surface:#244151;--line:#63869a;--sand:#172c38;
+ --glow:#1d5065;--wash:#1a3748;
 }
 [data-tone=ember]{
- --accent:#dd9d85;--glow:#392b27;--wash:#2c231f;
+ --bg:#2c1e24;--accent:#ff9c86;--soft:#f3d1ce;
+ --paper:#38262d;--surface:#4a3037;--line:#9e7279;--sand:#322128;
+ --glow:#663844;--wash:#462932;
 }
 [data-tone=pine]{
- --accent:#b5bf83;--glow:#2c3325;--wash:#24291f;
+ --bg:#1d281c;--accent:#bceb71;--soft:#d8e8c4;
+ --paper:#263323;--surface:#34442c;--line:#778a68;--sand:#222f20;
+ --glow:#405526;--wash:#2d3e25;
 }
 [data-tone=plum]{
- --accent:#c9adca;--glow:#352b36;--wash:#292229;
+ --bg:#281e32;--accent:#eda6ff;--soft:#e7d2ef;
+ --paper:#352640;--surface:#443051;--line:#937aa3;--sand:#30223a;
+ --glow:#523864;--wash:#3c294b;
 }
 
 :root{--g:max(clamp(20px,5vw,84px),calc((100vw - 1320px)/2));--bar:70px;--e:cubic-bezier(.2,.8,.2,1)}
@@ -100,7 +110,7 @@ section{position:relative}
 #tone-picker .tone-option{display:grid;grid-template-columns:clamp(25px,8vw,40px) minmax(0,1fr) 1em;gap:6px;width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:8px;text-align:left;font-size:13px;line-height:1.25}
 #tone-picker .tone-option:is(:hover,[aria-pressed=true]){border-color:var(--accent);background:var(--wash)}
 .tone-option:focus-visible{outline-offset:1px}
-.tone-swatch{height:22px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(90deg,var(--bg) 0 33%,var(--glow) 33% 66%,var(--accent) 66%)}
+.tone-swatch{height:22px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(90deg,var(--bg) 0 27%,var(--glow) 27% 57%,var(--accent) 57%)}
 .tone-check{visibility:hidden;color:var(--accent)}
 .tone-option[aria-pressed=true] .tone-check{visibility:visible}
 @keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}}
@@ -253,13 +263,15 @@ html:has(dialog[open]){overflow:hidden}
 .hero-portrait{
  grid-column:2;grid-row:1;align-self:stretch;min-height:0;position:relative;
  padding:clamp(7px,.8vw,13px);padding-bottom:34px;border:1px solid var(--line);border-radius:18px;
- background:var(--paper);box-shadow:0 22px 55px -35px #382e2470,inset 0 1px 0 #ffffff36;
+ background:var(--paper);box-shadow:0 22px 55px -35px var(--glow),inset 0 1px 0 #ffffff36;
 }
 .hero-portrait picture,.hero-portrait img{display:block;width:100%;height:100%}
 .hero-portrait img{object-fit:cover;object-position:50% 50%;border-radius:10px}
 .hero-portrait figcaption{position:absolute;bottom:5px;left:14px;font-size:12px;font-weight:600;color:var(--soft)}
 .intro{grid-column:1;grid-row:1;min-width:0}
 .intro .eye{color:var(--accent);margin-bottom:clamp(12px,2.5svh,24px)}
+.intro .b:not(.q){background:var(--accent)}
+.intro .b:not(.q):hover{background:var(--ink)}
 .front h1{font-size:clamp(52px,min(7.1vw,14svh),120px);line-height:.98;letter-spacing:-.045em;font-weight:760;margin:0 0 clamp(18px,3.4svh,38px)}
 .front h1 span{display:block}
 .claim{font-size:clamp(23px,min(3vw,5.3svh),42px);font-weight:650;letter-spacing:-.02em}

@@ -1,23 +1,33 @@
 /* Keep the keys stable for saved preferences. The menu and Smart Room use Graphite. */
 :root,[data-tone=petal],#menu,#room{
  color-scheme:dark;
- --bg:#1b1a18;--ink:#f2eee6;--soft:#c1b8ab;--accent:#d4a776;
- --paper:#23211e;--surface:#2d2a26;--line:#75695a;--sand:#201e1b;
- --glow:#382e24;--glow-ink:var(--ink);--wash:#29241e;
+ --bg:#1c1f2a;--ink:#f8f9ff;--soft:#ccd5e9;--accent:#a8baff;
+ --paper:#252a39;--surface:#30384b;--line:#69789b;--sand:#212637;
+ --glow:#394776;--glow-ink:var(--ink);--wash:#292f4b;
  --print:#ede7dc;--print-ink:#282421;
 }
 [data-tone=lotus]{
- --accent:#cfbd82;--glow:#333024;--wash:#28261e;
+ --bg:#272016;--accent:#ffd46d;--soft:#efdbc0;
+ --paper:#32291c;--surface:#423521;--line:#96805a;--sand:#2e2619;
+ --glow:#634617;--wash:#3d2e1a;
 }
 [data-tone=tide]{
- --accent:#b7c2cb;--glow:#2d3338;--wash:#25292c;
+ --bg:#12252f;--accent:#64ddff;--soft:#c3deec;
+ --paper:#1b303d;--surface:#244151;--line:#63869a;--sand:#172c38;
+ --glow:#1d5065;--wash:#1a3748;
 }
 [data-tone=ember]{
- --accent:#dd9d85;--glow:#392b27;--wash:#2c231f;
+ --bg:#2c1e24;--accent:#ff9c86;--soft:#f3d1ce;
+ --paper:#38262d;--surface:#4a3037;--line:#9e7279;--sand:#322128;
+ --glow:#663844;--wash:#462932;
 }
 [data-tone=pine]{
- --accent:#b5bf83;--glow:#2c3325;--wash:#24291f;
+ --bg:#1d281c;--accent:#bceb71;--soft:#d8e8c4;
+ --paper:#263323;--surface:#34442c;--line:#778a68;--sand:#222f20;
+ --glow:#405526;--wash:#2d3e25;
 }
 [data-tone=plum]{
- --accent:#c9adca;--glow:#352b36;--wash:#292229;
+ --bg:#281e32;--accent:#eda6ff;--soft:#e7d2ef;
+ --paper:#352640;--surface:#443051;--line:#937aa3;--sand:#30223a;
+ --glow:#523864;--wash:#3c294b;
 }

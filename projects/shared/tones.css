@@ -1,5 +1,5 @@
-/* Keep the keys stable for saved preferences. The menu and Smart Room use Graphite. */
-:root,[data-tone=petal],#menu,#room{
+/* Keep the keys stable for saved preferences. Graphite is the default. */
+:root,[data-tone=petal]{
  color-scheme:dark;
  --portfolio-bg:#1c1f2a;--portfolio-ink:#f8f9ff;--portfolio-soft:#ccd5e9;--portfolio-accent:#a8baff;
  --portfolio-paper:#252a39;--portfolio-surface:#30384b;--portfolio-line:#69789b;--portfolio-sand:#212637;
@@ -33,7 +33,7 @@
 }
 
 /* Short aliases used by the portfolio and project overview pages. */
-:where(:root,[data-tone],#menu,#room){
+:where(:root,[data-tone]){
  --bg:var(--portfolio-bg);
  --ink:var(--portfolio-ink);
  --soft:var(--portfolio-soft);

@@ -1,12 +1,13 @@
 const make = (id, name, hex) => { const [a, b, c, d, e, f, pop, glow] = hex.split(' ').map(x => '#' + x); return { id, name, a, b, c, d, e, f, pop, glow }; };
 export const palettes = [
+    make('midnight', 'Midnight', '203846 25394A 243440 21404A 1C2B38 131E29 397681 76B7C1'),
     make('forest', 'Forest', 'CBFF4D 1F9D55 F3EEDC BDEBCB 3A5A3F 14241A 1F9D55 CBFF4D'),
     make('citrus', 'Citrus Night', 'D4FF5A F2793A FBE78A 93B4FB 9C8CF7 2A2150 6A4FE0 D4FF5A'),
     make('cobalt', 'Cobalt', '0A64F5 6FA2FF C9DAFA A9C4FF 3D3DF5 0B1B3F 0A64F5 6FA2FF'),
     make('sorbet', 'Sorbet', 'FF7A6B FFC2D1 FFF07A A8F0D1 C9B6FF 2B1E3A FF7A6B FFC2D1'),
     make('ember', 'Mono Ember', 'FF5A1F E9DFCF D9CBB4 A3A39E 3A3A3A 141414 FF5A1F FF5A1F'),
 ];
-const modes = { light: { n: '#ffffff', k: '#161616', ground: '#d5d8df' }, dark: { n: '#1a1a1a', k: '#242424', ground: '#0b0b0c' } };
+const modes = { light: { n: '#ffffff', k: '#161616', ground: '#d5d8df' }, dark: { n: '#182530', k: '#202f3c', ground: '#101923' } };
 const rgb = (hex) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 export const mix = (from, to, t) => { const a = rgb(from), b = rgb(to); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const light = (hex) => { const [r, g, b] = rgb(hex).map(v => { const x = v / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
@@ -33,9 +34,17 @@ export function colours(p, dark) {
     return out;
 }
 // The soft colour each palette gives to pages and skies.
-const tints = { forest: '#bdebcb', citrus: '#fbe78a', cobalt: '#a9c4ff', sorbet: '#ffc2d1', ember: '#e3cfae' };
+const tints = { midnight: '#c9d8e0', forest: '#bdebcb', citrus: '#fbe78a', cobalt: '#a9c4ff', sorbet: '#ffc2d1', ember: '#e3cfae' };
 /** The colours of everything outside the tiles: pages, menus, buttons, fields and skies. */
 export function shell(p, dark) {
+    if (p.id === 'midnight' && dark) {
+        return {
+            bg: '#101923', ink: '#edf2f5', card: '#182530', sunk: '#202f3c',
+            line: '#334655', strong: '#4e6171', edge: '#334655', page: '#131e29',
+            muted: '#b0beca', btn: '#76b7c1', 'btn-ink': '#101923',
+            'sky-top': '#131e29', 'sky-low': '#203846',
+        };
+    }
     const tint = tints[p.id], bg = dark ? mix('#111315', p.f, .55) : mix('#ffffff', tint, .2), ink = dark ? '#f1f4f5' : '#14181b', btn = dark ? p.glow : p.f;
     const card = dark ? mix(bg, ink, .06) : mix('#ffffff', tint, .05);
     return { bg, ink, card, sunk: mix(bg, ink, dark ? .08 : .05), line: mix(bg, ink, .13), strong: mix(bg, ink, .3), edge: mix(bg, ink, .11), page: mix(bg, ink, dark ? .1 : .04), muted: readable(mix(bg, ink, .08), ink, .55), btn, 'btn-ink': inkOn(btn),
@@ -48,7 +57,7 @@ let chosen = palettes[0];
 try {
     chosen = palettes.find(p => p.id === localStorage.getItem(KEY)) ?? chosen;
 }
-catch { /* Forest it is. */ }
+catch { /* Keep the default palette. */ }
 /** Colours the whole app for the theme that is on. */
 export function applyPalette() {
     const dark = document.body.classList.contains('dark'), outside = shell(chosen, dark), tiles = { ...colours(chosen, dark), ground: dark ? mix(outside.bg, '#000000', .35) : mix(outside.bg, outside.ink, .1) };

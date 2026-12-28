@@ -3,16 +3,17 @@
 <title>Play Compute Ascension | Anand Kumar</title><meta name="description" content="Play Compute Ascension in the browser. Grow one processor into a datacenter.">
 <link rel="icon" href="data:,">
 <style>
+@import url("../../shared/tones.css");
 @font-face{font-family:Sans;src:url(../../shared/sans.woff2) format("woff2");font-weight:100 900}
-html,body{margin:0;height:100%;background:#0b0e16;color:#e9e2d5;font:400 17px/1.5 Sans,system-ui,sans-serif;overflow:hidden;touch-action:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.5 Sans,system-ui,sans-serif;overflow:hidden;touch-action:none}
 canvas{display:block;outline:0}
-#status{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#0b0e16}
+#status{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:var(--bg)}
 h1{margin:0;font-size:clamp(30px,5vw,60px);letter-spacing:-.045em;line-height:1}
 progress{width:min(320px,70vw);height:6px;appearance:none;border:0;border-radius:6px;overflow:hidden;background:#fff2}
-progress::-webkit-progress-bar{background:#fff2}progress::-webkit-progress-value{background:#f0a94e}progress::-moz-progress-bar{background:#f0a94e}
-p{margin:0;color:#b9b2a6}
+progress::-webkit-progress-bar{background:#fff2}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}
+p{margin:0;color:var(--soft)}
 #turn{display:none}
-@media(max-width:760px) and (orientation:portrait){#turn{display:block;position:fixed;inset:auto 0 0;padding:14px;background:#f0a94e;color:#191614;text-align:center;font-weight:650;z-index:2}}
+@media(max-width:760px) and (orientation:portrait){#turn{display:block;position:fixed;inset:auto 0 0;padding:14px;background:var(--accent);color:var(--bg);text-align:center;font-weight:650;z-index:2}}
 </style></head>
 <body><canvas id="canvas">Your browser cannot show this game.</canvas>
 <div id="status"><h1>Compute Ascension</h1><progress id="bar" value="0" max="1"></progress><p id="note" role="status">Loading the game, about 9 MB</p></div>

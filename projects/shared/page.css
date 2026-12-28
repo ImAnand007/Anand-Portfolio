@@ -17,7 +17,7 @@ h1 i{font:italic 400 1em Serif,serif;color:var(--accent);letter-spacing:-.03em}
 .tech{margin:16px 0 0;color:var(--accent);font-weight:600;font-size:16px}
 video,img{display:block;width:100%;height:auto}
 figure{margin:0}
-.frame{border-radius:20px;padding:clamp(10px,2.6vw,34px);background:var(--glow)}.pair figure:nth-child(2) .frame,.main+.main .frame{background:var(--d1)}.main+.main+.main .frame{background:var(--d3)}.frame>*{border-radius:9px}
+.frame{border:1px solid var(--line);border-radius:20px;padding:clamp(10px,2.6vw,34px);background:var(--paper)}.frame>*{border-radius:9px}
 .main{margin:52px 0 0}
 figcaption{margin-top:14px;color:var(--soft);font-size:16px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:72px}

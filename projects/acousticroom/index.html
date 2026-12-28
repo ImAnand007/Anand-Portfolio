@@ -15,21 +15,21 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0c0e11;
-  --panel: #15171b;
-  --bar: #121418;
-  --field: #1e2126;
-  --raised: #26292f;
-  --line: #2a2d33;
-  --border: #373b42;
-  --track: #363a41;
-  --text: #f4f6f8;
-  --label: #c4c8cf;
-  --muted: #959ca8;
-  --accent: #62efbc;
-  --primary: #62efbc;
-  --ink: #0c211a;
-  --mint: #62efbc;
+  --bg: #101923;
+  --panel: #182530;
+  --bar: #131e29;
+  --field: #202f3c;
+  --raised: #283b4a;
+  --line: #334655;
+  --border: #4e6171;
+  --track: #425769;
+  --text: #edf2f5;
+  --label: #c3d0db;
+  --muted: #b0beca;
+  --accent: #76b7c1;
+  --primary: #76b7c1;
+  --ink: #101923;
+  --mint: #76b7c1;
   --blue: #70b4ff;
   --purple: #b296ff;
   --orange: #ffac6b;
@@ -59,8 +59,8 @@
   --text: #161f27;
   --label: #3f4b5a;
   --muted: #5e6b7b;
-  --accent: #037657;
-  --primary: #137c60;
+  --accent: #205d67;
+  --primary: #23636e;
   --ink: #fff;
   --mint: #007957;
   --blue: #1266b8;
@@ -883,9 +883,9 @@ class RoomScene {
         const line=isDay?'#40536a':'#9bb0c5';
         const text=isDay?'#546980':'#8997a7';
         const s=this.scale;
-        c.fillStyle=isDay?'#e7ecf1':'#0b0d11';
+        c.fillStyle=isDay?'#e7ecf1':'#101923';
         c.fillRect(0,0,w,h);
-        light(c,this.cx,this.cy,w*.73,h*.66,isDay?'#fffffffa':'#1d2733dc');
+        light(c,this.cx,this.cy,w*.73,h*.66,isDay?'#fffffffa':'#203846dc');
         c.textAlign='center';
         c.textBaseline='middle';
         c.font='500 11px Inter, sans-serif';
@@ -897,7 +897,7 @@ class RoomScene {
                 path(c,[p(a,-18),p(a,8)],color);
                 if(a<=8) path(c,[p(-18,a),p(18,a)],color);
             }
-            const fog=isDay?'#e7ecf1':'#0b0d11';
+            const fog=isDay?'#e7ecf1':'#101923';
             c.fillStyle=fade(c.createLinearGradient(0,0,0,h),[fog,fog+'33',fog+'00',fog+'33',fog]);
             c.fillRect(0,0,w,h);
             c.restore();

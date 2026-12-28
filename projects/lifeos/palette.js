@@ -1,6 +1,5 @@
 const make = (id, name, hex) => { const [a, b, c, d, e, f, pop, glow] = hex.split(' ').map(x => '#' + x); return { id, name, a, b, c, d, e, f, pop, glow }; };
 export const palettes = [
-    make('midnight', 'Graphite', '382E24 43382C 342F29 493729 2B2722 201E1B 77502D D4A776'),
     make('forest', 'Forest', 'CBFF4D 1F9D55 F3EEDC BDEBCB 3A5A3F 14241A 1F9D55 CBFF4D'),
     make('citrus', 'Citrus Night', 'D4FF5A F2793A FBE78A 93B4FB 9C8CF7 2A2150 6A4FE0 D4FF5A'),
     make('cobalt', 'Cobalt', '0A64F5 6FA2FF C9DAFA A9C4FF 3D3DF5 0B1B3F 0A64F5 6FA2FF'),
@@ -34,30 +33,38 @@ export function colours(p, dark) {
     return out;
 }
 // The soft colour each palette gives to pages and skies.
-const tints = { midnight: '#d4c6b5', forest: '#bdebcb', citrus: '#fbe78a', cobalt: '#a9c4ff', sorbet: '#ffc2d1', ember: '#e3cfae' };
+const tints = { forest: '#bdebcb', citrus: '#fbe78a', cobalt: '#a9c4ff', sorbet: '#ffc2d1', ember: '#e3cfae' };
 /** The colours of everything outside the tiles: pages, menus, buttons, fields and skies. */
 export function shell(p, dark) {
-    if (p.id === 'midnight' && dark) {
-        return {
-            bg: '#1b1a18', ink: '#f2eee6', card: '#23211e', sunk: '#2d2a26',
-            line: '#4e453a', strong: '#75695a', edge: '#4e453a', page: '#201e1b',
-            muted: '#c1b8ab', btn: '#d4a776', 'btn-ink': '#1b1a18',
-            'sky-top': '#201e1b', 'sky-low': '#382e24',
-        };
-    }
-    const tint = tints[p.id], bg = dark ? mix('#111315', p.f, .55) : mix('#ffffff', tint, .2), ink = dark ? '#f1f4f5' : '#14181b', btn = dark ? p.glow : p.f;
+    if (p.id === 'portfolio' && dark) return p.darkShell;
+    const tint = p.tint ?? tints[p.id], bg = dark ? mix('#111315', p.f, .55) : mix('#ffffff', tint, .2), ink = dark ? '#f1f4f5' : '#14181b', btn = dark ? p.glow : p.f;
     const card = dark ? mix(bg, ink, .06) : mix('#ffffff', tint, .05);
     return { bg, ink, card, sunk: mix(bg, ink, dark ? .08 : .05), line: mix(bg, ink, .13), strong: mix(bg, ink, .3), edge: mix(bg, ink, .11), page: mix(bg, ink, dark ? .1 : .04), muted: readable(mix(bg, ink, .08), ink, .55), btn, 'btn-ink': inkOn(btn),
         'sky-top': dark ? mix('#1a2138', p.f, .65) : mix('#c9dcea', tint, .7), 'sky-low': dark ? mix('#39415f', p.f, .55) : mix('#f4f6f5', tint, .25) };
 }
 /** Tints the sky over the day clock: pale colours by day, the deep one by night. */
-export function skyTint(hex) { const day = Math.min(1, Math.max(0, (light(hex) - .1) / .4)); return mix(hex, mix(chosen.f, tints[chosen.id], day), .5); }
-const KEY = 'lifeos.palette';
-let chosen = palettes[0];
-try {
-    chosen = palettes.find(p => p.id === localStorage.getItem(KEY)) ?? chosen;
+export function skyTint(hex) { const day = Math.min(1, Math.max(0, (light(hex) - .1) / .4)); return mix(hex, mix(chosen.f, chosen.tint ?? tints[chosen.id], day), .5); }
+function portfolioPalette() {
+    const style = getComputedStyle(document.documentElement);
+    const read = name => style.getPropertyValue('--portfolio-' + name).trim();
+    const bg = read('bg'), ink = read('ink'), accent = read('accent');
+    const paper = read('paper'), surface = read('surface'), line = read('line');
+    const soft = read('soft'), sand = read('sand'), glow = read('glow'), wash = read('wash');
+    return {
+        id: 'portfolio', tint: accent,
+        a: surface, b: glow, c: wash, d: paper, e: sand, f: bg, pop: glow, glow: accent,
+        darkShell: {
+            bg, ink, card: paper, sunk: surface, line, strong: line, edge: line, page: sand,
+            muted: soft, btn: accent, 'btn-ink': bg, 'sky-top': sand, 'sky-low': glow,
+        },
+    };
 }
-catch { /* Keep the default palette. */ }
+
+let chosen = portfolioPalette();
+window.addEventListener('portfolio-tone-change', () => {
+    chosen = portfolioPalette();
+    applyPalette();
+});
 /** Colours the whole app for the theme that is on. */
 export function applyPalette() {
     const dark = document.body.classList.contains('dark'), outside = shell(chosen, dark), tiles = { ...colours(chosen, dark), ground: dark ? mix(outside.bg, '#000000', .35) : mix(outside.bg, outside.ink, .1) };
@@ -66,7 +73,8 @@ export function applyPalette() {
     for (const [k, c] of Object.entries(outside))
         document.body.style.setProperty('--' + k, c);
 }
-export function nextPalette() { chosen = palettes[(palettes.indexOf(chosen) + 1) % palettes.length]; try {
-    localStorage.setItem(KEY, chosen.id);
+export function nextPalette() {
+    // Local choices cycle back to the portfolio without changing its saved palette.
+    chosen = palettes[palettes.indexOf(chosen) + 1] ?? portfolioPalette();
+    applyPalette();
 }
-catch { /* Lasts for this visit. */ } applyPalette(); }

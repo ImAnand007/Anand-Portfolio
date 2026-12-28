@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--table:#1b1a18;--ink:#f2eee6;--soft:#c1b8ab;--accent:#d4a776;--night:#1b1a18}
+:root{--table:var(--portfolio-bg);--ink:var(--portfolio-ink);--soft:var(--portfolio-soft);--accent:var(--portfolio-accent);--night:var(--portfolio-bg)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--table);color:var(--ink);font:400 17px/1.5 Archivo,Arial,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;font-weight:650;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 16px;border-radius:99px}
@@ -9,8 +9,8 @@ button:hover{background:#ffffff1f}
 header{position:fixed;z-index:3;inset:0 0 auto;height:60px;display:flex;align-items:center;gap:6px;padding:0 clamp(14px,3vw,36px);background:var(--table);border-bottom:1px solid #ffffff24}
 header b{font-size:19px;font-weight:760}
 #built{margin:0 auto 0 14px;color:var(--soft);font-variant-numeric:tabular-nums}
-#play{background:var(--accent);color:var(--night);min-width:78px}#play:hover{background:#e4bd91}
-#looks{position:absolute;right:clamp(14px,3vw,36px);top:66px;width:min(320px,calc(100vw - 28px));padding:18px;border-radius:16px;background:#23211e;box-shadow:0 20px 50px #0007}
+#play{background:var(--accent);color:var(--night);min-width:78px}#play:hover{background:color-mix(in srgb, var(--portfolio-accent) 79%, white)}
+#looks{position:absolute;right:clamp(14px,3vw,36px);top:66px;width:min(320px,calc(100vw - 28px));padding:18px;border-radius:16px;background:var(--portfolio-paper);box-shadow:0 20px 50px #0007}
 #looks fieldset{border:0}#looks fieldset+fieldset{margin-top:14px}
 #looks legend{font-size:15px;font-weight:650;margin-bottom:6px}
 #looks div{display:flex;flex-wrap:wrap;gap:6px}
@@ -27,5 +27,5 @@ h2{font-size:clamp(38px,5.6vw,84px);font-weight:820;font-stretch:75%;line-height
 #end ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px;margin:44px 0 40px}
 #end li{border-top:3px solid;padding-top:14px}#end p{max-width:36ch}
 h3{font-size:21px;font-weight:740}
-#again{background:var(--night);color:#fff;padding:0 26px;min-height:52px}#again:hover{background:#2d2a26}
+#again{background:var(--night);color:#fff;padding:0 26px;min-height:52px}#again:hover{background:var(--portfolio-surface)}
 @media(max-width:480px){#look{padding:0 12px}#built{margin-left:8px;font-size:15px}}

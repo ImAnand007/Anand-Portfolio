@@ -1,33 +1,50 @@
 /* Keep the keys stable for saved preferences. The menu and Smart Room use Graphite. */
 :root,[data-tone=petal],#menu,#room{
  color-scheme:dark;
- --bg:#1c1f2a;--ink:#f8f9ff;--soft:#ccd5e9;--accent:#a8baff;
- --paper:#252a39;--surface:#30384b;--line:#69789b;--sand:#212637;
- --glow:#394776;--glow-ink:var(--ink);--wash:#292f4b;
- --print:#ede7dc;--print-ink:#282421;
+ --portfolio-bg:#1c1f2a;--portfolio-ink:#f8f9ff;--portfolio-soft:#ccd5e9;--portfolio-accent:#a8baff;
+ --portfolio-paper:#252a39;--portfolio-surface:#30384b;--portfolio-line:#69789b;--portfolio-sand:#212637;
+ --portfolio-glow:#394776;--portfolio-glow-ink:var(--portfolio-ink);--portfolio-wash:#292f4b;
+ --portfolio-print:#ede7dc;--portfolio-print-ink:#282421;
 }
 [data-tone=lotus]{
- --bg:#272016;--accent:#ffd46d;--soft:#efdbc0;
- --paper:#32291c;--surface:#423521;--line:#96805a;--sand:#2e2619;
- --glow:#634617;--wash:#3d2e1a;
+ --portfolio-bg:#272016;--portfolio-accent:#ffd46d;--portfolio-soft:#efdbc0;
+ --portfolio-paper:#32291c;--portfolio-surface:#423521;--portfolio-line:#96805a;--portfolio-sand:#2e2619;
+ --portfolio-glow:#634617;--portfolio-wash:#3d2e1a;
 }
 [data-tone=tide]{
- --bg:#12252f;--accent:#64ddff;--soft:#c3deec;
- --paper:#1b303d;--surface:#244151;--line:#63869a;--sand:#172c38;
- --glow:#1d5065;--wash:#1a3748;
+ --portfolio-bg:#12252f;--portfolio-accent:#64ddff;--portfolio-soft:#c3deec;
+ --portfolio-paper:#1b303d;--portfolio-surface:#244151;--portfolio-line:#63869a;--portfolio-sand:#172c38;
+ --portfolio-glow:#1d5065;--portfolio-wash:#1a3748;
 }
 [data-tone=ember]{
- --bg:#2c1e24;--accent:#ff9c86;--soft:#f3d1ce;
- --paper:#38262d;--surface:#4a3037;--line:#9e7279;--sand:#322128;
- --glow:#663844;--wash:#462932;
+ --portfolio-bg:#2c1e24;--portfolio-accent:#ff9c86;--portfolio-soft:#f3d1ce;
+ --portfolio-paper:#38262d;--portfolio-surface:#4a3037;--portfolio-line:#9e7279;--portfolio-sand:#322128;
+ --portfolio-glow:#663844;--portfolio-wash:#462932;
 }
 [data-tone=pine]{
- --bg:#1d281c;--accent:#bceb71;--soft:#d8e8c4;
- --paper:#263323;--surface:#34442c;--line:#778a68;--sand:#222f20;
- --glow:#405526;--wash:#2d3e25;
+ --portfolio-bg:#1d281c;--portfolio-accent:#bceb71;--portfolio-soft:#d8e8c4;
+ --portfolio-paper:#263323;--portfolio-surface:#34442c;--portfolio-line:#778a68;--portfolio-sand:#222f20;
+ --portfolio-glow:#405526;--portfolio-wash:#2d3e25;
 }
 [data-tone=plum]{
- --bg:#281e32;--accent:#eda6ff;--soft:#e7d2ef;
- --paper:#352640;--surface:#443051;--line:#937aa3;--sand:#30223a;
- --glow:#523864;--wash:#3c294b;
+ --portfolio-bg:#281e32;--portfolio-accent:#eda6ff;--portfolio-soft:#e7d2ef;
+ --portfolio-paper:#352640;--portfolio-surface:#443051;--portfolio-line:#937aa3;--portfolio-sand:#30223a;
+ --portfolio-glow:#523864;--portfolio-wash:#3c294b;
+}
+
+/* Short aliases used by the portfolio and project overview pages. */
+:where(:root,[data-tone],#menu,#room){
+ --bg:var(--portfolio-bg);
+ --ink:var(--portfolio-ink);
+ --soft:var(--portfolio-soft);
+ --accent:var(--portfolio-accent);
+ --paper:var(--portfolio-paper);
+ --surface:var(--portfolio-surface);
+ --line:var(--portfolio-line);
+ --sand:var(--portfolio-sand);
+ --glow:var(--portfolio-glow);
+ --glow-ink:var(--portfolio-glow-ink);
+ --wash:var(--portfolio-wash);
+ --print:var(--portfolio-print);
+ --print-ink:var(--portfolio-print-ink);
 }

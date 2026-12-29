@@ -319,6 +319,9 @@ html:has(dialog[open]){overflow:hidden}
 .deck figcaption{font-size:14px;font-weight:600;padding:9px 2px 11px}
 .deck button{position:absolute;bottom:-56px;left:50%;translate:-50%;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:.3em;white-space:nowrap}
 .about .big{margin-bottom:34px}
+.about .bio .big{margin-bottom:18px}
+.about .bio .t + .t{margin-top:14px}
+.about .bio .stats{margin-top:24px}
 .stats{display:grid;grid-template-columns:1fr 1fr}
 .stats li{border-top:1.5px solid;padding:14px 18px 26px 0}
 .stats b{display:block;font-size:clamp(42px,4.8vw,76px);line-height:1;font-variant-numeric:tabular-nums}
@@ -838,7 +841,7 @@ footer>.deva{color:#ffe067}
 <p class="menu-masthead"><strong>Index</strong><span>Anand Kumar</span></p>
 <button type="button" class="close">Close <span aria-hidden="true"></span></button>
 <nav class="menulist" aria-label="Main"><ol class="cond">
-<li><a href="#who" data-peek="0"><span class="menu-number" aria-hidden="true">01</span><span class="menu-title">Who I am</span></a></li><li><a href="#room" data-peek="1"><span class="menu-number" aria-hidden="true">02</span><span class="menu-title">Smart room</span></a></li><li><a href="#projects" data-peek="2"><span class="menu-number" aria-hidden="true">03</span><span class="menu-title">Projects</span></a></li><li><a href="#photos" data-peek="3"><span class="menu-number" aria-hidden="true">04</span><span class="menu-title">Photographs</span></a></li><li><a href="#podcasts" data-peek="4"><span class="menu-number" aria-hidden="true">05</span><span class="menu-title">Podcasts</span></a></li><li><a href="#resume" data-peek="5"><span class="menu-number" aria-hidden="true">06</span><span class="menu-title">Résumé</span></a></li><li><a href="#contact" data-peek="6"><span class="menu-number" aria-hidden="true">07</span><span class="menu-title">Contact</span></a></li></ol></nav>
+<li><a href="#who" data-peek="0"><span class="menu-number" aria-hidden="true">01</span><span class="menu-title">About me</span></a></li><li><a href="#room" data-peek="1"><span class="menu-number" aria-hidden="true">02</span><span class="menu-title">Smart room</span></a></li><li><a href="#projects" data-peek="2"><span class="menu-number" aria-hidden="true">03</span><span class="menu-title">Projects</span></a></li><li><a href="#photos" data-peek="3"><span class="menu-number" aria-hidden="true">04</span><span class="menu-title">Photographs</span></a></li><li><a href="#podcasts" data-peek="4"><span class="menu-number" aria-hidden="true">05</span><span class="menu-title">Podcasts</span></a></li><li><a href="#resume" data-peek="5"><span class="menu-number" aria-hidden="true">06</span><span class="menu-title">Résumé</span></a></li><li><a href="#contact" data-peek="6"><span class="menu-number" aria-hidden="true">07</span><span class="menu-title">Contact</span></a></li></ol></nav>
 <div class="side"><div class="peek">
  <img class="on portrait" src="photos/scarf.webp" alt="" loading="lazy">
  <img src="photos/previews/room.webp" alt="" loading="lazy">
@@ -956,7 +959,7 @@ footer>.deva{color:#ffe067}
 
 
 <section class="who pad" id="who">
- <h2>Behind the <i>work.</i></h2>
+ <h2>About <i>me</i></h2>
  <p class="say cond">I wire <i>rooms</i> <span class="chip" aria-hidden="true"><img src="photos/previews/night-lights.webp" alt="" loading="lazy"></span> that notice you, build <i>tools</i> <span class="chip" aria-hidden="true"><img src="photos/lightrig.webp" alt="" loading="lazy"></span> that open in a browser, and point a <i>camera</i> <span class="chip" aria-hidden="true"><img src="photos/previews/stage.webp" alt="" loading="lazy"></span> at whatever happens next.</p>
  <div class="about">
   <div class="deck" role="group" aria-label="Photos of Anand">
@@ -964,7 +967,11 @@ footer>.deva{color:#ffe067}
    <figure><img src="photos/scarf.webp" alt="Anand in a checked shirt and bright pink scarf on a misty road" loading="lazy" width="1000" height="1250"><figcaption>A misty morning</figcaption></figure>
    <figure><img src="photos/sky.webp" alt="Anand in a red T-shirt, looking up against a pale sky" loading="lazy" width="900" height="1200"><figcaption>Looking up</figcaption></figure>
    <button type="button">Next photo</button></div>
-  <div><p class="big" data-in>I’m from Bokaro and I study Electronics and Communication in Haldia. I lean towards hardware, but most of what I make ends up as something you can open and try on this page.</p>
+  <div class="bio">
+   <p class="big" data-in>I’m from Bokaro, and I study Electronics and Communication Engineering at Haldia Institute of Technology. I enjoy projects where a change I make has a result I can see, hear or test.</p>
+   <p class="t" data-in>I’m especially interested in embedded systems and how hardware and software work together. My <a href="#room">Smart Room</a> started with an ESP32 and two sensors. I also build interactive web tools, Windows utilities and Godot games about computer hardware. I’m currently working on Python, data structures and algorithms, and embedded programming.</p>
+   <p class="t" data-in>Away from the keyboard, I enjoy photography and filming podcasts. I’ve photographed Kshitij at IIT Kharagpur and filmed conversations with faculty at Haldia. I like working with light and framing, and I explore the same ideas in LightRig, my browser-based studio lighting tool.</p>
+   <p class="t" data-in>I like getting a project into someone’s hands early and seeing where they get stuck. Crowded interfaces frustrate me, so I try to make the first step clear and give each control a purpose.</p>
   <ul class="stats"><li data-in><b class="cond" data-n="9">9</b><span>projects to look through here</span></li><li data-in><b class="cond" data-n="7">7</b><span>of them run in your browser</span></li><li data-in><b class="cond" data-n="2">2</b><span>sensors run the smart room</span></li><li data-in><b class="cond">2029</b><span>when I finish my B.Tech</span></li></ul></div>
  </div>
 </section>

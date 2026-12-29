@@ -76,12 +76,30 @@ section{position:relative}
 .js [data-in]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--e),transform .7s var(--e)}
 .js [data-in].in{opacity:1;transform:none}
 
-/* loading page, drawn by load.js. The animation is only a way out if that script never runs. */
-.pre{position:fixed;inset:0;z-index:80;background:#000;color:#fff;animation:gone 0s 10s forwards}
-.pre canvas{position:absolute;inset:0;width:100%;height:100%}
-.pre p{position:absolute;left:0;right:0;text-align:center;font-weight:650;font-size:17px;font-variant-numeric:tabular-nums;transition:opacity .2s}
-@keyframes gone{to{visibility:hidden}}
-.loading{overflow:hidden}
+/* Fade the cover, briefly hold the framed homepage, then fill the viewport. */
+.loading{
+ overflow:hidden;overscroll-behavior:none;
+ --intro-matte:color-mix(in srgb,var(--bg),black 28%);
+ --intro-line:color-mix(in srgb,var(--accent) 62%,var(--line));
+ --intro-start:.90;--intro-fade:240ms;--intro-hold:170ms;--intro-grow:680ms;
+}
+.pre{position:fixed;inset:0;z-index:80;overflow:hidden;animation:intro-hide 0s 5s forwards}
+.pre::after{content:"";position:absolute;inset:0;background:var(--intro-matte,var(--bg))}
+.loading .pre::before{
+ content:"";position:absolute;inset:0 0 auto;height:100svh;
+ border:1px solid var(--intro-line);border-radius:16px;box-shadow:0 0 0 10vmax var(--intro-matte);
+}
+.loading :is(.stage,.nav),.loading .pre::before{scale:var(--intro-start);transform-origin:50% 50svh}
+.revealing .pre::after{animation:intro-vanish var(--intro-fade) ease-out both}
+.opening :is(.stage,.nav){animation:intro-zoom var(--intro-grow) var(--e) var(--intro-hold) both}
+.opening .pre::before{
+ animation:intro-zoom var(--intro-grow) var(--e) var(--intro-hold) both,
+  intro-border var(--intro-grow) ease-out var(--intro-hold) both;
+}
+@keyframes intro-hide{to{visibility:hidden}}
+@keyframes intro-vanish{to{opacity:0}}
+@keyframes intro-zoom{from{scale:var(--intro-start)}to{scale:1}}
+@keyframes intro-border{65%{border-color:var(--intro-line)}to{border-color:transparent;border-radius:0}}
 .deva{font:400 1em/1.3 Rozha,serif;letter-spacing:0}
 
 /* nav */
@@ -854,7 +872,7 @@ footer>.deva{color:var(--accent)}
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
-<div class="pre" aria-hidden="true"><canvas></canvas><p></p></div><script src="load.js?v=773ca2958c4f"></script><noscript><style>.pre{display:none}</style></noscript>
+<div class="pre" aria-hidden="true"></div><script src="load.js?v=8eff77a3d4b9"></script><noscript><style>.pre{display:none}</style></noscript>
 <header class="nav"><a class="n" href="#top" aria-label="Anand Kumar, home"><span class="brand-mark" aria-hidden="true"></span>Anand<i>Kumar</i></a>
 <nav class="quick" aria-label="Quick links"><a href="#room">Smart room</a><a href="#projects">Projects</a><a href="#photos">Photographs</a><a href="#resume">Résumé</a></nav>
 <button id="open" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button></header>

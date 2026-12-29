@@ -230,7 +230,7 @@ html:has(dialog[open]){overflow:hidden}
 #menu .peek img[src*=resume]{object-position:left}
 #tree small{font-size:15px;color:var(--soft)}
 
-/* 00 hero: the photo card shrinks, flips, then expands to fill the screen. */
+/* 00 hero: the photo card flips and grows as the page scrolls. */
 .hero{height:max(100svh,530px)}
 .js.move .hero{height:calc(max(100svh,530px) + max(82svh,320px))}
 .stage{position:sticky;top:0;height:max(100svh,530px);overflow:hidden;perspective:1500px;background:var(--bg)}
@@ -240,7 +240,7 @@ html:has(dialog[open]){overflow:hidden}
 .lines p.serif{font-family:InstSerif,Georgia,serif;font-style:italic;color:var(--accent)}
 .lines s{text-decoration:none;color:var(--soft);margin:0 .22em}
 .card{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.front,.back{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border-radius:var(--r,0)}
+.front,.back{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
 .back{
  transform:rotateY(180deg);display:grid;place-items:center;
  background:radial-gradient(ellipse at center,var(--glow),transparent 74%),var(--paper);
@@ -1064,5 +1064,5 @@ footer>.deva{color:var(--accent)}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=1defad1f33d0" defer></script>
+<script src="site.js?v=0481dd64f34a" defer></script>
 </body></html>

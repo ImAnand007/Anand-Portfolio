@@ -61,10 +61,6 @@ function portfolioPalette() {
 }
 
 let chosen = portfolioPalette();
-window.addEventListener('portfolio-tone-change', () => {
-    chosen = portfolioPalette();
-    applyPalette();
-});
 /** Colours the whole app for the theme that is on. */
 export function applyPalette() {
     const dark = document.body.classList.contains('dark'), outside = shell(chosen, dark), tiles = { ...colours(chosen, dark), ground: dark ? mix(outside.bg, '#000000', .35) : mix(outside.bg, outside.ink, .1) };
@@ -74,7 +70,7 @@ export function applyPalette() {
         document.body.style.setProperty('--' + k, c);
 }
 export function nextPalette() {
-    // Local choices cycle back to the portfolio without changing its saved palette.
+    // Local choices cycle back to the portfolio without changing the site palette.
     chosen = palettes[palettes.indexOf(chosen) + 1] ?? portfolioPalette();
     applyPalette();
 }

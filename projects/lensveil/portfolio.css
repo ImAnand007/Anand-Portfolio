@@ -1,5 +1,5 @@
 /* Match the portfolio while supporting LensVeil's light-mode toggle. */
-:root[data-tone] {
+:root {
   --canvas: var(--portfolio-bg);
   --surface: var(--portfolio-paper);
   --raised: var(--portfolio-surface);
@@ -10,7 +10,7 @@
   --on-accent: var(--portfolio-bg);
   --accent-text: var(--accent);
 }
-:root[data-tone].light {
+:root.light {
   --canvas: color-mix(in srgb, var(--accent) 8%, white);
   --surface: color-mix(in srgb, var(--accent) 14%, #f4f4f2);
   --raised: color-mix(in srgb, var(--accent) 20%, #e7e7e4);

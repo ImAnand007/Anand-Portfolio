@@ -1,20 +1,15 @@
-/* Keep the keys stable for saved preferences. Graphite is the default. */
-:root,[data-tone=petal]{
+/* One violet accent for the portfolio and project pages. */
+:root{
  color-scheme:dark;
- --portfolio-bg:#191a1e;--portfolio-ink:#f4f3f5;--portfolio-soft:#c5c2c9;--portfolio-accent:#f36b73;
- --portfolio-paper:#23242b;--portfolio-surface:#2d2e36;--portfolio-line:#62616a;--portfolio-sand:#202126;
- --portfolio-glow:color-mix(in srgb,var(--portfolio-accent) 26%,var(--portfolio-bg));--portfolio-glow-ink:var(--portfolio-ink);
- --portfolio-wash:color-mix(in srgb,var(--portfolio-accent) 10%,var(--portfolio-paper));
- --portfolio-print-accent:#a12836;--portfolio-print:#f8f8fc;--portfolio-print-ink:#191a1e;
+ --portfolio-bg:#17171b;--portfolio-ink:#f5f4f7;--portfolio-soft:#c7c4cf;--portfolio-accent:#b7a1ff;
+ --portfolio-paper:#202025;--portfolio-surface:#2a2931;--portfolio-line:#595764;--portfolio-sand:#1c1c22;
+ --portfolio-glow:#413b56;--portfolio-glow-ink:var(--portfolio-ink);
+ --portfolio-wash:#2f2d3b;
+ --portfolio-print-accent:#5436a3;--portfolio-print:#f7f6fa;--portfolio-print-ink:var(--portfolio-bg);
 }
-[data-tone=lotus]{--portfolio-accent:#ffd46d;--portfolio-print-accent:#784907}
-[data-tone=tide]{--portfolio-accent:#64ddff;--portfolio-print-accent:#00617c}
-[data-tone=ember]{--portfolio-accent:#ff9c86;--portfolio-print-accent:#9b3220}
-[data-tone=pine]{--portfolio-accent:#bceb71;--portfolio-print-accent:#386410}
-[data-tone=plum]{--portfolio-accent:#eda6ff;--portfolio-print-accent:#783088}
 
 /* Short aliases used by the portfolio and project overview pages. */
-:where(:root,[data-tone]){
+:where(:root){
  --bg:var(--portfolio-bg);
  --ink:var(--portfolio-ink);
  --soft:var(--portfolio-soft);

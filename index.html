@@ -214,21 +214,22 @@ html:has(dialog[open]){overflow:hidden}
 #menu .peek img[src*=resume]{object-position:left}
 #tree small{font-size:15px;color:var(--soft)}
 
-/* 00 hero: the photo card flips and grows as the page scrolls. */
-.hero{height:max(100svh,530px)}
-.js.move .hero{height:calc(max(100svh,530px) + max(82svh,320px))}
-.stage{position:sticky;top:0;height:max(100svh,530px);overflow:hidden;perspective:1500px;background:var(--bg)}
-.lines{position:absolute;inset:0;display:grid;align-content:center;gap:1.4vw;white-space:nowrap;opacity:0}
+/* The photo card recedes before it turns, then comes forward on its reverse. */
+.hero{--stage-height:max(100svh,480px);height:var(--stage-height)}
+.js.move .hero{height:calc(var(--stage-height) + max(112svh,440px))}
+.stage{position:sticky;top:0;height:var(--stage-height);overflow:hidden;perspective:1600px;perspective-origin:50% calc(50% + var(--bar) / 2);background:var(--bg)}
+.lines{position:absolute;inset:var(--bar) 0 0;display:grid;align-content:center;gap:2vw;white-space:nowrap;opacity:0}
 .move .lines{opacity:1}
 .lines p{will-change:transform;font-size:clamp(54px,8.4vw,140px);line-height:1}
 .lines p.serif{font-family:InstSerif,Georgia,serif;font-style:italic;color:var(--accent)}
 .lines s{text-decoration:none;color:var(--soft);margin:0 .22em}
-.card{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.card{position:absolute;inset:var(--bar) 0 0;transform-style:preserve-3d;will-change:transform}
 .front,.back{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
 .back{
  transform:rotateY(180deg);display:grid;place-items:center;
  background:radial-gradient(ellipse at center,var(--glow),transparent 74%),var(--paper);
  color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 44%,var(--paper));
+ border-radius:16px;
  font-size:clamp(58px,min(28vw,38svh),270px);
 }
 .back-mark{position:relative;text-align:center}
@@ -251,10 +252,6 @@ html:has(dialog[open]){overflow:hidden}
 .intro .b:not(.q):hover{background:var(--ink)}
 .front h1{font-size:clamp(52px,min(7.1vw,14svh),120px);line-height:.98;letter-spacing:-.045em;font-weight:760;margin:0 0 clamp(18px,3.4svh,38px)}
 .front h1 span{display:block}
-.claim{font-size:clamp(23px,min(3vw,5.3svh),42px);font-weight:650;letter-spacing:-.02em}
-.rot{display:grid}
-.rot i{grid-area:1/1;font-size:1.14em;line-height:1.08;padding-bottom:.08em;opacity:0;transform:translateY(.4em);transition:opacity .18s,transform 0s .2s;white-space:nowrap}
-.rot i.on{opacity:1;transform:none;transition:opacity .4s .2s,transform .6s .2s var(--e)}
 .ui .big{margin:14px 0 22px;max-width:38ch;font-size:clamp(16px,1.2vw,20px);color:var(--soft)}
 .ui .row{margin-top:clamp(14px,2.6svh,24px)}
 
@@ -262,10 +259,8 @@ html:has(dialog[open]){overflow:hidden}
 .who{background:var(--sand)}
 .say{font-size:clamp(29px,4.1vw,64px);line-height:1.1;max-width:18em;text-wrap:pretty}
 .say span,.say i{transition:opacity .35s}
-.js.move .say .w{opacity:.2}.js.move .say .w.on{opacity:1}
-.say i{font-size:1.12em;line-height:.9;color:inherit}
-.chip{display:inline-block;vertical-align:-.1em;width:1.55em;height:.82em;border-radius:99px;overflow:hidden;margin:0 .06em}
-.chip img{width:100%;height:100%;object-fit:cover}
+.js.move .say .w{opacity:.56}.js.move .say .w.on{opacity:1}
+.say i{font-size:1.12em;line-height:.9}
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,8vw,130px);margin-top:clamp(44px,6vw,96px);align-items:center}
 .deck{position:relative;width:min(100%,370px);aspect-ratio:.8;margin:0 auto 56px}
 .deck figure{position:absolute;inset:0;padding:10px 10px 0;border-radius:14px;background:var(--print);color:var(--print-ink);box-shadow:0 14px 34px #16130f38;display:flex;flex-direction:column;transition:transform .6s var(--e),opacity .4s;transform:rotate(calc(var(--k)*5deg - 3deg)) translate(calc(var(--k)*13px),calc(var(--k)*-5px));z-index:calc(9 - var(--k))}
@@ -504,7 +499,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .front h1{font-size:clamp(37px,11vw,84px);margin-bottom:12px}
  .front h1 span{display:inline-block}
  .front h1 span+span{margin-inline-start:.08em}
- .claim{font-size:clamp(23px,6.4vw,40px)}
 }
 @media(max-width:740px),(max-aspect-ratio:3/4){
  .ui .big{display:none}
@@ -565,50 +559,48 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .front{
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;
  align-items:center;justify-items:center;isolation:isolate;
- padding:calc(var(--bar) + 24px) var(--g) 32px;
+ padding:16px var(--g);
  background-image:radial-gradient(#ffffff23 .75px,transparent .75px);
  background-size:16px 16px;
 }
 .intro{
- z-index:2;grid-area:1/1;width:min(100%,720px);text-align:center;container-type:inline-size;
+ z-index:2;grid-area:1/1;width:min(100%,670px);text-align:center;container-type:inline-size;
  background:var(--journal);border:1px solid var(--line);
  border-radius:16px 16px 44px 16px;padding:clamp(15px,3vw,46px);
  box-shadow:0 14px 38px #0006;
 }
 .intro .eye{display:block;margin:0 0 12px;color:var(--soft);font-weight:720;text-transform:uppercase;letter-spacing:.13em;font-size:clamp(9px,1.1vw,13px)}
 .intro .eye:after{display:none}
-.front h1{font-size:clamp(29px,13.8cqw,102px);line-height:.97;letter-spacing:-.045em;margin:0 0 20px;font-weight:810;white-space:nowrap}
+.front h1{font-size:clamp(29px,13.1cqw,96px);line-height:1.04;letter-spacing:-.036em;margin:0 0 16px;font-weight:810;white-space:nowrap}
 .front h1 span{display:inline;color:inherit;margin:0}
 .front h1 span:last-child{color:var(--accent)}
-.intro .claim{font-size:clamp(16px,2.1vw,29px);line-height:1.18;letter-spacing:-.035em;margin:0;min-height:2.36em}
-.front .rot{min-width:0}
-.front .rot i{color:var(--accent)}
+.intro .claim{font-size:clamp(16px,1.95vw,25px);line-height:1.32;letter-spacing:-.01em;font-weight:560}
+.intro .claim i{font-size:1.2em}
 .ui .row{justify-content:center;margin-top:10px}
 .intro .b:not(.q){background:var(--accent);color:#19191d}
 .intro .b:not(.q):hover{background:var(--ink)}
 .hero-resume{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:14px}
-.hero-visual{position:absolute;inset:var(--bar) 0 0;pointer-events:none}
+.hero-visual{position:absolute;inset:0;pointer-events:none}
 .hero-visual .hero-photo{
  position:absolute;margin:0;padding:8px 8px 0;background:#fffdf6;
  border:1px solid #30263a;border-radius:5px;box-shadow:4px 7px 0 #30263a;
  height:auto;
 }
-.hero-visual :is(.field-top,.field-left){translate:calc(-1 * var(--spread,0px))}
-.hero-visual :is(.hero-portrait,.field-right){translate:var(--spread,0px)}
 .hero-visual img{display:block;width:100%;height:auto;object-fit:cover;border-radius:2px}
+.hero-visual picture{height:auto}
 .hero-visual .hero-caption{position:static;display:block;color:#30263a;padding:6px 1px;font-size:clamp(9px,1vw,13px);font-weight:720}
-.hero-visual .field-top{width:clamp(205px,25vw,420px);left:2%;top:5%;transform:rotate(-10deg)}
-.hero-visual .field-left{width:clamp(190px,22vw,345px);left:2%;bottom:5%;transform:rotate(7deg)}
-.hero-visual .hero-portrait{width:clamp(185px,20vw,345px);right:3%;left:auto;top:6%;transform:rotate(9deg);max-height:none}
-.hero-visual .hero-portrait img{aspect-ratio:4/5}
+.hero-visual .field-top{width:min(24vw,36svh,410px);left:3%;top:6%;transform:rotate(-7deg)}
+.hero-visual .field-left{width:min(21vw,32svh,340px);left:4%;bottom:6%;transform:rotate(5deg)}
+.hero-visual .hero-portrait{width:min(20vw,29svh,330px);right:5%;left:auto;top:6%;transform:rotate(6deg);max-height:none}
+.hero-visual .hero-portrait img{aspect-ratio:1;object-position:50% 35%}
 .hero-visual .field-photo img{aspect-ratio:16/10}
-.hero-visual .field-top img{object-position:50% 66%}
-.hero-visual .field-left img{object-position:50% 61%}
-.hero-visual .field-right img{object-position:50% 36%}
-.hero-visual .field-right{width:clamp(180px,23vw,390px);right:2%;bottom:5%;transform:rotate(-8deg)}
+.hero-visual .field-top img{object-position:50% 51%}
+.hero-visual .field-left img{object-position:50% 54%}
+.hero-visual .field-right img{object-position:50% 23%}
+.hero-visual .field-right{width:min(22vw,33svh,380px);right:3%;bottom:7%;transform:rotate(-5deg)}
 .stage{background:var(--bg)}
 .stage .lines{color:var(--soft)}
-.stage .lines p{color:inherit;opacity:.26}
+.stage .lines p{color:inherit;opacity:.19}
 
 .nav:before{background:var(--journal);opacity:.97}
 .nav{color:var(--ink)}
@@ -637,7 +629,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 .who{--bg:var(--leaf)}
 .who h2{margin-bottom:28px}
-.who .say{font-size:clamp(26px,4.2vw,65px);max-width:23ch}
+.who .say{font-size:clamp(26px,4vw,62px);max-width:30ch;line-height:1.18;letter-spacing:-.018em;font-weight:640}
 .who .about{background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 7px 0 var(--ink);padding:clamp(20px,5vw,65px);gap:clamp(22px,5vw,70px)}
 .who .deck{justify-self:center}
 .ex{--bg:var(--poster)}
@@ -657,20 +649,20 @@ footer{background:var(--journal);color:var(--ink)}
 footer>.deva{color:var(--accent)}
 
 @media(max-width:1000px){
- .hero-visual .field-top{width:25vw}
- .hero-visual .field-left{width:22vw}
- .hero-visual .hero-portrait{width:23vw}
- .hero-visual .field-right{width:25vw}
+ .hero-visual .field-top{width:min(24vw,36svh)}
+ .hero-visual .field-left{width:min(22vw,32svh)}
+ .hero-visual .hero-portrait{width:min(23vw,29svh)}
+ .hero-visual .field-right{width:min(24vw,33svh)}
 }
 @media(max-width:740px){
- .front{padding-top:calc(var(--bar) + 8px)}
+ .front{padding-block:8px}
  .intro{width:min(100%,535px);box-shadow:0 10px 32px #0007}
  .front h1{font-size:clamp(27px,13.5cqw,64px);margin-bottom:14px}
- .intro .claim{min-height:1.3em}
- .hero-visual .field-top{width:44vw;top:6%;left:1%}
- .hero-visual .hero-portrait{width:37vw;top:3%;right:5%}
- .hero-visual .field-left{width:47vw;bottom:4%;left:0}
- .hero-visual .field-right{width:48vw;bottom:6%;right:0}
+ .ui .row .b{gap:6px;padding-inline:10px;font-size:clamp(12px,3.35vw,14px);min-height:44px}
+ .hero-visual .field-top{width:min(40vw,27svh);top:6%;left:5%}
+ .hero-visual .hero-portrait{width:min(36vw,24svh);top:5%;right:5%}
+ .hero-visual .field-left{width:min(41vw,26svh);bottom:5%;left:5%}
+ .hero-visual .field-right{width:min(39vw,26svh);bottom:6%;right:5%}
  .hero-visual .hero-photo{padding:5px 5px 0}
  .hero-visual .hero-caption{padding-block:4px}
  .rg{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "demo" "board";gap:18px}
@@ -684,19 +676,85 @@ footer>.deva{color:var(--accent)}
  .cvg>div+div{border-left:0;border-top:1px solid var(--line)}
 }
 @media(max-width:370px){
- .front .rot i{white-space:normal}
- .ui .row .b{font-size:13px;min-height:44px}
+ .ui .row .b span{display:none}
+}
+@media(max-width:740px) and (max-height:580px){
+ .front{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
+  gap:7px 12px;
+ }
+ .intro{grid-area:2/1/3/-1;padding:10px}
+ .intro .eye{margin-bottom:7px}
+ .front h1{margin-bottom:8px}
+ .ui .row{margin-top:7px;gap:6px}
+ .ui .row .b{padding:6px 8px}
+ .hero-resume{min-height:28px;margin-top:0}
+ .hero-visual{display:contents}
+ .hero-visual .hero-photo{position:relative;inset:auto;width:min(100%,29vw,128px)}
+ .hero-visual .field-top{grid-area:1/1;transform:rotate(-4deg)}
+ .hero-visual .hero-portrait{grid-area:1/2;transform:rotate(4deg)}
+ .hero-visual .field-left{grid-area:3/1;transform:rotate(3deg)}
+ .hero-visual .field-right{grid-area:3/2;transform:rotate(-3deg)}
+ .hero-visual .hero-photo img{aspect-ratio:auto;height:clamp(54px,14svh,82px)}
+ .hero-visual .hero-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){.js [data-in]{opacity:1;transform:none}}
 
 /* A circuit-board illustration marks the entrance to the project reel. */
-.work{position:relative;isolation:isolate}
+.work{position:relative;isolation:isolate;scroll-margin-top:clamp(27px,3vw,40px)}
 .work::before,.work::after{
  content:"";position:absolute;pointer-events:none;inset-inline:0;height:18px;
  background:var(--accent);z-index:-1;
 }
 .work::before{top:0;clip-path:polygon(0 0,100% 0,100% 40%,72% 40%,70% 100%,35% 100%,33% 40%,0 40%)}
 .work::after{bottom:0;clip-path:polygon(0 72%,21% 72%,23% 0,60% 0,62% 72%,100% 72%,100% 100%,0 100%)}
+.project-seam{
+ position:absolute;top:0;left:50%;translate:-50% -46%;display:flex;
+ align-items:center;gap:clamp(20px,6vw,96px);z-index:1;pointer-events:none;
+}
+.seam-sticker{
+ --tilt:-12deg;
+ display:grid;place-items:center;width:clamp(49px,5.5vw,81px);aspect-ratio:1;
+ border:2px solid var(--ink);border-radius:24% 30% 26% 32%;rotate:var(--tilt);
+ color:var(--accent);background:var(--paper);box-shadow:3px 4px 0 var(--bg);
+}
+.seam-sticker:nth-child(2){--tilt:7deg;translate:0 10%}
+.seam-sticker:nth-child(3){--tilt:13deg}
+.seam-sticker>span{position:relative;width:60%;aspect-ratio:1}
+/* ESP32 module */
+.seam-board{
+ background:repeating-linear-gradient(0deg,currentColor 0 8%,transparent 8% 17%) 50% 63%/100% 78% no-repeat;
+}
+.seam-board>span{
+ position:absolute;inset:3% 16% 0;border:2px solid currentColor;border-radius:12%;
+ background:var(--paper);
+}
+.seam-board>span::before{
+ content:"";position:absolute;inset:9% 12% 64%;background:repeating-linear-gradient(90deg,currentColor 0 18%,transparent 18% 31%);
+}
+.seam-board>span::after{
+ content:"";position:absolute;inset:46% 14% 13%;background:currentColor;border-radius:15%;
+}
+/* LightRig spotlight and cone */
+.seam-spot::before{
+ content:"";position:absolute;inset:8% 52% 45% 0;
+ background:currentColor;clip-path:polygon(0 24%,65% 24%,100% 0,100% 100%,65% 76%,0 76%);
+}
+.seam-spot::after{
+ content:"";position:absolute;inset:2% 0 39% 51%;
+ background:color-mix(in srgb,currentColor 65%,transparent);clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);
+}
+.seam-spot>span{
+ position:absolute;inset:55% 36% 7% 6%;background:currentColor;
+ clip-path:polygon(42% 0,58% 0,58% 32%,100% 100%,77% 100%,50% 57%,22% 100%,0 100%,42% 32%);
+}
+/* Compute Ascension server rack */
+.seam-sticker>.seam-rack{
+ border:2px solid currentColor;border-radius:10%;width:48%;
+ background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 9px) 50% 28%/72% calc(100% - 10px) no-repeat;
+}
+.seam-rack>span{position:absolute;left:16%;bottom:10%;width:15%;aspect-ratio:1;background:currentColor;border-radius:50%;box-shadow:8px 0 0 currentColor}
 .work .head{grid-template-columns:minmax(0,1fr) minmax(240px,.61fr);align-items:center}
 .work .head h2{max-width:10ch;margin-bottom:20px}
 .work .head h2 i{position:relative;display:inline-block;color:var(--accent);font-weight:400}
@@ -852,18 +910,18 @@ footer>.deva{color:var(--accent)}
 
 <main>
 <section class="hero" id="top"><div class="stage">
- <div class="lines" aria-hidden="true"><p class="serif" data-dir="-1">rooms that notice you<s>•</s>tools you can open<s>•</s>nights worth a photograph<s>•</s>rooms that notice you<s>•</s>tools you can open</p><p class="cond" data-dir="1">Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film<s>•</s>Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film</p></div>
+ <div class="lines" aria-hidden="true"><p class="serif" data-dir="-1">Rooms that notice motion<s>·</s>Tools for the browser<s>·</s>Rooms that notice motion</p><p class="cond" data-dir="1">Electronics<s>·</s>Software<s>·</s>Photography<s>·</s>Electronics<s>·</s>Software<s>·</s>Photography</p></div>
  <div class="card"><div class="front">
  <div class="hero-visual">
-  <button type="button" class="field-photo field-top hero-photo" data-open data-cap="Through the arch" aria-label="Enlarge photo: Through the arch"><img src="photos/field-archway.webp" alt="A white stone archway framed by trees and blue sky" width="640" height="640"><span class="hero-caption">Through the arch</span></button>
-  <button type="button" class="field-photo field-left hero-photo" data-open data-cap="Lights on the water" aria-label="Enlarge photo: Lights on the water"><img src="photos/field-river-lights.webp" alt="Lights from a boat and the shore reflected on dark water" width="480" height="640"><span class="hero-caption">Lights on the water</span></button>
-  <button type="button" class="hero-portrait hero-photo" data-open data-cap="Howrah Bridge, Kolkata" aria-label="Enlarge photo: Howrah Bridge, Kolkata"><picture><source media="(max-width:479px)" srcset="photos/hero-phone.webp"><img src="photos/hero.webp" alt="Anand in a denim jacket, with Howrah Bridge behind" width="1500" height="2065" fetchpriority="high"></picture><span class="hero-caption">Howrah Bridge, Kolkata</span></button>
-  <button type="button" class="field-photo field-right hero-photo" data-open data-cap="By the river" aria-label="Enlarge photo: By the river"><img src="photos/field-riverbank.webp" alt="Anand in a blue shirt beside a grassy riverbank" width="1440" height="1080"><span class="hero-caption">By the river</span></button>
+  <button type="button" class="field-photo field-top hero-photo" data-open data-cap="A stone arch framed by trees" aria-label="Enlarge photo: A stone arch framed by trees"><img src="photos/field-archway.webp" alt="A white stone archway framed by trees and blue sky" width="640" height="640"><span class="hero-caption">Through the arch</span></button>
+  <button type="button" class="field-photo field-left hero-photo" data-open data-cap="Boat lights reflected on the river after dark" aria-label="Enlarge photo: Boat lights on the river"><img src="photos/field-river-lights.webp" alt="Lights from a boat and the shore reflected on dark water" width="480" height="640"><span class="hero-caption">River at night</span></button>
+  <button type="button" class="hero-portrait hero-photo" data-open data-full="photos/hero.webp" data-cap="Anand at Howrah Bridge, Kolkata" aria-label="Enlarge photo: Anand at Howrah Bridge, Kolkata"><picture><source media="(max-width:479px)" srcset="photos/hero-phone.webp"><img src="photos/hero.webp" alt="Anand in a denim jacket, with Howrah Bridge behind" width="1500" height="2065" fetchpriority="high"></picture><span class="hero-caption">Howrah Bridge</span></button>
+  <button type="button" class="field-photo field-right hero-photo" data-open data-cap="Anand beside a grassy riverbank in daylight" aria-label="Enlarge photo: Anand by the river"><img src="photos/field-riverbank.webp" alt="Anand in a blue shirt beside a grassy riverbank" width="1440" height="1080"><span class="hero-caption">By the river</span></button>
  </div>
  <div class="intro"><p class="eye">Electronics, software &amp; photography</p>
   <h1 aria-label="Anand Kumar"><span aria-hidden="true">Anand</span> <span aria-hidden="true">Kumar</span></h1>
   <div class="ui">
-   <p class="claim"><span class="sr">I build and photograph things.</span><span aria-hidden="true">I make <span class="rot"><i class="on">rooms that notice you.</i><i>tools you can open.</i><i>pictures that stay.</i><i>games about chips.</i></span></span></p>
+   <p class="claim">I build rooms that notice motion<br>and <i>tools that run in your browser.</i></p>
    <div class="row"><a class="b" href="#projects">Explore projects <span aria-hidden="true">↘</span></a><a class="b q" href="#room">Try the Smart Room</a></div>
    <a class="hero-resume" href="Anand-Kumar-Resume.pdf" download>Download résumé</a>
   </div>
@@ -872,6 +930,11 @@ footer>.deva{color:var(--accent)}
 </div></section>
 
 <section class="work pad" id="projects">
+ <div class="project-seam" aria-hidden="true">
+  <span class="seam-sticker"><span class="seam-board"><span></span></span></span>
+  <span class="seam-sticker"><span class="seam-spot"><span></span></span></span>
+  <span class="seam-sticker"><span class="seam-rack"><span></span></span></span>
+ </div>
  <div class="head work-heading">
   <div><p class="eye">Projects</p><h2>Things you can <i>try.</i></h2><p class="t">Mix spatial audio, light a 3D studio, or turn a single processor into a data centre.</p><a class="work-jump" href="#all-projects">Browse the full catalogue <span aria-hidden="true">↓</span></a></div>
   <a class="circuit-sticker" href="#room" aria-label="Try the ESP32 Smart Room">
@@ -974,18 +1037,18 @@ footer>.deva{color:var(--accent)}
 
 <section class="who pad" id="who">
  <h2>About <i>me</i></h2>
- <p class="say cond">I wire <i>rooms</i> <span class="chip" aria-hidden="true"><img src="photos/previews/night-lights.webp" alt="" loading="lazy"></span> that notice you, build <i>tools</i> <span class="chip" aria-hidden="true"><img src="photos/lightrig.webp" alt="" loading="lazy"></span> that open in a browser, and point a <i>camera</i> <span class="chip" aria-hidden="true"><img src="photos/previews/stage.webp" alt="" loading="lazy"></span> at whatever happens next.</p>
+ <p class="say cond">I build <i>rooms</i> that notice motion, make <i>tools</i> you can open in a browser, and point a <i>camera</i> to see what happens next.</p>
  <div class="about">
   <div class="deck" role="group" aria-label="Photos of Anand">
+   <figure><img src="photos/railing.webp" alt="Anand by a railing on campus at Haldia Institute of Technology" loading="lazy" width="900" height="990"><figcaption>On campus at Haldia Institute of Technology</figcaption></figure>
    <figure><img src="photos/crossed.webp" alt="Anand in a pink shirt with arms crossed, beside a black bus at night" loading="lazy" width="720" height="900"><figcaption>By the bus</figcaption></figure>
    <figure><img src="photos/scarf.webp" alt="Anand in a checked shirt and bright pink scarf on a misty road" loading="lazy" width="1000" height="1250"><figcaption>A misty morning</figcaption></figure>
    <figure><img src="photos/sky.webp" alt="Anand in a red T-shirt, looking up against a pale sky" loading="lazy" width="900" height="1200"><figcaption>Looking up</figcaption></figure>
    <button type="button">Next photo</button></div>
   <div class="bio">
-   <p class="big" data-in>I’m from Bokaro, and I study Electronics and Communication Engineering at Haldia Institute of Technology. I enjoy projects where a change I make has a result I can see, hear or test.</p>
-   <p class="t" data-in>I’m especially interested in embedded systems and how hardware and software work together. My <a href="#room">Smart Room</a> started with an ESP32 and two sensors. I also build interactive web tools, Windows utilities and Godot games about computer hardware. I’m currently working on Python, data structures and algorithms, and embedded programming.</p>
-   <p class="t" data-in>Away from the keyboard, I enjoy photography and filming podcasts. I’ve photographed Kshitij at IIT Kharagpur and filmed conversations with faculty at Haldia. I like working with light and framing, and I explore the same ideas in LightRig, my browser-based studio lighting tool.</p>
-   <p class="t" data-in>I like getting a project into someone’s hands early and seeing where they get stuck. Crowded interfaces frustrate me, so I try to make the first step clear and give each control a purpose.</p>
+   <p class="big" data-in>I’m from Bokaro, and I study Electronics and Communication Engineering at Haldia Institute of Technology.</p>
+   <p class="t" data-in>My <a href="#room">Smart Room</a> started with an ESP32 and two sensors. I like seeing a line of code do something I can test in the room, like switching on the fan when someone walks in.</p>
+   <p class="t" data-in>I’ve photographed Kshitij at IIT Kharagpur and filmed conversations with faculty at Haldia. That interest in light and framing carries into LightRig, where anyone can experiment with studio lighting in a browser.</p>
   <ul class="stats"><li data-in><b class="cond" data-n="9">9</b><span>projects to look through here</span></li><li data-in><b class="cond" data-n="7">7</b><span>of them run in your browser</span></li><li data-in><b class="cond" data-n="2">2</b><span>sensors run the smart room</span></li><li data-in><b class="cond">2029</b><span>when I finish my B.Tech</span></li></ul></div>
  </div>
 </section>
@@ -1049,5 +1112,5 @@ footer>.deva{color:var(--accent)}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=fdca954e2984" defer></script>
+<script src="site.js?v=0955ac2d1708" defer></script>
 </body></html>

@@ -1,5 +1,5 @@
 // Loading page: glowing arcs of light ripple outwards (the "light ripple" shader, Spectrum look) while drops of colour fall into the letters AK until they are full, then the page shows through.
-// Click or press any key to skip. It is left out when arriving at a section, and with reduced motion.
+// Open the page automatically. Skip the intro for direct section links and reduced motion.
 (() => {
   const box = document.querySelector(".pre");
   if (!box || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) { box?.remove(); return; }
@@ -213,12 +213,9 @@
     box.remove();
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
     removeEventListener("resize", layout);
-    for (const type of ["pointerdown", "keydown"]) removeEventListener(type, skip);
   }
-  function skip() { ready = true; if (!leaving && dots.length) leave(performance.now()); }
 
   addEventListener("resize", layout);
-  for (const type of ["pointerdown", "keydown"]) addEventListener(type, skip);
   if (document.readyState === "complete") ready = true;
   else addEventListener("load", () => { ready = true; });
   // Whatever happens, nobody stays behind the loading page.

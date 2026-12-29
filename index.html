@@ -6,7 +6,7 @@
 <title>Anand Kumar | Hardware, software and photography</title>
 <meta name="description" content="Anand Kumar is an electronics student at Haldia Institute of Technology who builds IoT hardware and browser tools, photographs events and films podcasts. Try the projects and download the résumé.">
 <meta name="author" content="Anand Kumar">
-<meta name="theme-color" content="#1c1f2a">
+<meta name="theme-color" content="#202127">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' file:;style-src 'unsafe-inline';img-src 'self' data: blob: file:;font-src data:;connect-src https://api.web3forms.com;base-uri 'none';form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="profile"><meta property="og:title" content="Anand Kumar | Hardware, software and photography"><meta property="og:description" content="Explore Anand’s hardware, browser tools and photography, and try the lamp in his Smart Room."><link rel="canonical" href="https://imanand007.github.io/Anand-Portfolio/"><meta property="og:url" content="https://imanand007.github.io/Anand-Portfolio/"><meta property="og:image" content="https://imanand007.github.io/Anand-Portfolio/photos/poster.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -20,33 +20,33 @@
 /* Keep the keys stable for saved preferences. Graphite is the default. */
 :root,[data-tone=petal]{
  color-scheme:dark;
- --portfolio-bg:#1c1f2a;--portfolio-ink:#f8f9ff;--portfolio-soft:#ccd5e9;--portfolio-accent:#a8baff;
- --portfolio-paper:#252a39;--portfolio-surface:#30384b;--portfolio-line:#69789b;--portfolio-sand:#212637;
- --portfolio-glow:#394776;--portfolio-glow-ink:var(--portfolio-ink);--portfolio-wash:#292f4b;
- --portfolio-print:#ede7dc;--portfolio-print-ink:#282421;
+ --portfolio-bg:#202127;--portfolio-ink:#fff9f2;--portfolio-soft:#e3d5cf;--portfolio-accent:#ff6675;
+ --portfolio-paper:#2a282f;--portfolio-surface:#3b333c;--portfolio-line:#8d737c;--portfolio-sand:#28252b;
+ --portfolio-glow:#6a2e42;--portfolio-glow-ink:var(--portfolio-ink);--portfolio-wash:#382833;--portfolio-print-accent:#b01d3b;
+ --portfolio-print:#fff4e6;--portfolio-print-ink:#241e23;
 }
 [data-tone=lotus]{
- --portfolio-bg:#272016;--portfolio-accent:#ffd46d;--portfolio-soft:#efdbc0;
+ --portfolio-bg:#272016;--portfolio-accent:#ffd46d;--portfolio-print-accent:#784907;--portfolio-soft:#efdbc0;
  --portfolio-paper:#32291c;--portfolio-surface:#423521;--portfolio-line:#96805a;--portfolio-sand:#2e2619;
  --portfolio-glow:#634617;--portfolio-wash:#3d2e1a;
 }
 [data-tone=tide]{
- --portfolio-bg:#12252f;--portfolio-accent:#64ddff;--portfolio-soft:#c3deec;
+ --portfolio-bg:#12252f;--portfolio-accent:#64ddff;--portfolio-print-accent:#00617c;--portfolio-soft:#c3deec;
  --portfolio-paper:#1b303d;--portfolio-surface:#244151;--portfolio-line:#63869a;--portfolio-sand:#172c38;
  --portfolio-glow:#1d5065;--portfolio-wash:#1a3748;
 }
 [data-tone=ember]{
- --portfolio-bg:#2c1e24;--portfolio-accent:#ff9c86;--portfolio-soft:#f3d1ce;
+ --portfolio-bg:#2c1e24;--portfolio-accent:#ff9c86;--portfolio-print-accent:#9b3220;--portfolio-soft:#f3d1ce;
  --portfolio-paper:#38262d;--portfolio-surface:#4a3037;--portfolio-line:#9e7279;--portfolio-sand:#322128;
  --portfolio-glow:#663844;--portfolio-wash:#462932;
 }
 [data-tone=pine]{
- --portfolio-bg:#1d281c;--portfolio-accent:#bceb71;--portfolio-soft:#d8e8c4;
+ --portfolio-bg:#1d281c;--portfolio-accent:#bceb71;--portfolio-print-accent:#386410;--portfolio-soft:#d8e8c4;
  --portfolio-paper:#263323;--portfolio-surface:#34442c;--portfolio-line:#778a68;--portfolio-sand:#222f20;
  --portfolio-glow:#405526;--portfolio-wash:#2d3e25;
 }
 [data-tone=plum]{
- --portfolio-bg:#281e32;--portfolio-accent:#eda6ff;--portfolio-soft:#e7d2ef;
+ --portfolio-bg:#281e32;--portfolio-accent:#eda6ff;--portfolio-print-accent:#783088;--portfolio-soft:#e7d2ef;
  --portfolio-paper:#352640;--portfolio-surface:#443051;--portfolio-line:#937aa3;--portfolio-sand:#30223a;
  --portfolio-glow:#523864;--portfolio-wash:#3c294b;
 }
@@ -86,7 +86,6 @@ h2{font-size:clamp(36px,4.7vw,72px);text-wrap:balance}
 h2 i{font-size:1.1em;line-height:.9}
 h3{font-size:clamp(21px,1.7vw,27px);font-weight:700;line-height:1.2}
 .eye{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:650;margin-bottom:20px}
-.eye b{color:var(--accent);font-variant-numeric:tabular-nums}
 .eye:after{content:"";width:clamp(16px,3vw,42px);height:1px;background:currentColor;opacity:.4}
 .t{max-width:50ch;color:var(--soft);text-wrap:pretty}
 .big{max-width:42ch;font-size:clamp(18px,1.42vw,22px);line-height:1.5;text-wrap:pretty}
@@ -603,10 +602,77 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.pre{display:none}}
 
 @media (max-width:359px){.root>ul{padding-left:22px}#tree ul ul{padding-left:22px}#tree strong{font-size:17px}#tree li button{gap:3px 8px}}
+
+/* The opening pairs an oversized name with a framed photograph. */
+.front{
+ --bg:var(--print);
+ --paper:#fffaf3;
+ --ink:var(--print-ink);
+ --soft:#53434a;
+ --accent:var(--portfolio-print-accent);
+ --line:#a88b94;
+ color:var(--ink);
+ background:
+  linear-gradient(90deg,transparent calc(100% - 1px),#3c233211 0) 0 0 / 36px 36px,
+  linear-gradient(transparent calc(100% - 1px),#3c233211 0) 0 0 / 36px 36px,
+  var(--bg);
+}
+.front h1{font-weight:880;letter-spacing:-.05em;line-height:.91}
+.front h1 span:last-child,.work h2 span{color:var(--accent)}
+.intro .eye{font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.intro .b:not(.q){color:#fffaf3}
+.intro .b:not(.q):hover{background:var(--ink)}
+.hero-portrait{
+ border-radius:4px;
+ padding:clamp(5px,.65vw,10px);
+ padding-bottom:33px;
+ box-shadow:6px 6px 0 var(--accent);
+}
+.hero-portrait img{border-radius:0;object-position:50% 40%}
+.hero-portrait figcaption{font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.back{background:var(--accent);color:var(--bg)}
+.bands div:first-child{background:var(--accent);color:var(--bg)}
+.bands div:last-child{background:var(--bg);border-color:var(--bg)}
+.who,.pod,.cv{border-block-start:1px solid var(--line)}
+.stats li,.work .work-jump{text-decoration-color:var(--accent)}
+.stats b{color:var(--accent)}
+.room,.work,#tree,#menu{background:var(--bg)}
+.room-display{box-shadow:0 0 0 1px var(--line)}
+.ex{background:var(--wash)}
+footer>.deva{color:var(--accent)}
+
+/* A large project screenshot anchors the two smaller featured entries. */
+.work .head{border-bottom:2px solid var(--accent);padding-bottom:14px}
+.work .head h2{font-size:clamp(38px,6vw,94px)}
+.project-showcase{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.project-showcase li,.project-showcase .shot{border-radius:4px}
+.project-showcase li:first-child{grid-row:span 2}
+.project-showcase li:first-child .shot{aspect-ratio:1.6}
+.project-showcase li:first-child h3{font-size:clamp(24px,3vw,44px)}
+.project-showcase li:not(:first-child){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.project-showcase li:not(:first-child) .shot{height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+.project-showcase li:not(:first-child) img{object-fit:cover}
+.project-list li{border-top:1px solid var(--line)}
+.project-list li:is(:hover,:focus-within){border-color:var(--accent)}
+@media(max-width:940px){
+ .project-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .project-showcase li:first-child{grid-area:1/1/auto/-1}
+ .project-showcase li:not(:first-child){display:flex}
+ .project-showcase li:not(:first-child) .shot{height:auto;aspect-ratio:1.67;border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:640px){
+ .project-showcase{grid-template-columns:minmax(0,1fr)}
+ .intro .eye{font-size:10px;letter-spacing:.09em}
+ .hero-portrait{padding-bottom:26px;box-shadow:4px 4px 0 var(--accent)}
+}
+@media (prefers-reduced-motion:reduce){
+ .js [data-in]{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#resume">Skip to résumé</a>
+<a class="skip" href="#projects">Skip to projects</a>
 <div class="pre" aria-hidden="true"><canvas></canvas><p></p></div><script src="load.js"></script><noscript><style>.pre{display:none}</style></noscript>
 <header class="nav"><button type="button" id="holder" disabled aria-label="Ceiling lamp" title="Ceiling lamp"><span class="mount" aria-hidden="true"></span>
 <svg class="dock" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor">
@@ -703,8 +769,28 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  </div><div class="back" aria-hidden="true"><span class="deva" lang="hi">आनन्द</span></div></div>
 </div></section>
 
+<section class="work pad" id="projects">
+ <div class="head"><div><h2>Selected work<span aria-hidden="true">.</span></h2></div><a class="work-jump" href="#all-projects">All projects <span aria-hidden="true">↓</span></a></div>
+ <ol class="reel project-showcase" aria-label="Featured projects">
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="AcousticRoom" aria-label="Enlarge AcousticRoom screenshot"><img src="photos/previews/acousticroom.webp" alt="3D view of six speakers placed around a microphone in AcousticRoom" loading="lazy" width="960" height="600"></button><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3>AcousticRoom</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="LightRig" aria-label="Enlarge LightRig screenshot"><img src="photos/lightrig.webp" alt="A marble bust lit by pink and blue studio lights in LightRig" loading="lazy" width="1280" height="800"></button><div class="info"><small>Studio lighting. Three.js, WebGL shaders</small><h3>LightRig</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lightrig/index.html" target="_blank" rel="noopener" aria-label="Try LightRig">Try it</a></div><p class="t">Light a marble bust with four movable lamps, check the exposure and export a shot sheet for the set.</p></div></li>
+<li data-kind="play"><button type="button" class="shot" data-open data-cap="Compute Ascension" aria-label="Enlarge Compute Ascension screenshot"><img src="photos/previews/ascension.webp" alt="Live chip view in Compute Ascension with three processor clusters" loading="lazy" width="960" height="540"></button><div class="info"><small>Strategy game. Godot, GDScript</small><h3>Compute Ascension</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/play/index.html" target="_blank" rel="noopener" aria-label="Play Compute Ascension">Play it</a><a href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/index.html" target="_blank" rel="noopener">Game details</a></div><p class="t">Grow one processor into a data centre, and learn what slows down a PC on the practice bench.</p></div></li>
+ </ol>
+ <div id="all-projects" class="project-library">
+  <h3>More projects</h3>
+  <ul class="reel project-list" aria-label="More projects">
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="GlyphTrace" aria-label="Enlarge GlyphTrace screenshot"><img src="photos/previews/glyphtrace.webp" alt="GlyphTrace’s footage library with a grid of colour-coded film frames" loading="lazy" width="960" height="600"></button><div class="info"><small>Video search. JavaScript, Canvas</small><h3>GlyphTrace</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/glyphtrace/index.html" target="_blank" rel="noopener" aria-label="Try GlyphTrace">Try it</a></div><p class="t">Find clips by colour and brightness, then export a cut list. The footage stays on your computer.</p></div></li>
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="LifeOS" aria-label="Enlarge LifeOS screenshot"><img src="photos/lifeos.webp" alt="LifeOS’s welcome screen: a few questions beside a 3D apartment building that lights up as you answer" loading="lazy" width="1280" height="800"></button><div class="info"><small>Personal planner. TypeScript, WebGL, no frameworks</small><h3>LifeOS</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lifeos/index.html" target="_blank" rel="noopener" aria-label="Try LifeOS">Try it</a></div><p class="t">Plan a day around tasks, habits and goals. Try another schedule in LifeForge before committing to it.</p></div></li>
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="LensVeil" aria-label="Enlarge LensVeil screenshot"><img src="photos/lensveil.webp" alt="LensVeil’s sample mountain album: a wide sunset cover, the people in it, and the photos below" loading="lazy" width="1280" height="800"></button><div class="info"><small>Event photography. Next.js, React, face recognition</small><h3>LensVeil</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lensveil/index.html" target="_blank" rel="noopener" aria-label="Try LensVeil">Try it</a></div><p class="t">Take or upload a selfie to find yourself in an album. The face search runs in your browser.</p></div></li>
+<li data-kind="scroll"><button type="button" class="shot" data-open data-cap="Six Hands" aria-label="Enlarge Six Hands screenshot"><img src="photos/sixhands.webp" alt="Six named cursors drawing a smart room website in Six Hands" loading="lazy" width="1280" height="800"></button><div class="info"><small>Scroll animation. JavaScript, Canvas</small><h3>Six Hands</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/sixhands/index.html" target="_blank" rel="noopener" aria-label="Try Six Hands">Try it</a></div><p class="t">Scroll, and six cursors build a smart room’s website. At the end, one click turns its lamp on.</p></div></li>
+<li data-kind="desk"><button type="button" class="shot" data-open data-cap="Jarvis" aria-label="Enlarge Jarvis screenshot"><img src="photos/jarvis.webp" alt="Jarvis with a glowing blue sphere, four gauges and a short conversation" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop assistant. Python, JavaScript, WebView2</small><h3>Jarvis</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/jarvis/index.html" target="_blank" rel="noopener" aria-label="See Jarvis">See it</a></div><p class="t">Say “Hey Jarvis” or type. It runs Windows shortcuts, sets reminders and works without an AI account.</p></div></li>
+<li data-kind="desk"><button type="button" class="shot" data-open data-cap="SkyDive" aria-label="Enlarge SkyDive screenshot"><img src="photos/skydive.webp" alt="SkyDive’s panel listing finished steps and asking before it replaces a file" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3>SkyDive</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See SkyDive">See it</a></div><p class="t">Type a task and it works the mouse and keyboard for you. It asks first before anything risky.</p></div></li>
+  </ul>
+ </div>
+</section>
+
 <section class="who pad" id="who">
- <p class="eye"><b>1</b>Who I am</p>
+ <p class="eye">Who I am</p>
  <h2 class="sr">Who I am</h2>
  <p class="say cond">I wire <i>rooms</i> <span class="chip" aria-hidden="true"><img src="photos/previews/night-lights.webp" alt="" loading="lazy"></span> that notice you, build <i>tools</i> <span class="chip" aria-hidden="true"><img src="photos/lightrig.webp" alt="" loading="lazy"></span> that open in a browser, and point a <i>camera</i> <span class="chip" aria-hidden="true"><img src="photos/previews/stage.webp" alt="" loading="lazy"></span> at whatever happens next.</p>
  <div class="about">
@@ -721,7 +807,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <div class="bands cond" aria-hidden="true"><div><p data-slide="-1">ESP32<s>•</s>Sensors<s>•</s>JavaScript<s>•</s>Three.js<s>•</s>Godot<s>•</s>Rust<s>•</s>Python<s>•</s>Event photography<s>•</s>Videography<s>•</s>ESP32<s>•</s>Sensors<s>•</s>JavaScript<s>•</s>Three.js<s>•</s>Godot<s>•</s>Rust<s>•</s>Python<s>•</s>Event photography<s>•</s>Videography</p></div><div><p data-slide="1">AcousticRoom<s>•</s>LightRig<s>•</s>GlyphTrace<s>•</s>LifeOS<s>•</s>LensVeil<s>•</s>Six Hands<s>•</s>Compute Ascension<s>•</s>Jarvis<s>•</s>SkyDive<s>•</s>AcousticRoom<s>•</s>LightRig<s>•</s>GlyphTrace<s>•</s>LifeOS<s>•</s>LensVeil<s>•</s>Six Hands<s>•</s>Compute Ascension<s>•</s>Jarvis<s>•</s>SkyDive</p></div></div>
 
 <section class="room pad" id="room"><div class="rg"><div>
- <p class="eye"><b>2</b>Smart room</p><h2>It knows <i>you’re there</i></h2>
+ <p class="eye">Smart room</p><h2>It knows <i>you’re there</i></h2>
  <p class="t">I built this room around an ESP32. Motion starts the fan and, when it’s dark, switches on the lights.</p>
  <p class="t room-instructions">Take the lamp and aim it at the gold sensor to switch off the lights. After two seconds without movement, the fan stops.</p>
  </div>
@@ -765,28 +851,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  </div>
 </section>
 
-<section class="work pad" id="projects">
- <div class="head"><div><p class="eye"><b>3</b>Projects</p><h2>Selected <i>work</i></h2></div><a class="work-jump" href="#all-projects">All projects <span aria-hidden="true">↓</span></a></div>
- <ol class="reel project-showcase" aria-label="Featured projects">
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="AcousticRoom" aria-label="Enlarge AcousticRoom screenshot"><img src="photos/previews/acousticroom.webp" alt="3D view of six speakers placed around a microphone in AcousticRoom" loading="lazy" width="960" height="600"></button><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3>AcousticRoom</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LightRig" aria-label="Enlarge LightRig screenshot"><img src="photos/lightrig.webp" alt="A marble bust lit by pink and blue studio lights in LightRig" loading="lazy" width="1280" height="800"></button><div class="info"><small>Studio lighting. Three.js, WebGL shaders</small><h3>LightRig</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lightrig/index.html" target="_blank" rel="noopener" aria-label="Try LightRig">Try it</a></div><p class="t">Light a marble bust with four movable lamps, check the exposure and export a shot sheet for the set.</p></div></li>
-<li data-kind="play"><button type="button" class="shot" data-open data-cap="Compute Ascension" aria-label="Enlarge Compute Ascension screenshot"><img src="photos/previews/ascension.webp" alt="Live chip view in Compute Ascension with three processor clusters" loading="lazy" width="960" height="540"></button><div class="info"><small>Strategy game. Godot, GDScript</small><h3>Compute Ascension</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/play/index.html" target="_blank" rel="noopener" aria-label="Play Compute Ascension">Play it</a><a href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/index.html" target="_blank" rel="noopener">Game details</a></div><p class="t">Grow one processor into a data centre, and learn what slows down a PC on the practice bench.</p></div></li>
- </ol>
- <div id="all-projects" class="project-library">
-  <h3>All projects</h3>
-  <ul class="reel project-list" aria-label="More projects">
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="GlyphTrace" aria-label="Enlarge GlyphTrace screenshot"><img src="photos/previews/glyphtrace.webp" alt="GlyphTrace’s footage library with a grid of colour-coded film frames" loading="lazy" width="960" height="600"></button><div class="info"><small>Video search. JavaScript, Canvas</small><h3>GlyphTrace</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/glyphtrace/index.html" target="_blank" rel="noopener" aria-label="Try GlyphTrace">Try it</a></div><p class="t">Find clips by colour and brightness, then export a cut list. The footage stays on your computer.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LifeOS" aria-label="Enlarge LifeOS screenshot"><img src="photos/lifeos.webp" alt="LifeOS’s welcome screen: a few questions beside a 3D apartment building that lights up as you answer" loading="lazy" width="1280" height="800"></button><div class="info"><small>Personal planner. TypeScript, WebGL, no frameworks</small><h3>LifeOS</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lifeos/index.html" target="_blank" rel="noopener" aria-label="Try LifeOS">Try it</a></div><p class="t">Plan a day around tasks, habits and goals. Try another schedule in LifeForge before committing to it.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LensVeil" aria-label="Enlarge LensVeil screenshot"><img src="photos/lensveil.webp" alt="LensVeil’s sample mountain album: a wide sunset cover, the people in it, and the photos below" loading="lazy" width="1280" height="800"></button><div class="info"><small>Event photography. Next.js, React, face recognition</small><h3>LensVeil</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lensveil/index.html" target="_blank" rel="noopener" aria-label="Try LensVeil">Try it</a></div><p class="t">Take or upload a selfie to find yourself in an album. The face search runs in your browser.</p></div></li>
-<li data-kind="scroll"><button type="button" class="shot" data-open data-cap="Six Hands" aria-label="Enlarge Six Hands screenshot"><img src="photos/sixhands.webp" alt="Six named cursors drawing a smart room website in Six Hands" loading="lazy" width="1280" height="800"></button><div class="info"><small>Scroll animation. JavaScript, Canvas</small><h3>Six Hands</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/sixhands/index.html" target="_blank" rel="noopener" aria-label="Try Six Hands">Try it</a></div><p class="t">Scroll, and six cursors build a smart room’s website. At the end, one click turns its lamp on.</p></div></li>
-<li data-kind="desk"><button type="button" class="shot" data-open data-cap="Jarvis" aria-label="Enlarge Jarvis screenshot"><img src="photos/jarvis.webp" alt="Jarvis with a glowing blue sphere, four gauges and a short conversation" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop assistant. Python, JavaScript, WebView2</small><h3>Jarvis</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/jarvis/index.html" target="_blank" rel="noopener" aria-label="See Jarvis">See it</a></div><p class="t">Say “Hey Jarvis” or type. It runs Windows shortcuts, sets reminders and works without an AI account.</p></div></li>
-<li data-kind="desk"><button type="button" class="shot" data-open data-cap="SkyDive" aria-label="Enlarge SkyDive screenshot"><img src="photos/skydive.webp" alt="SkyDive’s panel listing finished steps and asking before it replaces a file" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3>SkyDive</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See SkyDive">See it</a></div><p class="t">Type a task and it works the mouse and keyboard for you. It asks first before anything risky.</p></div></li>
-  </ul>
- </div>
-</section>
+
 
 <section class="ex pad" id="photos">
- <div class="head"><div><p class="eye"><b>4</b>Photographs</p><h2>Whatever <i>the light does</i></h2></div><div><div class="cam" data-model="camera" aria-hidden="true"></div><div><p class="t">My latest posts on Instagram. I also photographed Kshitij at IIT Kharagpur.</p><a class="b" href="https://www.instagram.com/kumar._.anand_007/" target="_blank" rel="noopener noreferrer">@kumar._.anand_007</a></div></div></div>
+ <div class="head"><div><p class="eye">Photographs</p><h2>Whatever <i>the light does</i></h2></div><div><div class="cam" data-model="camera" aria-hidden="true"></div><div><p class="t">My latest posts on Instagram. I also photographed Kshitij at IIT Kharagpur.</p><a class="b" href="https://www.instagram.com/kumar._.anand_007/" target="_blank" rel="noopener noreferrer">@kumar._.anand_007</a></div></div></div>
 
  <div class="dial gallery-dial" role="region" aria-roledescription="carousel" aria-label="Photographs" hidden>
   <button type="button" class="prints" aria-label="Enlarge photograph"><img class="standby" src="photos/previews/stage.webp" alt="" loading="lazy"></button>
@@ -814,12 +882,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section class="pod pad" id="podcasts">
- <div><p class="eye"><b>5</b>Podcasts</p><h2>Teachers, <i>on record</i></h2><p class="t big">I film conversations with the people who teach me at Haldia Institute of Technology.</p><button type="button" id="mic-preview" class="b q" aria-pressed="false">Microphone preview</button></div>
+ <div><p class="eye">Podcasts</p><h2>Teachers, <i>on record</i></h2><p class="t big">I film conversations with the people who teach me at Haldia Institute of Technology.</p><button type="button" id="mic-preview" class="b q" aria-pressed="false">Microphone preview</button></div>
  <div class="mc" data-model="mic" aria-hidden="true"><span class="wave"></span></div>
 </section>
 
 <section class="cv pad" id="resume">
- <div class="head"><div><p class="eye"><b>6</b>Résumé</p><h2>The <i>short</i> version</h2></div><a class="b" href="Anand-Kumar-Resume.pdf" download>Download PDF</a></div>
+ <div class="head"><div><p class="eye">Résumé</p><h2>The <i>short</i> version</h2></div><a class="b" href="Anand-Kumar-Resume.pdf" download>Download PDF</a></div>
  <div class="cvg">
  <div data-in><h3>Experience</h3><ul><li><b>Head of Content, 64xEngineers</b><span>Apr 2025 to now. Event management and social media content.</span></li><li><b>Campus Ambassador, UNLOX</b><span>Jan 2026 to now</span></li></ul></div>
  <div data-in><h3>Education</h3><ul><li><b>B.Tech, Electronics and Communication</b><span>Haldia Institute of Technology, 2025 to 2029</span></li><li><b>Chinmaya Vidyalaya, Bokaro</b><span>2020 to 2025</span></li></ul></div>
@@ -828,7 +896,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section class="end pad" id="contact">
- <div><p class="eye"><b>7</b>Contact</p><h2>Let’s make <i>something</i></h2>
+ <div><p class="eye">Contact</p><h2>Let’s make <i>something</i></h2>
  <form id="letter" data-key="">
   <p class="to">To <b>Anand Kumar</b></p>
   <fieldset class="ask"><legend>What is it about?</legend><div class="row"><label><input type="radio" name="topic" value="A circuit to build"><span>A circuit to build</span></label><label><input type="radio" name="topic" value="An event to photograph"><span>An event to photograph</span></label><label><input type="radio" name="topic" value="A conversation to film"><span>A conversation to film</span></label></div></fieldset>
@@ -842,7 +910,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  <div role="status"><div id="note" hidden><b></b><span></span><p><a id="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a><button type="button" id="copytext">Copy message</button></p></div></div></div>
 </section>
 </main>
-<footer><span class="deva" lang="hi">आनन्द</span><div><span>Anand Kumar, Haldia and Bokaro</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
+<footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
 <script src="site.js?v=63c1e2476101" defer></script>
 </body></html>

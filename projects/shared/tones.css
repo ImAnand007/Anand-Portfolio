@@ -1,33 +1,33 @@
 /* Keep the keys stable for saved preferences. Graphite is the default. */
 :root,[data-tone=petal]{
  color-scheme:dark;
- --portfolio-bg:#1c1f2a;--portfolio-ink:#f8f9ff;--portfolio-soft:#ccd5e9;--portfolio-accent:#a8baff;
- --portfolio-paper:#252a39;--portfolio-surface:#30384b;--portfolio-line:#69789b;--portfolio-sand:#212637;
- --portfolio-glow:#394776;--portfolio-glow-ink:var(--portfolio-ink);--portfolio-wash:#292f4b;
- --portfolio-print:#ede7dc;--portfolio-print-ink:#282421;
+ --portfolio-bg:#202127;--portfolio-ink:#fff9f2;--portfolio-soft:#e3d5cf;--portfolio-accent:#ff6675;
+ --portfolio-paper:#2a282f;--portfolio-surface:#3b333c;--portfolio-line:#8d737c;--portfolio-sand:#28252b;
+ --portfolio-glow:#6a2e42;--portfolio-glow-ink:var(--portfolio-ink);--portfolio-wash:#382833;--portfolio-print-accent:#b01d3b;
+ --portfolio-print:#fff4e6;--portfolio-print-ink:#241e23;
 }
 [data-tone=lotus]{
- --portfolio-bg:#272016;--portfolio-accent:#ffd46d;--portfolio-soft:#efdbc0;
+ --portfolio-bg:#272016;--portfolio-accent:#ffd46d;--portfolio-print-accent:#784907;--portfolio-soft:#efdbc0;
  --portfolio-paper:#32291c;--portfolio-surface:#423521;--portfolio-line:#96805a;--portfolio-sand:#2e2619;
  --portfolio-glow:#634617;--portfolio-wash:#3d2e1a;
 }
 [data-tone=tide]{
- --portfolio-bg:#12252f;--portfolio-accent:#64ddff;--portfolio-soft:#c3deec;
+ --portfolio-bg:#12252f;--portfolio-accent:#64ddff;--portfolio-print-accent:#00617c;--portfolio-soft:#c3deec;
  --portfolio-paper:#1b303d;--portfolio-surface:#244151;--portfolio-line:#63869a;--portfolio-sand:#172c38;
  --portfolio-glow:#1d5065;--portfolio-wash:#1a3748;
 }
 [data-tone=ember]{
- --portfolio-bg:#2c1e24;--portfolio-accent:#ff9c86;--portfolio-soft:#f3d1ce;
+ --portfolio-bg:#2c1e24;--portfolio-accent:#ff9c86;--portfolio-print-accent:#9b3220;--portfolio-soft:#f3d1ce;
  --portfolio-paper:#38262d;--portfolio-surface:#4a3037;--portfolio-line:#9e7279;--portfolio-sand:#322128;
  --portfolio-glow:#663844;--portfolio-wash:#462932;
 }
 [data-tone=pine]{
- --portfolio-bg:#1d281c;--portfolio-accent:#bceb71;--portfolio-soft:#d8e8c4;
+ --portfolio-bg:#1d281c;--portfolio-accent:#bceb71;--portfolio-print-accent:#386410;--portfolio-soft:#d8e8c4;
  --portfolio-paper:#263323;--portfolio-surface:#34442c;--portfolio-line:#778a68;--portfolio-sand:#222f20;
  --portfolio-glow:#405526;--portfolio-wash:#2d3e25;
 }
 [data-tone=plum]{
- --portfolio-bg:#281e32;--portfolio-accent:#eda6ff;--portfolio-soft:#e7d2ef;
+ --portfolio-bg:#281e32;--portfolio-accent:#eda6ff;--portfolio-print-accent:#783088;--portfolio-soft:#e7d2ef;
  --portfolio-paper:#352640;--portfolio-surface:#443051;--portfolio-line:#937aa3;--portfolio-sand:#30223a;
  --portfolio-glow:#523864;--portfolio-wash:#3c294b;
 }

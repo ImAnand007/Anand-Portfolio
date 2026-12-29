@@ -20,36 +20,17 @@
 /* Keep the keys stable for saved preferences. Graphite is the default. */
 :root,[data-tone=petal]{
  color-scheme:dark;
- --portfolio-bg:#17171d;--portfolio-ink:#fff;--portfolio-soft:#cfcedb;--portfolio-accent:#ff657a;
- --portfolio-paper:#232331;--portfolio-surface:#303044;--portfolio-line:#69697e;--portfolio-sand:#202030;
- --portfolio-glow:#67334a;--portfolio-glow-ink:var(--portfolio-ink);--portfolio-wash:#25253c;--portfolio-print-accent:#ab203c;
- --portfolio-print:#f8f8fc;--portfolio-print-ink:#17171d;
+ --portfolio-bg:#191a1e;--portfolio-ink:#f4f3f5;--portfolio-soft:#c5c2c9;--portfolio-accent:#f36b73;
+ --portfolio-paper:#23242b;--portfolio-surface:#2d2e36;--portfolio-line:#62616a;--portfolio-sand:#202126;
+ --portfolio-glow:color-mix(in srgb,var(--portfolio-accent) 26%,var(--portfolio-bg));--portfolio-glow-ink:var(--portfolio-ink);
+ --portfolio-wash:color-mix(in srgb,var(--portfolio-accent) 10%,var(--portfolio-paper));
+ --portfolio-print-accent:#a12836;--portfolio-print:#f8f8fc;--portfolio-print-ink:#191a1e;
 }
-[data-tone=lotus]{
- --portfolio-bg:#272016;--portfolio-accent:#ffd46d;--portfolio-print-accent:#784907;--portfolio-soft:#efdbc0;
- --portfolio-paper:#32291c;--portfolio-surface:#423521;--portfolio-line:#96805a;--portfolio-sand:#2e2619;
- --portfolio-glow:#634617;--portfolio-wash:#3d2e1a;
-}
-[data-tone=tide]{
- --portfolio-bg:#12252f;--portfolio-accent:#64ddff;--portfolio-print-accent:#00617c;--portfolio-soft:#c3deec;
- --portfolio-paper:#1b303d;--portfolio-surface:#244151;--portfolio-line:#63869a;--portfolio-sand:#172c38;
- --portfolio-glow:#1d5065;--portfolio-wash:#1a3748;
-}
-[data-tone=ember]{
- --portfolio-bg:#2c1e24;--portfolio-accent:#ff9c86;--portfolio-print-accent:#9b3220;--portfolio-soft:#f3d1ce;
- --portfolio-paper:#38262d;--portfolio-surface:#4a3037;--portfolio-line:#9e7279;--portfolio-sand:#322128;
- --portfolio-glow:#663844;--portfolio-wash:#462932;
-}
-[data-tone=pine]{
- --portfolio-bg:#1d281c;--portfolio-accent:#bceb71;--portfolio-print-accent:#386410;--portfolio-soft:#d8e8c4;
- --portfolio-paper:#263323;--portfolio-surface:#34442c;--portfolio-line:#778a68;--portfolio-sand:#222f20;
- --portfolio-glow:#405526;--portfolio-wash:#2d3e25;
-}
-[data-tone=plum]{
- --portfolio-bg:#281e32;--portfolio-accent:#eda6ff;--portfolio-print-accent:#783088;--portfolio-soft:#e7d2ef;
- --portfolio-paper:#352640;--portfolio-surface:#443051;--portfolio-line:#937aa3;--portfolio-sand:#30223a;
- --portfolio-glow:#523864;--portfolio-wash:#3c294b;
-}
+[data-tone=lotus]{--portfolio-accent:#ffd46d;--portfolio-print-accent:#784907}
+[data-tone=tide]{--portfolio-accent:#64ddff;--portfolio-print-accent:#00617c}
+[data-tone=ember]{--portfolio-accent:#ff9c86;--portfolio-print-accent:#9b3220}
+[data-tone=pine]{--portfolio-accent:#bceb71;--portfolio-print-accent:#386410}
+[data-tone=plum]{--portfolio-accent:#eda6ff;--portfolio-print-accent:#783088}
 
 /* Short aliases used by the portfolio and project overview pages. */
 :where(:root,[data-tone]){
@@ -405,15 +386,9 @@ html:not(.carrying) #holder:enabled .mount{filter:drop-shadow(0 4px 5px var(--gl
 /* 03 projects */
 .work .head{margin-bottom:clamp(22px,3vw,40px)}
 .work-jump{min-height:44px;display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:650}
-.project-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
-.project-showcase li{
- display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;
- box-shadow:0 15px 22px -20px #000b;
-}
 .shot{position:relative;overflow:hidden;width:100%;aspect-ratio:1.67;cursor:zoom-in;background:var(--bg)}
 .shot img{width:100%;height:100%;object-fit:contain;transition:transform .45s var(--e)}
 .shot:is(:hover,:focus-visible) img{transform:scale(1.04)}
-.project-showcase .shot{border-radius:15px 15px 0 0;border-bottom:1px solid var(--line)}
 .info{min-width:0}
 .info small{font-size:13px;color:var(--accent);font-weight:620;line-height:1.35}
 .info h3{font-weight:760;letter-spacing:-.025em;line-height:1.1}
@@ -425,28 +400,7 @@ html:not(.carrying) #holder:enabled .mount{filter:drop-shadow(0 4px 5px var(--gl
 .info .t{font-size:16px;line-height:1.45}
 .info .act{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px}
 .info .b{min-height:44px;padding:8px 14px}
-.project-showcase .info{display:flex;flex-direction:column;flex:1;gap:8px;padding:clamp(14px,1.65vw,24px)}
-.project-showcase h3{font-size:clamp(20px,2.1vw,32px)}
-.project-showcase .act{order:1;margin-top:auto;padding-top:6px}
-.project-showcase .b{background:var(--accent);color:var(--bg)}
-.project-showcase .b:hover{background:var(--ink)}
-.project-library{scroll-margin-top:16px;margin-top:clamp(36px,5vw,68px)}
 .work :is(.shot,.act a){scroll-margin-block:80px 16px}
-.project-library>h3{font-size:clamp(24px,2.45vw,36px);line-height:1.15;margin-bottom:16px}
-.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,3vw,46px);border-bottom:1px solid var(--line)}
-.project-list li{display:grid;grid-template-columns:clamp(72px,9vw,136px) minmax(0,1fr);gap:clamp(10px,1.5vw,20px);align-items:start;border-top:1px solid var(--line);padding:16px 0}
-.project-list .shot{margin-top:3px;border-radius:7px;border:1px solid var(--line)}
-.project-list .info{display:flex;flex-direction:column;gap:4px}
-.project-list h3{font-size:clamp(18px,1.55vw,24px)}
-.project-list .act{order:1}
-.project-list .b{background:none;color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:4px 0;border:0}
-.project-list .b:hover{color:var(--ink);background:none}
-.project-list .info .t{font-size:14px}
-.hero-resume{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:14px}
-@media(max-width:740px){
- .project-showcase,.project-list{grid-template-columns:minmax(0,1fr)}
- .project-showcase .info{padding:16px}
-}
 
 /* 04 photographs */
 .ex{background:var(--sand)}
@@ -608,42 +562,36 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:359px){.root>ul{padding-left:22px}#tree ul ul{padding-left:22px}#tree strong{font-size:17px}#tree li button{gap:3px 8px}}
 
 /* Field journal */
+/* Neutral surfaces with a single accent supplied by the active theme. */
 :root{
- --journal:#fff8e9;
- --print-ink:#231d37;
- --poster:#ffe067;
- --tangerine:#fb5739;
- --journal-accent:#6926a7;
- --leaf:#c7edaf;
-}
-html[data-tone]:not([data-tone="petal"]){
- --journal:color-mix(in srgb,var(--portfolio-accent) 11%,#fff8e9);
- --poster:color-mix(in srgb,var(--portfolio-accent) 25%,#ffe067);
- --leaf:color-mix(in srgb,var(--portfolio-accent) 28%,#c7edaf);
- --journal-accent:var(--portfolio-print-accent);
+ --journal:#1a1b20;
+ --print-ink:#f4f3f5;
+ --poster:#202127;
+ --tangerine:var(--portfolio-accent);
+ --journal-accent:var(--portfolio-accent);
+ --leaf:#1c1d23;
 }
 .front,.work,.who,.ex,.pod,.cv,.end{
- color-scheme:light;
  --bg:var(--journal);
  --ink:var(--print-ink);
- --soft:#514760;
+ --soft:var(--portfolio-soft);
  --accent:var(--journal-accent);
- --paper:#fffdf6;
- --line:#b8aeb1;
+ --paper:var(--portfolio-paper);
+ --line:var(--portfolio-line);
  color:var(--ink);background:var(--bg);
 }
 .front{
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;
  align-items:center;justify-items:center;isolation:isolate;
  padding:calc(var(--bar) + 24px) var(--g) 32px;
- background-image:radial-gradient(#45335131 .75px,transparent .75px);
+ background-image:radial-gradient(#ffffff23 .75px,transparent .75px);
  background-size:16px 16px;
 }
 .intro{
  z-index:2;grid-area:1/1;width:min(100%,720px);text-align:center;container-type:inline-size;
- background:var(--journal);border:2px solid var(--print-ink);
+ background:var(--journal);border:1px solid var(--line);
  border-radius:16px 16px 44px 16px;padding:clamp(15px,3vw,46px);
- box-shadow:8px 9px 0 var(--print-ink);
+ box-shadow:0 14px 38px #0006;
 }
 .intro .eye{display:block;margin:0 0 12px;color:var(--soft);font-weight:720;text-transform:uppercase;letter-spacing:.13em;font-size:clamp(9px,1.1vw,13px)}
 .intro .eye:after{display:none}
@@ -654,11 +602,11 @@ html[data-tone]:not([data-tone="petal"]){
 .front .rot{min-width:0}
 .front .rot i{color:var(--accent)}
 .ui .row{justify-content:center;margin-top:10px}
-.intro .b:not(.q){background:var(--tangerine);color:var(--print-ink)}
-.intro .b:not(.q):hover{background:var(--poster)}
+.intro .b:not(.q){background:var(--accent);color:#19191d}
+.intro .b:not(.q):hover{background:var(--ink)}
 .hero-resume{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:14px}
 .hero-visual{position:absolute;inset:var(--bar) 0 0;pointer-events:none}
-.hero-visual figure{
+.hero-visual .hero-photo{
  position:absolute;margin:0;padding:8px 8px 0;background:#fffdf6;
  border:1px solid #30263a;border-radius:5px;box-shadow:4px 7px 0 #30263a;
  height:auto;
@@ -666,21 +614,21 @@ html[data-tone]:not([data-tone="petal"]){
 .hero-visual :is(.field-light,.field-night){translate:calc(-1 * var(--spread,0px))}
 .hero-visual :is(.hero-portrait,.field-game){translate:var(--spread,0px)}
 .hero-visual img{display:block;width:100%;height:auto;object-fit:cover;border-radius:2px}
-.hero-visual figcaption{position:static;display:block;color:#30263a;padding:6px 1px;font-size:clamp(9px,1vw,13px);font-weight:720}
-.hero-visual .field-light{width:clamp(205px,25vw,420px);left:-2%;top:5%;transform:rotate(-12deg)}
-.hero-visual .field-night{width:clamp(190px,22vw,345px);left:1%;bottom:3%;transform:rotate(9deg)}
-.hero-visual .hero-portrait{width:clamp(185px,20vw,345px);right:4%;left:auto;top:6%;transform:rotate(11deg);max-height:none}
+.hero-visual .hero-caption{position:static;display:block;color:#30263a;padding:6px 1px;font-size:clamp(9px,1vw,13px);font-weight:720}
+.hero-visual .field-light{width:clamp(205px,25vw,420px);left:2%;top:5%;transform:rotate(-10deg)}
+.hero-visual .field-night{width:clamp(190px,22vw,345px);left:2%;bottom:5%;transform:rotate(7deg)}
+.hero-visual .hero-portrait{width:clamp(185px,20vw,345px);right:3%;left:auto;top:6%;transform:rotate(9deg);max-height:none}
 .hero-visual .hero-portrait img{aspect-ratio:4/5}
-.hero-visual .field-game{width:clamp(180px,23vw,390px);right:-2%;bottom:2%;transform:rotate(-10deg)}
+.hero-visual .field-game{width:clamp(180px,23vw,390px);right:2%;bottom:5%;transform:rotate(-8deg)}
 .stage{background:var(--poster);color:var(--print-ink)}
 .stage .lines p,.stage .lines s,.stage .lines p.serif{color:var(--print-ink)}
-.back{background:#342079;color:#fff9e7}
+.back{background:var(--poster);color:var(--accent)}
 .back-mark{position:relative;display:grid;place-items:center;padding:.17em .46em;border:2px dashed #ffffff9c;border-radius:50%}
 .back .deva{font-size:.63em}
 
-.nav:before{background:color-mix(in srgb,var(--portfolio-bg) 58%,#342079);opacity:.97}
-.nav{color:#fff8e9}
-.nav .n i{color:#ffdd66}
+.nav:before{background:var(--journal);opacity:.97}
+.nav{color:var(--ink)}
+.nav .n i{color:var(--accent)}
 
 .work{--bg:var(--poster)}
 .work .head{
@@ -690,32 +638,8 @@ html[data-tone]:not([data-tone="petal"]){
 .work .head h2{font-size:clamp(46px,7.2vw,102px);letter-spacing:-.045em}
 .work .head h2 i{color:var(--accent)}
 .work-jump{font-weight:720}
-.project-showcase{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:clamp(18px,2.6vw,38px)
-}
-.work .project-showcase>li{
- background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;
- box-shadow:5px 6px 0 var(--ink);gap:0;
-}
-.work .project-showcase>li:first-child{
- display:grid;grid-column:1/-1;grid-template-columns:1.5fr 1fr;align-items:stretch
-}
-.project-showcase .shot{aspect-ratio:1.8;border-radius:0;background:#1d182f}
-.project-showcase .shot img{width:100%;height:100%;object-fit:cover}
-.project-showcase li:first-child .shot{aspect-ratio:auto;min-height:280px;border-right:2px solid var(--ink)}
-.project-showcase li:not(:first-child) .shot{border-bottom:2px solid var(--ink)}
-.project-showcase .info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(17px,3vw,40px)}
-.project-showcase .info>small{order:0;color:var(--soft)}
-.project-showcase .info>h3{order:1;font-size:clamp(27px,4.4vw,64px);line-height:1;letter-spacing:-.045em}
-.project-showcase .info>.t{order:2;margin:12px 0 16px}
-.project-showcase .info>.act{order:3}
-.project-library{border-top:2px solid var(--ink);padding-top:24px}
-.work .project-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.work .project-list>li{border:1px solid var(--ink);background:var(--paper);border-radius:10px}
-.work .project-list>li:is(:hover,:focus-within){border-color:var(--accent)}
-.bands div:first-child{background:var(--tangerine);color:var(--print-ink)}
-.bands div:last-child{background:var(--leaf);color:var(--print-ink);border-color:var(--print-ink)}
+.bands div:first-child{background:var(--accent);color:#19191d}
+.bands div:last-child{background:var(--leaf);color:var(--print-ink);border-color:var(--line)}
 
 .room{background:radial-gradient(at 24% 0%,color-mix(in srgb,var(--accent) 19%,var(--bg)),var(--bg) 55%)}
 .rg{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"intro intro" "demo board";align-items:start;gap:28px}
@@ -733,21 +657,21 @@ html[data-tone]:not([data-tone="petal"]){
 .who .say{font-size:clamp(26px,4.2vw,65px);max-width:23ch}
 .who .about{background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 7px 0 var(--ink);padding:clamp(20px,5vw,65px);gap:clamp(22px,5vw,70px)}
 .who .deck{justify-self:center}
-.ex{--bg:#342079;--ink:#fff8e9;--soft:#f1eafa;--accent:#fce17b;--line:#9589bb}
+.ex{--bg:var(--poster)}
 .photo-spread{border-block:1px solid var(--line);padding-block:24px}
 .ex .head{margin-bottom:24px}
 .ex .gallery-dial{max-width:1000px;margin-inline:auto}
 .pod{display:block}
-.studio-spread{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:4%;background:var(--tangerine);border:2px solid var(--ink);box-shadow:7px 8px 0 var(--ink);border-radius:24px;padding:clamp(20px,5vw,70px)}
-.pod .mc{background:#2e2153;border-radius:18px}
+.studio-spread{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:4%;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 36px #0003;border-radius:24px;padding:clamp(20px,5vw,70px)}
+.pod .mc{background:var(--journal);border-radius:18px}
 .cv{--bg:var(--leaf)}
 .cvg{gap:0;background:var(--paper);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
 .cvg>div{padding:clamp(14px,2.2vw,30px);border:0;border-radius:0}
 .cvg>div+div{border-left:1px solid var(--line)}
-.end{--bg:var(--poster);background-image:repeating-linear-gradient(0deg,transparent 0 31px,#7b443020 31px 32px)}
+.end{--bg:var(--poster);background-image:repeating-linear-gradient(0deg,transparent 0 31px,#ffffff0b 31px 32px)}
 .end #letter{box-shadow:6px 8px 0 var(--ink);border-color:var(--ink)}
-footer{background:#251d3d;color:#fff8e9}
-footer>.deva{color:#ffe067}
+footer{background:var(--journal);color:var(--ink)}
+footer>.deva{color:var(--accent)}
 
 @media(max-width:1000px){
  .hero-visual .field-light{width:25vw}
@@ -757,17 +681,15 @@ footer>.deva{color:#ffe067}
 }
 @media(max-width:740px){
  .front{padding-top:calc(var(--bar) + 8px)}
- .intro{width:min(100%,535px);box-shadow:5px 6px 0 var(--print-ink)}
+ .intro{width:min(100%,535px);box-shadow:0 10px 32px #0007}
  .front h1{font-size:clamp(27px,13.5cqw,64px);margin-bottom:14px}
  .intro .claim{min-height:1.3em}
  .hero-visual .field-light{width:44vw;top:6%;left:1%}
  .hero-visual .hero-portrait{width:37vw;top:3%;right:5%}
  .hero-visual .field-night{width:47vw;bottom:4%;left:0}
  .hero-visual .field-game{width:48vw;bottom:6%;right:0}
- .hero-visual figure{padding:5px 5px 0}
- .hero-visual figcaption{padding-block:4px}
- .work .head,.work .project-showcase>li:first-child,.project-showcase,.work .project-list{grid-template-columns:minmax(0,1fr)}
- .project-showcase li:first-child .shot{aspect-ratio:1.55;min-height:0;border:0;border-bottom:2px solid var(--ink)}
+ .hero-visual .hero-photo{padding:5px 5px 0}
+ .hero-visual .hero-caption{padding-block:4px}
  .rg{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "demo" "board";gap:18px}
  .lab-intro{display:block}
  .lab-intro h2{margin-bottom:14px}
@@ -782,6 +704,128 @@ footer>.deva{color:#ffe067}
  .ui .row .b{font-size:13px;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.js [data-in]{opacity:1;transform:none}}
+
+/* A circuit-board illustration marks the entrance to the project reel. */
+.work{position:relative;isolation:isolate}
+.work::before,.work::after{
+ content:"";position:absolute;pointer-events:none;inset-inline:0;height:18px;
+ background:var(--accent);z-index:-1;
+}
+.work::before{top:0;clip-path:polygon(0 0,100% 0,100% 40%,72% 40%,70% 100%,35% 100%,33% 40%,0 40%)}
+.work::after{bottom:0;clip-path:polygon(0 72%,21% 72%,23% 0,60% 0,62% 72%,100% 72%,100% 100%,0 100%)}
+.work .head{grid-template-columns:minmax(0,1fr) minmax(240px,.61fr);align-items:center}
+.work .head h2{max-width:10ch;margin-bottom:20px}
+.work .head h2 i{position:relative;display:inline-block;color:var(--accent);font-weight:400}
+.work .head h2 i::after{
+ content:"";position:absolute;left:-.04em;right:-.06em;bottom:-.09em;height:.16em;
+ border:2px solid var(--accent);border-color:var(--accent) transparent transparent;
+ border-radius:50%;rotate:-7deg;
+}
+.circuit-sticker{
+ position:relative;display:block;width:100%;min-height:220px;aspect-ratio:1.67;
+ color:var(--ink);background:var(--journal) radial-gradient(#ffffff25 1px,transparent 1px) 0 0/18px 18px;
+ border:1px solid var(--line);border-radius:19px;text-decoration:none;overflow:hidden;
+ box-shadow:0 12px 32px #0005;isolation:isolate;
+}
+.circuit-sticker:hover .chip-cartoon,.circuit-sticker:focus-visible .chip-cartoon{rotate:-15deg;translate:0 -7px}
+.circuit-sticker:hover .bulb-cartoon,.circuit-sticker:focus-visible .bulb-cartoon{box-shadow:0 0 40px 8px color-mix(in srgb,var(--accent) 48%,transparent)}
+.circuit-trace{position:absolute;left:-8%;width:94%;height:46%;border:2px solid #9a969e;border-radius:90px;opacity:.57;rotate:-15deg}
+.trace-a{top:25%}.trace-b{top:31%;left:12%;border-color:var(--accent)}
+.chip-cartoon{
+ position:absolute;left:22%;top:25%;width:35%;aspect-ratio:1.17;rotate:-9deg;
+ background:var(--accent);border:3px solid #17171b;border-radius:12%;box-shadow:0 0 0 3px #f1eef1,7px 11px 0 #17171b;
+ transition:rotate .3s,translate .3s;
+}
+.chip-cartoon::before,.chip-cartoon::after{
+ content:"";position:absolute;top:18%;bottom:18%;width:14%;
+ background:repeating-linear-gradient(#c6c2ca 0 9%,#17171b 9% 14%);
+ border:2px solid #17171b;border-radius:3px;
+}
+.chip-cartoon::before{left:-11%}.chip-cartoon::after{right:-11%}
+.chip-face{
+ position:absolute;inset:20% 23%;border:2px solid #17171b;border-radius:12%;
+ background:radial-gradient(circle closest-side,#17171b 75%,transparent 80%) 32% 37%/18% 29% no-repeat,
+ radial-gradient(circle closest-side,#17171b 75%,transparent 80%) 68% 37%/18% 29% no-repeat,#f1eef1;
+}
+.chip-face::after{content:"";position:absolute;left:40%;top:53%;width:20%;height:16%;border-bottom:2px solid #17171b;border-radius:50%}
+.chip-antenna{position:absolute;top:-23%;left:22%;height:23%;width:23%;border:3px solid #f1eef1;border-bottom:0;border-right:0;border-radius:100% 0 0}
+.chip-arm{position:absolute;left:96%;width:59%;height:38%;top:30%;border:3px solid #f1eef1;border-right:0;border-bottom:0;border-radius:65% 0 0;rotate:-26deg}
+.bulb-cartoon{
+ position:absolute;left:71%;top:17%;width:14%;aspect-ratio:.94;border:3px solid #17171b;border-radius:50% 50% 44% 44%;
+ background:var(--accent);box-shadow:0 0 21px 5px color-mix(in srgb,var(--accent) 35%,transparent),inset 0 0 0 3px #f1eef1;rotate:12deg;transition:box-shadow .3s;
+}
+.bulb-cartoon span{position:absolute;left:27%;top:94%;width:46%;height:27%;background:#a39fa8;border:2px solid #17171b;border-radius:0 0 4px 4px}
+.circuit-label{
+ position:absolute;right:5%;bottom:8%;font-size:clamp(12px,1.2vw,16px);font-weight:720;
+ padding:.35em .65em;background:#f1eef1;color:#17171b;border-radius:6px;
+}
+.project-carousel{scroll-margin-top:calc(var(--bar) + 12px)}
+.project-toolbar,.project-controls{display:flex;align-items:center}
+.project-toolbar{justify-content:space-between;margin-bottom:10px}
+.project-position{margin:0;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+.project-controls{gap:8px}
+.project-controls button{
+ display:grid;place-items:center;width:44px;height:44px;
+ background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:50%;
+ font:inherit;font-size:19px;font-weight:700;line-height:1;cursor:pointer;
+}
+.project-controls button:hover{background:var(--ink);color:var(--paper)}
+.project-track{
+ --tile-width:240px;
+ --project-gap:clamp(12px,2vw,26px);
+ position:relative;display:flex;gap:var(--project-gap);overflow-x:auto;
+ scroll-snap-type:x mandatory;scroll-padding-inline-start:3px;
+ padding:3px 3px 13px;overscroll-behavior-inline:contain;
+}
+.project-track::-webkit-scrollbar{height:6px}
+.project-track::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.project-track{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.work .project-track .reel{display:flex;flex:none;gap:var(--project-gap);border:0}
+.work .project-track .reel>li{
+ display:flex;flex-direction:column;flex:0 0 auto;width:var(--tile-width,240px);
+ gap:0;scroll-snap-align:start;align-items:stretch;padding:0;
+ background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;
+ box-shadow:0 6px 16px #0004;
+}
+.project-track::after{content:"";flex:0 0 max(0px,calc(100% - var(--tile-width) - var(--project-gap) - 3px))}
+.work .project-track .reel .shot{
+ flex:none;margin:0;width:100%;min-height:0;aspect-ratio:1.73;border:0;border-bottom:1px solid var(--line);border-radius:0;
+}
+.project-track .shot img{width:100%;height:100%;object-fit:cover}
+.work .project-track .info{
+ display:flex;flex-direction:column;align-items:start;flex:1;gap:8px;padding:clamp(12px,1.5vw,20px);
+}
+.work .project-track .info>small{order:0;color:var(--soft)}
+.work .project-track .info>h3{order:1;font-size:clamp(21px,2.05vw,33px);line-height:1.03;letter-spacing:-.035em}
+.work .project-track .info>.t{order:2;margin:0 0 8px}
+.work .project-track .info>.act{order:3;margin-top:auto}
+.work .project-track .b{padding:6px 14px;background:var(--accent);color:#19191d;text-decoration:none}
+.work .project-track .b:hover{background:var(--ink)}
+@media(max-width:690px){
+ .work .head{grid-template-columns:minmax(0,1fr)}
+ .circuit-sticker{min-height:0;max-width:450px}
+}
+@media(prefers-reduced-motion:reduce){
+ .chip-cartoon,.bulb-cartoon{transition:none}
+}
+
+/* The photos remain on the front of the original scroll-driven card. */
+.hero-visual .hero-photo{
+ pointer-events:auto;text-align:left;overflow:hidden;transition:box-shadow .22s var(--e);
+}
+.hero-visual .hero-photo:is(:hover,:focus-visible){
+ z-index:1;box-shadow:0 0 0 2px var(--accent),0 15px 34px #0008;
+}
+.hero-visual .hero-photo img{transition:scale .22s var(--e)}
+.hero-visual .hero-photo:is(:hover,:focus-visible) img{scale:1.07}
+.hero-visual .hero-caption{position:relative;background:#fffdf6}
+.hero-visual .hero-photo:focus-visible{outline-offset:3px}
+.who .about,.cvg{border-color:var(--line);box-shadow:none}
+.end #letter{border-color:var(--line);box-shadow:0 12px 36px #0003}
+.work .head{border-color:var(--line)}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual .hero-photo,.hero-visual .hero-photo img{transition:none}
+}
 </style>
 </head>
 <body>
@@ -873,10 +917,10 @@ footer>.deva{color:#ffe067}
  <div class="lines" aria-hidden="true"><p class="serif" data-dir="-1">rooms that notice you<s>•</s>tools you can open<s>•</s>nights worth a photograph<s>•</s>rooms that notice you<s>•</s>tools you can open</p><p class="cond" data-dir="1">Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film<s>•</s>Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film</p></div>
  <div class="card"><div class="front">
  <div class="hero-visual">
-  <figure class="field-photo field-light"><img src="photos/lightrig.webp" alt="" width="1280" height="800"><figcaption>LightRig</figcaption></figure>
-  <figure class="field-photo field-night"><img src="photos/previews/stage.webp" alt="" width="960" height="600"><figcaption>Behind the camera</figcaption></figure>
-  <figure class="hero-portrait"><picture><source media="(max-width:479px)" srcset="photos/hero-phone.webp"><img src="photos/hero.webp" alt="Anand in a denim jacket, with Howrah Bridge behind" width="1500" height="2065" fetchpriority="high"></picture><figcaption>Howrah Bridge, Kolkata</figcaption></figure>
-  <figure class="field-photo field-game"><img src="photos/previews/ascension.webp" alt="" width="960" height="540"><figcaption>Compute Ascension</figcaption></figure>
+  <button type="button" class="field-photo field-light hero-photo" data-open data-cap="LightRig" aria-label="Enlarge photo: LightRig"><img src="photos/lightrig.webp" alt="" width="1280" height="800"><span class="hero-caption">LightRig</span></button>
+  <button type="button" class="field-photo field-night hero-photo" data-open data-cap="Behind the camera" aria-label="Enlarge photo: Behind the camera"><img src="photos/previews/stage.webp" alt="" width="960" height="600"><span class="hero-caption">Behind the camera</span></button>
+  <button type="button" class="hero-portrait hero-photo" data-open data-cap="Howrah Bridge, Kolkata" aria-label="Enlarge photo: Howrah Bridge, Kolkata"><picture><source media="(max-width:479px)" srcset="photos/hero-phone.webp"><img src="photos/hero.webp" alt="Anand in a denim jacket, with Howrah Bridge behind" width="1500" height="2065" fetchpriority="high"></picture><span class="hero-caption">Howrah Bridge, Kolkata</span></button>
+  <button type="button" class="field-photo field-game hero-photo" data-open data-cap="Compute Ascension" aria-label="Enlarge photo: Compute Ascension"><img src="photos/previews/ascension.webp" alt="" width="960" height="540"><span class="hero-caption">Compute Ascension</span></button>
  </div>
  <div class="intro"><p class="eye">Electronics, software &amp; photography</p>
   <h1 aria-label="Anand Kumar"><span aria-hidden="true">Anand</span> <span aria-hidden="true">Kumar</span></h1>
@@ -890,22 +934,39 @@ footer>.deva{color:#ffe067}
 </div></section>
 
 <section class="work pad" id="projects">
- <div class="head work-heading"><div><p class="eye">Projects</p><h2>Things you can <i>try.</i></h2></div><div><p class="t">Mix spatial audio, light a 3D studio, or turn a single processor into a data centre.</p><a class="work-jump" href="#all-projects">Browse the full catalogue <span aria-hidden="true">↓</span></a></div></div>
- <ol class="reel project-showcase" aria-label="Featured projects">
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="AcousticRoom" aria-label="Enlarge AcousticRoom screenshot"><img src="photos/previews/acousticroom.webp" alt="3D view of six speakers placed around a microphone in AcousticRoom" loading="lazy" width="960" height="600"></button><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3>AcousticRoom</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LightRig" aria-label="Enlarge LightRig screenshot"><img src="photos/lightrig.webp" alt="A marble bust lit by pink and blue studio lights in LightRig" loading="lazy" width="1280" height="800"></button><div class="info"><small>Studio lighting. Three.js, WebGL shaders</small><h3>LightRig</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lightrig/index.html" target="_blank" rel="noopener" aria-label="Try LightRig">Try it</a></div><p class="t">Light a marble bust with four movable lamps, check the exposure and export a shot sheet for the set.</p></div></li>
-<li data-kind="play"><button type="button" class="shot" data-open data-cap="Compute Ascension" aria-label="Enlarge Compute Ascension screenshot"><img src="photos/previews/ascension.webp" alt="Live chip view in Compute Ascension with three processor clusters" loading="lazy" width="960" height="540"></button><div class="info"><small>Strategy game. Godot, GDScript</small><h3>Compute Ascension</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/play/index.html" target="_blank" rel="noopener" aria-label="Play Compute Ascension">Play it</a><a href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/index.html" target="_blank" rel="noopener">Game details</a></div><p class="t">Grow one processor into a data centre, and learn what slows down a PC on the practice bench.</p></div></li>
+ <div class="head work-heading">
+  <div><p class="eye">Projects</p><h2>Things you can <i>try.</i></h2><p class="t">Mix spatial audio, light a 3D studio, or turn a single processor into a data centre.</p><a class="work-jump" href="#all-projects">Browse the full catalogue <span aria-hidden="true">↓</span></a></div>
+  <a class="circuit-sticker" href="#room" aria-label="Try the ESP32 Smart Room">
+   <span class="circuit-trace trace-a" aria-hidden="true"></span><span class="circuit-trace trace-b" aria-hidden="true"></span>
+   <span class="chip-cartoon" aria-hidden="true"><span class="chip-face"></span><span class="chip-antenna"></span><span class="chip-arm"></span></span>
+   <span class="bulb-cartoon" aria-hidden="true"><span></span></span>
+   <span class="circuit-label">ESP32 Smart Room <span aria-hidden="true">↗</span></span>
+  </a>
+ </div>
+ <div class="project-carousel" id="all-projects" role="region" aria-label="Project carousel">
+  <div class="project-toolbar">
+   <p class="project-position" aria-hidden="true"><span data-project-position>01</span><span> / 09</span></p>
+   <div class="project-controls">
+    <button type="button" data-project-prev aria-label="Previous project"><span aria-hidden="true">←</span></button>
+    <button type="button" data-project-play aria-label="Pause project carousel"><span aria-hidden="true">Ⅱ</span></button>
+    <button type="button" data-project-next aria-label="Next project"><span aria-hidden="true">→</span></button>
+   </div>
+  </div>
+  <div class="project-track">
+   <ol class="reel project-showcase" aria-label="Featured projects">
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="AcousticRoom" aria-label="Enlarge AcousticRoom screenshot"><img src="photos/previews/acousticroom.webp" alt="3D view of six speakers placed around a microphone in AcousticRoom" width="960" height="600"></button><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3>AcousticRoom</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="LightRig" aria-label="Enlarge LightRig screenshot"><img src="photos/lightrig.webp" alt="A marble bust lit by pink and blue studio lights in LightRig" width="1280" height="800"></button><div class="info"><small>Studio lighting. Three.js, WebGL shaders</small><h3>LightRig</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lightrig/index.html" target="_blank" rel="noopener" aria-label="Try LightRig">Try it</a></div><p class="t">Light a marble bust with four movable lamps, check the exposure and export a shot sheet for the set.</p></div></li>
+<li data-kind="play"><button type="button" class="shot" data-open data-cap="Compute Ascension" aria-label="Enlarge Compute Ascension screenshot"><img src="photos/previews/ascension.webp" alt="Live chip view in Compute Ascension with three processor clusters" width="960" height="540"></button><div class="info"><small>Strategy game. Godot, GDScript</small><h3>Compute Ascension</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/play/index.html" target="_blank" rel="noopener" aria-label="Play Compute Ascension">Play it</a><a href="https://imanand007.github.io/Anand-Portfolio/projects/compute-ascension/index.html" target="_blank" rel="noopener">Game details</a></div><p class="t">Grow one processor into a data centre, and learn what slows down a PC on the practice bench.</p></div></li>
  </ol>
- <div id="all-projects" class="project-library">
-  <h3>More projects</h3>
   <ul class="reel project-list" aria-label="More projects">
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="GlyphTrace" aria-label="Enlarge GlyphTrace screenshot"><img src="photos/previews/glyphtrace.webp" alt="GlyphTrace’s footage library with a grid of colour-coded film frames" loading="lazy" width="960" height="600"></button><div class="info"><small>Video search. JavaScript, Canvas</small><h3>GlyphTrace</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/glyphtrace/index.html" target="_blank" rel="noopener" aria-label="Try GlyphTrace">Try it</a></div><p class="t">Find clips by colour and brightness, then export a cut list. The footage stays on your computer.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LifeOS" aria-label="Enlarge LifeOS screenshot"><img src="photos/lifeos.webp" alt="LifeOS’s welcome screen: a few questions beside a 3D apartment building that lights up as you answer" loading="lazy" width="1280" height="800"></button><div class="info"><small>Personal planner. TypeScript, WebGL, no frameworks</small><h3>LifeOS</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lifeos/index.html" target="_blank" rel="noopener" aria-label="Try LifeOS">Try it</a></div><p class="t">Plan a day around tasks, habits and goals. Try another schedule in LifeForge before committing to it.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LensVeil" aria-label="Enlarge LensVeil screenshot"><img src="photos/lensveil.webp" alt="LensVeil’s sample mountain album: a wide sunset cover, the people in it, and the photos below" loading="lazy" width="1280" height="800"></button><div class="info"><small>Event photography. Next.js, React, face recognition</small><h3>LensVeil</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lensveil/index.html" target="_blank" rel="noopener" aria-label="Try LensVeil">Try it</a></div><p class="t">Take or upload a selfie to find yourself in an album. The face search runs in your browser.</p></div></li>
-<li data-kind="scroll"><button type="button" class="shot" data-open data-cap="Six Hands" aria-label="Enlarge Six Hands screenshot"><img src="photos/sixhands.webp" alt="Six named cursors drawing a smart room website in Six Hands" loading="lazy" width="1280" height="800"></button><div class="info"><small>Scroll animation. JavaScript, Canvas</small><h3>Six Hands</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/sixhands/index.html" target="_blank" rel="noopener" aria-label="Try Six Hands">Try it</a></div><p class="t">Scroll, and six cursors build a smart room’s website. At the end, one click turns its lamp on.</p></div></li>
-<li data-kind="desk"><button type="button" class="shot" data-open data-cap="Jarvis" aria-label="Enlarge Jarvis screenshot"><img src="photos/jarvis.webp" alt="Jarvis with a glowing blue sphere, four gauges and a short conversation" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop assistant. Python, JavaScript, WebView2</small><h3>Jarvis</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/jarvis/index.html" target="_blank" rel="noopener" aria-label="See Jarvis">See it</a></div><p class="t">Say “Hey Jarvis” or type. It runs Windows shortcuts, sets reminders and works without an AI account.</p></div></li>
-<li data-kind="desk"><button type="button" class="shot" data-open data-cap="SkyDive" aria-label="Enlarge SkyDive screenshot"><img src="photos/skydive.webp" alt="SkyDive’s panel listing finished steps and asking before it replaces a file" loading="lazy" width="1280" height="800"></button><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3>SkyDive</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See SkyDive">See it</a></div><p class="t">Type a task and it works the mouse and keyboard for you. It asks first before anything risky.</p></div></li>
-  </ul>
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="GlyphTrace" aria-label="Enlarge GlyphTrace screenshot"><img src="photos/previews/glyphtrace.webp" alt="GlyphTrace’s footage library with a grid of colour-coded film frames" width="960" height="600"></button><div class="info"><small>Video search. JavaScript, Canvas</small><h3>GlyphTrace</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/glyphtrace/index.html" target="_blank" rel="noopener" aria-label="Try GlyphTrace">Try it</a></div><p class="t">Find clips by colour and brightness, then export a cut list. The footage stays on your computer.</p></div></li>
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="LifeOS" aria-label="Enlarge LifeOS screenshot"><img src="photos/lifeos.webp" alt="LifeOS’s welcome screen: a few questions beside a 3D apartment building that lights up as you answer" width="1280" height="800"></button><div class="info"><small>Personal planner. TypeScript, WebGL, no frameworks</small><h3>LifeOS</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lifeos/index.html" target="_blank" rel="noopener" aria-label="Try LifeOS">Try it</a></div><p class="t">Plan a day around tasks, habits and goals. Try another schedule in LifeForge before committing to it.</p></div></li>
+<li data-kind="web"><button type="button" class="shot" data-open data-cap="LensVeil" aria-label="Enlarge LensVeil screenshot"><img src="photos/lensveil.webp" alt="LensVeil’s sample mountain album: a wide sunset cover, the people in it, and the photos below" width="1280" height="800"></button><div class="info"><small>Event photography. Next.js, React, face recognition</small><h3>LensVeil</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/lensveil/index.html" target="_blank" rel="noopener" aria-label="Try LensVeil">Try it</a></div><p class="t">Take or upload a selfie to find yourself in an album. The face search runs in your browser.</p></div></li>
+<li data-kind="scroll"><button type="button" class="shot" data-open data-cap="Six Hands" aria-label="Enlarge Six Hands screenshot"><img src="photos/sixhands.webp" alt="Six named cursors drawing a smart room website in Six Hands" width="1280" height="800"></button><div class="info"><small>Scroll animation. JavaScript, Canvas</small><h3>Six Hands</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/sixhands/index.html" target="_blank" rel="noopener" aria-label="Try Six Hands">Try it</a></div><p class="t">Scroll, and six cursors build a smart room’s website. At the end, one click turns its lamp on.</p></div></li>
+<li data-kind="desk"><button type="button" class="shot" data-open data-cap="Jarvis" aria-label="Enlarge Jarvis screenshot"><img src="photos/jarvis.webp" alt="Jarvis with a glowing blue sphere, four gauges and a short conversation" width="1280" height="800"></button><div class="info"><small>Desktop assistant. Python, JavaScript, WebView2</small><h3>Jarvis</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/jarvis/index.html" target="_blank" rel="noopener" aria-label="See Jarvis">See it</a></div><p class="t">Say “Hey Jarvis” or type. It runs Windows shortcuts, sets reminders and works without an AI account.</p></div></li>
+<li data-kind="desk"><button type="button" class="shot" data-open data-cap="SkyDive" aria-label="Enlarge SkyDive screenshot"><img src="photos/skydive.webp" alt="SkyDive’s panel listing finished steps and asking before it replaces a file" width="1280" height="800"></button><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3>SkyDive</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See SkyDive">See it</a></div><p class="t">Type a task and it works the mouse and keyboard for you. It asks first before anything risky.</p></div></li>
+     </ul>
+  </div>
  </div>
 </section>
 
@@ -1035,5 +1096,5 @@ footer>.deva{color:#ffe067}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=12c71eecee70" defer></script>
+<script src="site.js?v=1c8a9db6de7e" defer></script>
 </body></html>

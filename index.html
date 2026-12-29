@@ -112,7 +112,7 @@ section{position:relative}
 .nav.solid:before{opacity:.98}
 .nav a,.nav button{position:relative;text-decoration:none;font-weight:620;font-size:15.5px;min-height:44px;display:inline-flex;align-items:center}
 .nav .n{font-size:21px;font-weight:760;margin-right:auto;white-space:nowrap}.nav .n i{margin-left:.21em;font-size:1.14em}
-.nav .brand-mark{width:24px;height:24px;flex:none;margin-right:9px;background:var(--accent);mask:url("mark.svg") center/contain no-repeat}
+.nav .brand-mark{width:24px;height:24px;flex:none;margin-right:9px;background:var(--accent);mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHBhdGggZmlsbD0iIzM2YjZmZiIgZD0iTTIgMjggMTIuNSA0aDYuN2w0LjQgMTBoLTYuMmwtMS43LTQtMy40IDhoMTNsNC40IDEwaC02LjNsLTEuOC00LjNoLTExLjdMOC4xIDI4SDJaIi8+Cjwvc3ZnPgo=") center/contain no-repeat}
 .quick{display:flex;gap:clamp(16px,2vw,30px);margin-right:clamp(4px,1.6vw,24px)}
 .quick a:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--e)}
 .quick a:hover:after,.quick a[aria-current]:after{transform:none;transform-origin:left}
@@ -308,11 +308,12 @@ html:has(dialog[open]){overflow:hidden}
 .say-photo{display:inline-block;width:2.15em;height:.87em;vertical-align:-.065em;object-fit:cover;object-position:50% 24%;clip-path:inset(0 var(--photo-inset,0%) 0 0 round 1em)}
 .about{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(34px,5vw,84px);align-items:center}
 .deck{position:relative;width:min(70%,280px);aspect-ratio:.8;margin:clamp(46px,4vw,64px) auto 56px}
-.deck figure{position:absolute;inset:0;padding:10px 10px 0;border-radius:14px;background:var(--print);color:var(--print-ink);box-shadow:0 14px 34px #16130f38;display:flex;flex-direction:column;transition:transform .6s var(--e),opacity .4s;transform:rotate(calc(var(--k)*5deg - 3deg)) translate(calc(var(--k)*13px),calc(var(--k)*-5px));z-index:calc(9 - var(--k))}
+.deck figure{position:absolute;inset:0;padding:10px 10px 0;border-radius:14px;background:var(--print);color:var(--print-ink);box-shadow:0 14px 34px #16130f38;display:flex;flex-direction:column;transition:transform .6s var(--e),opacity .4s;transform:rotate(calc(var(--k)*5deg - 3deg)) translate(calc(var(--k)*var(--deck-step,13px)),calc(var(--k)*-5px));z-index:calc(9 - var(--k))}
 .deck figure.off{transform:translateX(-62%) rotate(-17deg);opacity:0}
 .deck img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:8px}
 .deck figcaption{font-size:14px;font-weight:600;padding:9px 2px 11px}
 .deck button{position:absolute;bottom:-56px;left:50%;translate:-50%;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:.3em;white-space:nowrap}
+@media(max-width:400px){.deck{--deck-step:8px}}
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()) and (animation-range:entry 5% entry 72%){
   .move .deck{view-timeline-name:--portrait-entry}

@@ -97,24 +97,6 @@ section{position:relative}
 @keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 #open{gap:11px;padding-left:8px}
 #open:after{content:"";width:24px;height:9px;border:solid;border-width:2px 0}
-#holder{position:relative;align-self:flex-start;width:56px;height:60px;flex:none;display:grid;place-items:center}
-#holder:disabled{cursor:default}
-.mount,.dock,.pendant{pointer-events:none;position:absolute;left:50%;translate:-50% 0}
-.mount{top:0;width:22px;height:5px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#2a2622,#897b6d 32%,#25221e 80%);box-shadow:0 1px 0 #d4a776}
-.mount:after{content:"";position:absolute;top:5px;left:10px;width:2px;height:10px;background:var(--ink)}
-.pendant{width:62px;height:auto;max-width:none;top:12px;overflow:visible;filter:drop-shadow(0 3px 4px #1a23452b)}
-.orbit{transform-origin:48px 47px;transform:rotate(-21deg);transition:transform .55s cubic-bezier(.2,.8,.24,1.3)}
-html:not(.carrying) #holder:enabled:is(:hover,:focus-visible) .orbit{transform:rotate(-6deg)}
-.dock{display:none;top:16px;width:38px;color:var(--accent)}
-.carrying .dock{display:block}
-.carrying #holder:is(:hover,:focus-visible) .dock{background:var(--accent);color:var(--bg);border-radius:50%}
-.carrying .pendant{position:fixed;left:clamp(37px,var(--lamp-x),100vw - 37px);top:var(--lamp-y);translate:-50% calc(-100% - 6px);z-index:3;width:72px;filter:drop-shadow(0 5px 8px #17233c4a)}
-.carrying .below .pendant{translate:-50% 2px}
-.carrying .coupler{display:none}
-.carrying .orbit{transform:rotate(var(--tilt,-13deg));transition:transform .24s ease-out}
-.carrying #holder:after{content:"";position:fixed;pointer-events:none;left:var(--lamp-x);top:var(--lamp-y);translate:-50% -50%;height:8px;width:8px;border-radius:50%;background:#fff9da;border:2px solid #3c3329;box-shadow:0 0 0 1px white,0 0 9px #ffd885}
-.carrying .room,.carrying .room canvas{cursor:none}
-.carrying .hardware,.carrying .hardware canvas{cursor:grab}
 
 /* full-screen menu */
 dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;color:var(--ink);background:var(--bg)}
@@ -345,8 +327,14 @@ html:has(dialog[open]){overflow:hidden}
 #room-motion{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-weight:650}
 #room-motion:enabled:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
 #room-signal{color:var(--soft);font-size:14px;margin-top:12px;min-height:1.4em}
-html:not(.carrying) #holder:enabled .mount{filter:drop-shadow(0 4px 5px var(--glow))}
 .carrying #room-lamp{background:var(--accent);color:var(--bg)}
+.lamp-cursor{
+ position:fixed;z-index:2;pointer-events:none;left:var(--lamp-x);top:var(--lamp-y);
+ translate:-50% -50%;overflow:visible;filter:drop-shadow(0 1px 1px #31221c) drop-shadow(0 0 7px #ffbf45);
+}
+.lamp-cursor[hidden]{display:none}
+.room.aiming,.room.aiming .maq canvas,.room.aiming #room-lamp{cursor:none}
+.carrying .maq{touch-action:none}
 .hardware{min-height:180px}
 .board-stage{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;align-items:center}
 .brd{height:clamp(142px,12.5vw,187px);width:100%;cursor:grab;touch-action:none;user-select:none}
@@ -525,7 +513,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:740px){
  :root{--g:max(19px,5vw);--bar:62px}
  html{font-size:16px}
- #holder{width:46px}.mount:after{height:7px}html:not(.carrying) .pendant{width:51px;top:10px}
  .nav{gap:8px}.nav .n{font-size:19px}
  .head{flex-direction:column;align-items:flex-start;gap:14px}
  .work .head{flex-direction:row;align-items:end;flex-wrap:wrap}
@@ -605,15 +592,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  border:1px solid #30263a;border-radius:5px;box-shadow:4px 7px 0 #30263a;
  height:auto;
 }
-.hero-visual :is(.field-light,.field-night){translate:calc(-1 * var(--spread,0px))}
-.hero-visual :is(.hero-portrait,.field-game){translate:var(--spread,0px)}
+.hero-visual :is(.field-top,.field-left){translate:calc(-1 * var(--spread,0px))}
+.hero-visual :is(.hero-portrait,.field-right){translate:var(--spread,0px)}
 .hero-visual img{display:block;width:100%;height:auto;object-fit:cover;border-radius:2px}
 .hero-visual .hero-caption{position:static;display:block;color:#30263a;padding:6px 1px;font-size:clamp(9px,1vw,13px);font-weight:720}
-.hero-visual .field-light{width:clamp(205px,25vw,420px);left:2%;top:5%;transform:rotate(-10deg)}
-.hero-visual .field-night{width:clamp(190px,22vw,345px);left:2%;bottom:5%;transform:rotate(7deg)}
+.hero-visual .field-top{width:clamp(205px,25vw,420px);left:2%;top:5%;transform:rotate(-10deg)}
+.hero-visual .field-left{width:clamp(190px,22vw,345px);left:2%;bottom:5%;transform:rotate(7deg)}
 .hero-visual .hero-portrait{width:clamp(185px,20vw,345px);right:3%;left:auto;top:6%;transform:rotate(9deg);max-height:none}
 .hero-visual .hero-portrait img{aspect-ratio:4/5}
-.hero-visual .field-game{width:clamp(180px,23vw,390px);right:2%;bottom:5%;transform:rotate(-8deg)}
+.hero-visual .field-photo img{aspect-ratio:16/10}
+.hero-visual .field-top img{object-position:50% 66%}
+.hero-visual .field-left img{object-position:50% 61%}
+.hero-visual .field-right img{object-position:50% 36%}
+.hero-visual .field-right{width:clamp(180px,23vw,390px);right:2%;bottom:5%;transform:rotate(-8deg)}
 .stage{background:var(--bg)}
 .stage .lines{color:var(--soft)}
 .stage .lines p{color:inherit;opacity:.26}
@@ -638,6 +629,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .lab-intro h2{grid-row:2;margin-bottom:0}
 .lab-intro .t{grid-column:2;grid-row:2;margin:0;align-self:center}
 .lab-intro .room-instructions{grid-row:3;margin-top:8px}
+.lab-intro .lamp-tools{grid-column:1;grid-row:3;align-self:start}
 .room-display,.hardware{box-shadow:0 0 0 1px var(--line);border-radius:18px}
 .hardware .board-stage{display:grid;grid-template-columns:1fr;padding:clamp(14px,2vw,28px)}
 .hardware .brd{height:clamp(200px,24vw,430px)}
@@ -664,26 +656,27 @@ footer{background:var(--journal);color:var(--ink)}
 footer>.deva{color:var(--accent)}
 
 @media(max-width:1000px){
- .hero-visual .field-light{width:25vw}
- .hero-visual .field-night{width:22vw}
+ .hero-visual .field-top{width:25vw}
+ .hero-visual .field-left{width:22vw}
  .hero-visual .hero-portrait{width:23vw}
- .hero-visual .field-game{width:25vw}
+ .hero-visual .field-right{width:25vw}
 }
 @media(max-width:740px){
  .front{padding-top:calc(var(--bar) + 8px)}
  .intro{width:min(100%,535px);box-shadow:0 10px 32px #0007}
  .front h1{font-size:clamp(27px,13.5cqw,64px);margin-bottom:14px}
  .intro .claim{min-height:1.3em}
- .hero-visual .field-light{width:44vw;top:6%;left:1%}
+ .hero-visual .field-top{width:44vw;top:6%;left:1%}
  .hero-visual .hero-portrait{width:37vw;top:3%;right:5%}
- .hero-visual .field-night{width:47vw;bottom:4%;left:0}
- .hero-visual .field-game{width:48vw;bottom:6%;right:0}
+ .hero-visual .field-left{width:47vw;bottom:4%;left:0}
+ .hero-visual .field-right{width:48vw;bottom:6%;right:0}
  .hero-visual .hero-photo{padding:5px 5px 0}
  .hero-visual .hero-caption{padding-block:4px}
  .rg{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "demo" "board";gap:18px}
  .lab-intro{display:block}
  .lab-intro h2{margin-bottom:14px}
  .lab-intro .t{margin-top:10px}
+ .lamp-ready .lab-intro .lamp-tools{margin-top:16px}
  .hardware .board-stage{grid-template-columns:1.15fr 1fr}
  .hardware .brd{height:150px}
  .studio-spread{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -821,48 +814,7 @@ footer>.deva{color:var(--accent)}
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 <div class="pre" aria-hidden="true"><canvas></canvas><p></p></div><script src="load.js"></script><noscript><style>.pre{display:none}</style></noscript>
-<header class="nav"><button type="button" id="holder" disabled aria-label="Ceiling lamp" title="Ceiling lamp"><span class="mount" aria-hidden="true"></span>
-<svg class="dock" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor">
- <circle cx="20" cy="20" r="18" stroke-opacity=".38"/>
- <path d="M13 21l7-7 7 7m-7-7v14M14 10h12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<svg class="pendant" aria-hidden="true" viewBox="0 0 96 84">
- <defs>
-  <linearGradient id="titanium" x2="1" y2=".25">
-   <stop stop-color="#27211d"/><stop offset=".13" stop-color="#66594d"/><stop offset=".24" stop-color="#b7a696"/>
-   <stop offset=".41" stop-color="#55483d"/><stop offset=".77" stop-color="#201a16"/><stop offset="1" stop-color="#897563"/>
-  </linearGradient>
-  <radialGradient id="opal" cx=".39" cy=".36" r=".66">
-   <stop stop-color="#fff"/><stop offset=".52" stop-color="#fffce7"/><stop offset=".78" stop-color="#ffe19b"/>
-   <stop offset=".93" stop-color="#ffb563"/><stop offset="1" stop-color="#ffe1ae"/>
-  </radialGradient>
-  <linearGradient id="edgeLight">
-   <stop stop-color="#ad794a"/><stop offset=".27" stop-color="#fff1da"/><stop offset=".68" stop-color="#ebbb83"/><stop offset="1" stop-color="#b8895d"/>
-  </linearGradient>
-  <radialGradient id="lampBloom">
-   <stop offset=".33" stop-color="#fffbe3" stop-opacity=".9"/><stop offset=".64" stop-color="#ffde85" stop-opacity=".38"/>
-   <stop offset="1" stop-color="#ffcb72" stop-opacity="0"/>
-  </radialGradient>
-  <path id="rim" d="M5 47a43 14 0 0 0 86 0"/>
- </defs>
- <circle cx="48" cy="47" r="53" fill="url(#lampBloom)"/>
- <g class="coupler">
-  <rect x="42" y="0" width="12" height="19" rx="4" fill="url(#titanium)"/>
-  <rect x="37" y="11" width="22" height="16" rx="5" fill="url(#titanium)" stroke="#3c3329"/>
-  <path d="M38 17h20" stroke="#e7bc89" stroke-width="2"/>
- </g>
- <g class="orbit" fill="none">
-  <ellipse cx="48" cy="47" rx="43" ry="14" stroke="#2c251f" stroke-width="8"/>
-  <ellipse cx="48" cy="47" rx="43" ry="14" stroke="url(#titanium)" stroke-width="5"/>
- </g>
- <circle cx="48" cy="47" r="26" fill="url(#opal)" stroke="#9b633b" stroke-opacity=".65" stroke-width="1.5"/>
- <path d="M27 44a22 22 0 0 1 17-18" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
- <g class="orbit" fill="none">
-  <use href="#rim" stroke="#211a14" stroke-width="9" stroke-linecap="round"/>
-  <use href="#rim" stroke="url(#titanium)" stroke-width="6.5"/>
-  <use href="#rim" stroke="url(#edgeLight)" stroke-width="2.6" stroke-linecap="round"/>
- </g>
-</svg></button><a class="n" href="#top">Anand<i>Kumar</i></a>
+<header class="nav"><a class="n" href="#top">Anand<i>Kumar</i></a>
 <nav class="quick" aria-label="Quick links"><a href="#room">Smart room</a><a href="#projects">Projects</a><a href="#photos">Photographs</a><a href="#resume">Résumé</a></nav>
 <button id="open" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button></header>
 
@@ -902,10 +854,10 @@ footer>.deva{color:var(--accent)}
  <div class="lines" aria-hidden="true"><p class="serif" data-dir="-1">rooms that notice you<s>•</s>tools you can open<s>•</s>nights worth a photograph<s>•</s>rooms that notice you<s>•</s>tools you can open</p><p class="cond" data-dir="1">Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film<s>•</s>Electronics<s>•</s>Software<s>•</s>Photography<s>•</s>Film</p></div>
  <div class="card"><div class="front">
  <div class="hero-visual">
-  <button type="button" class="field-photo field-light hero-photo" data-open data-cap="LightRig" aria-label="Enlarge photo: LightRig"><img src="photos/lightrig.webp" alt="" width="1280" height="800"><span class="hero-caption">LightRig</span></button>
-  <button type="button" class="field-photo field-night hero-photo" data-open data-cap="Behind the camera" aria-label="Enlarge photo: Behind the camera"><img src="photos/previews/stage.webp" alt="" width="960" height="600"><span class="hero-caption">Behind the camera</span></button>
+  <button type="button" class="field-photo field-top hero-photo" data-open data-cap="Through the arch" aria-label="Enlarge photo: Through the arch"><img src="photos/field-archway.webp" alt="A white stone archway framed by trees and blue sky" width="640" height="640"><span class="hero-caption">Through the arch</span></button>
+  <button type="button" class="field-photo field-left hero-photo" data-open data-cap="Lights on the water" aria-label="Enlarge photo: Lights on the water"><img src="photos/field-river-lights.webp" alt="Lights from a boat and the shore reflected on dark water" width="480" height="640"><span class="hero-caption">Lights on the water</span></button>
   <button type="button" class="hero-portrait hero-photo" data-open data-cap="Howrah Bridge, Kolkata" aria-label="Enlarge photo: Howrah Bridge, Kolkata"><picture><source media="(max-width:479px)" srcset="photos/hero-phone.webp"><img src="photos/hero.webp" alt="Anand in a denim jacket, with Howrah Bridge behind" width="1500" height="2065" fetchpriority="high"></picture><span class="hero-caption">Howrah Bridge, Kolkata</span></button>
-  <button type="button" class="field-photo field-game hero-photo" data-open data-cap="Compute Ascension" aria-label="Enlarge photo: Compute Ascension"><img src="photos/previews/ascension.webp" alt="" width="960" height="540"><span class="hero-caption">Compute Ascension</span></button>
+  <button type="button" class="field-photo field-right hero-photo" data-open data-cap="By the river" aria-label="Enlarge photo: By the river"><img src="photos/field-riverbank.webp" alt="Anand in a blue shirt beside a grassy riverbank" width="1440" height="1080"><span class="hero-caption">By the river</span></button>
  </div>
  <div class="intro"><p class="eye">Electronics, software &amp; photography</p>
   <h1 aria-label="Anand Kumar"><span aria-hidden="true">Anand</span> <span aria-hidden="true">Kumar</span></h1>
@@ -967,8 +919,17 @@ footer>.deva{color:var(--accent)}
 <section class="room pad" id="room"><div class="rg"><header class="lab-intro">
  <p class="eye">Smart room</p><h2>It knows <i>you’re there</i></h2>
  <p class="t">I built this room around an ESP32. Motion starts the fan and, when it’s dark, switches on the lights.</p>
- <p class="t room-instructions">Take the lamp and aim it at the gold sensor to switch off the lights. After two seconds without movement, the fan stops.</p>
+ <p class="t room-instructions">Move, tap or use the arrow keys to aim the lamp at the gold sensor and switch off the lights. The fan stops after two seconds without motion.</p>
+ <div class="lamp-tools">
+  <button type="button" id="room-lamp" disabled>Take lamp</button>
+  <button type="button" id="room-motion" aria-describedby="room-signal" disabled>Simulate motion</button>
+  <span id="lamp-status" class="sr" role="status"></span>
+ </div>
  </header>
+ <svg class="lamp-cursor" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" hidden>
+  <path d="M18 3v4m0 22v4M3 18h4m22 0h4M7.4 7.4l2.8 2.8m15.6 15.6 2.8 2.8m0-21.2-2.8 2.8m-15.6 15.6-2.8 2.8" fill="none" stroke="#fff3ad" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="18" cy="18" r="7" fill="#fff6cb" stroke="#d08a29" stroke-width="1.5"/>
+ </svg>
  <div class="room-display"><div class="maq" data-model="room" role="img" aria-label="Interactive cutaway of the smart room with two lamps, a ceiling fan, a person wearing a smartwatch, a movement sensor and a light sensor"><div class="room-plan" aria-hidden="true"><span class="sensor"></span><span class="window"></span><span class="desk"></span><span class="fixture a"></span><span class="fixture second"></span>
    <svg class="fan" viewBox="0 0 200 200" preserveAspectRatio="none">
     <g fill="#30445a" stroke="#a4bfcd">
@@ -996,7 +957,6 @@ footer>.deva{color:var(--accent)}
     </g>
    </svg>
   </div></div>
- <div class="lamp-tools"><button type="button" id="room-lamp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v4M7 16.8A6.5 6.5 0 1 1 18.5 12M16.9 17.2A6.5 6.5 0 0 1 9.7 19"/><path d="M5.4 12c-2.4 1.8-3.8 3.6-3.2 4.8 1 2.1 6.1 1.1 11.2-1.1 5.2-2.2 9.2-5.8 8.4-7.6-.4-.9-1.8-1.1-4-.9"/></svg><span>Take lamp</span></button><button type="button" id="room-motion" aria-describedby="room-signal">Simulate motion</button><span id="lamp-status" class="sr" role="status"></span></div>
  <p id="room-signal" role="status">Room idle · Fan and lights off</p><dl class="out"><div><dt>Movement</dt><dd id="oMove">No</dd></div><div><dt>Light</dt><dd id="oLight">100%</dd></div><div><dt>Lamps</dt><dd id="oLamp">Off</dd></div><div><dt>Fan</dt><dd id="oFan">Off</dd></div></dl></div>
  <div class="hardware">
   <div class="board-stage">
@@ -1088,5 +1048,5 @@ footer>.deva{color:var(--accent)}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=ee63d42f6569" defer></script>
+<script src="site.js?v=fdca954e2984" defer></script>
 </body></html>

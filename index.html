@@ -232,9 +232,10 @@ html:has(dialog[open]){overflow:hidden}
 #menu .peek img[src*=resume]{object-position:left}
 #tree small{font-size:15px;color:var(--soft)}
 
-/* Pin the stage through the zoom-out, hold, flip, and reverse reveal. */
+/* Keep the stage pinned through the flip, name hold and final collapse. */
 .hero{--stage-height:max(100svh,480px);height:var(--stage-height)}
-.js.move .hero{height:calc(var(--stage-height) + max(255svh,912px))}
+/* The first 87% keeps the original scroll distance for the flip and holds. */
+.js.move .hero{height:calc(var(--stage-height) + max(293svh,1048px))}
 .stage{position:sticky;top:0;height:var(--stage-height);overflow:hidden;perspective:1600px;perspective-origin:50% calc(50% + var(--bar) / 2);background:var(--bg)}
 .lines{
  position:absolute;inset:var(--bar) 0 0;display:grid;align-content:space-between;
@@ -703,8 +704,14 @@ footer>.deva{color:var(--accent)}
 
 /* A circuit-board illustration marks the entrance to the project reel. */
 .work{position:relative;isolation:isolate;scroll-margin-top:clamp(27px,3vw,40px)}
-.js.move .work > :is(.work-heading,.project-carousel){
- translate:0 calc(var(--projects-offset,0) * clamp(28px,10svh,88px));
+.js.move .work-content:not(:focus-within){
+ transform-origin:50% 0;
+ scale:calc(.62 + .38 * var(--projects-arrival,1));
+ translate:0 calc((1 - var(--projects-arrival,1)) * clamp(16px,5svh,48px));
+ opacity:var(--projects-arrival,1);
+}
+.js.move .work > :is(.project-slope,.project-seam){
+ opacity:clamp(0,calc(4 * var(--projects-arrival,1)),1);
 }
 .project-slope{
  position:absolute;inset:auto 0 calc(100% - 1px);height:clamp(54px,10vw,172px);
@@ -944,6 +951,7 @@ footer>.deva{color:var(--accent)}
   <span class="seam-sticker"><span class="seam-spot"><span></span></span></span>
   <span class="seam-sticker"><span class="seam-rack"><span></span></span></span>
  </div>
+ <div class="work-content">
  <div class="head work-heading">
   <div><p class="eye">Projects</p><h2>Things you can <i>try.</i></h2><p class="t">Mix spatial audio, light a 3D studio, or turn a single processor into a data centre.</p><a class="work-jump" href="#all-projects">Browse the full catalogue <span aria-hidden="true">↓</span></a></div>
   <a class="circuit-sticker" href="#room" aria-label="Try the ESP32 Smart Room">
@@ -977,6 +985,7 @@ footer>.deva{color:var(--accent)}
 <li data-kind="desk"><button type="button" class="shot" data-open data-cap="SkyDive" aria-label="Enlarge SkyDive screenshot"><img src="photos/skydive.webp" alt="SkyDive’s panel listing finished steps and asking before it replaces a file" width="1280" height="800"></button><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3>SkyDive</h3><div class="act"><a class="b" href="https://imanand007.github.io/Anand-Portfolio/projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See SkyDive">See it</a></div><p class="t">Type a task and it works the mouse and keyboard for you. It asks first before anything risky.</p></div></li>
      </ul>
   </div>
+ </div>
  </div>
 </section>
 
@@ -1121,5 +1130,5 @@ footer>.deva{color:var(--accent)}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=0e4b551113e1" defer></script>
+<script src="site.js?v=540d7bca0e26" defer></script>
 </body></html>

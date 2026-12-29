@@ -705,6 +705,9 @@ footer>.deva{color:var(--accent)}
 
 /* A circuit-board illustration marks the entrance to the project reel. */
 .work{position:relative;isolation:isolate;scroll-margin-top:clamp(27px,3vw,40px)}
+.js.move .work > :is(.work-heading,.project-carousel){
+ translate:0 calc(var(--projects-offset,0) * clamp(28px,10svh,88px));
+}
 .project-slope{
  position:absolute;inset:auto 0 calc(100% - 1px);height:clamp(54px,10vw,172px);
  background:var(--bg);clip-path:polygon(0 0,100% 83%,100% 100%,0 100%);pointer-events:none;z-index:-1;
@@ -1119,5 +1122,5 @@ footer>.deva{color:var(--accent)}
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=8c08e5517d18" defer></script>
+<script src="site.js?v=1193a07e78b0" defer></script>
 </body></html>

@@ -1,11 +1,11 @@
-/* One violet accent for the portfolio and project pages. */
+/* One blue accent for the portfolio and project pages. */
 :root{
  color-scheme:dark;
- --portfolio-bg:#17171b;--portfolio-ink:#f5f4f7;--portfolio-soft:#c7c4cf;--portfolio-accent:#b7a1ff;
- --portfolio-paper:#202025;--portfolio-surface:#2a2931;--portfolio-line:#595764;--portfolio-sand:#1c1c22;
- --portfolio-glow:#413b56;--portfolio-glow-ink:var(--portfolio-ink);
- --portfolio-wash:#2f2d3b;
- --portfolio-print-accent:#5436a3;--portfolio-print:#f7f6fa;--portfolio-print-ink:var(--portfolio-bg);
+ --portfolio-bg:#0c121e;--portfolio-ink:#f5f9ff;--portfolio-soft:#becde0;--portfolio-accent:#36b6ff;
+ --portfolio-paper:#151e2d;--portfolio-surface:#1d2a3e;--portfolio-line:#526782;--portfolio-sand:#0f1928;
+ --portfolio-glow:#183f68;--portfolio-glow-ink:var(--portfolio-ink);
+ --portfolio-wash:#142e47;
+ --portfolio-print-accent:#005bc4;--portfolio-print:#f5f9ff;--portfolio-print-ink:var(--portfolio-bg);
 }
 
 /* Short aliases used by the portfolio and project overview pages. */

@@ -160,18 +160,18 @@ html:has(dialog[open]){overflow:hidden}
 }
 .peek>.portrait{object-position:50% top;width:min(100%,59svh,520px);margin-inline:auto}
 .project-index{display:grid;grid-template-columns:minmax(0,1fr) 35%;gap:4%;align-items:center}
-.featured{display:grid;text-align:left;min-width:0;gap:6px}
+.featured{display:grid;text-decoration:none;text-align:left;min-width:0;gap:6px}
 .cover{position:relative;aspect-ratio:1.6;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 8px 22px #1514271a}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .22s}
 .cover .index-poster,.cover img.selected{opacity:1}
 .featured strong{margin-top:12px;font-size:clamp(23px,5cqw,34px);line-height:1.05}
 .featured small{font-size:15px;color:var(--soft)}
 .project-names{display:grid;grid-auto-rows:1fr}
-.project-names button{display:flex;gap:10px;align-items:center;line-height:1.15;font-weight:620;font-size:clamp(14px,2.6cqw,17px);border-bottom:1px solid var(--line);min-height:clamp(32px,5.6svh,48px);text-align:left}
+.project-names a{display:flex;text-decoration:none;gap:10px;align-items:center;line-height:1.15;font-weight:620;font-size:clamp(14px,2.6cqw,17px);border-bottom:1px solid var(--line);min-height:clamp(32px,5.6svh,48px);text-align:left}
 .project-names span,.frame-number{font-weight:600;font-size:12px;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
-.project-names button.selected{color:var(--accent);border-color:currentColor}
-.project-names button.selected span{font-size:0}
-.project-names button.selected span:before{content:"→";font-size:16px}
+.project-names a.selected{color:var(--accent);border-color:currentColor}
+.project-names a.selected span{font-size:0}
+.project-names a.selected span:before{content:"→";font-size:16px}
 
 /* The five front prints follow an arc. The rest return behind them out of sight. */
 .dial{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
@@ -199,7 +199,7 @@ html:has(dialog[open]){overflow:hidden}
  .featured strong{margin:0;font-size:20px}
  .featured small{font-size:13px}
  .project-names{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
- .project-names button{font-size:clamp(12px,3.5cqw,15px);min-height:38px;justify-content:center;text-align:center}
+ .project-names a{font-size:clamp(12px,3.5cqw,15px);min-height:38px;justify-content:center;text-align:center}
  .project-names span{display:none}
  .dial-bar{gap:4px;padding-block:5px}
 }
@@ -221,15 +221,15 @@ html:has(dialog[open]){overflow:hidden}
 .root>ul>li{display:grid;grid-template-columns:clamp(150px,15vw,210px) 1fr;align-items:center;gap:clamp(50px,7vw,110px)}
 .root b{font-size:clamp(16px,1.35vw,21px);line-height:1.25;justify-self:start}
 #tree ul ul{display:grid;gap:clamp(3px,.7svh,8px)}
-#tree ul,#tree li{min-width:0}#tree li button{display:grid;grid-template-columns:20px 76px auto 1fr;align-items:center;gap:14px;width:min(100%,540px);min-height:min(56px,7.6svh);padding:4px 14px 4px 8px;border-radius:12px;text-align:left;transition:background .2s,translate .3s var(--e)}
-#tree li button:is(:hover,:focus-visible){background:var(--surface);translate:8px 0}
+#tree ul,#tree li{min-width:0}#tree .project-leaf{display:grid;color:inherit;text-decoration:none;grid-template-columns:20px 76px auto 1fr;align-items:center;gap:14px;width:min(100%,540px);min-height:min(56px,7.6svh);padding:4px 14px 4px 8px;border-radius:12px;text-align:left;transition:background .2s,translate .3s var(--e)}
+#tree .project-leaf:is(:hover,:focus-visible){background:var(--surface);translate:8px 0}
 #tree span{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 #tree img{width:76px;height:min(46px,6.4svh);object-fit:cover;border-radius:6px}
 #tree strong{font-size:clamp(18px,1.6vw,23px);font-weight:740;line-height:1.15}
-#tree li button:is(:hover,:focus-visible) strong{color:var(--accent)}
+#tree .project-leaf:is(:hover,:focus-visible) strong{color:var(--accent)}
 @supports (-webkit-text-stroke:1px currentColor){
  @media (forced-colors:none){
-  #tree li button:is(:hover,:focus-visible) strong{-webkit-text-stroke:1px var(--accent);-webkit-text-fill-color:transparent}
+  #tree .project-leaf:is(:hover,:focus-visible) strong{-webkit-text-stroke:1px var(--accent);-webkit-text-fill-color:transparent}
  }
 }
 #menu .peek img[src*=resume]{object-position:left}
@@ -443,11 +443,12 @@ html:has(dialog[open]){overflow:hidden}
 /* 03 projects */
 .work .head{margin-bottom:10px}
 .work-jump{min-height:44px;display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:650}
-.shot{position:relative;overflow:hidden;width:100%;aspect-ratio:1.67;cursor:zoom-in;background:var(--bg)}
+.shot{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1.67;background:var(--bg)}
 .shot img{width:100%;height:100%;object-fit:contain;transition:transform .45s var(--e)}
-.shot:is(:hover,:focus-visible) img{transform:scale(1.04)}
+a.shot:is(:hover,:focus-visible) img{transform:scale(1.04)}
 .info{min-width:0}
 .info small{font-size:13px;color:var(--accent);font-weight:620;line-height:1.35}
+.info h3 a{text-decoration:none}
 .info h3{font-weight:760;letter-spacing:-.025em;line-height:1.1}
 @supports (-webkit-text-stroke:1px currentColor){
  @media(forced-colors:none){
@@ -457,7 +458,7 @@ html:has(dialog[open]){overflow:hidden}
 .info .t{font-size:16px;line-height:1.45}
 .info .act{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px}
 .info .b{min-height:44px;padding:8px 14px}
-.work :is(.shot,.act a){scroll-margin-block:80px 16px}
+.work :is(.shot,h3 a,.act a){scroll-margin-block:80px 16px}
 
 /* 04 photographs */
 .ex{background:var(--sand)}
@@ -572,7 +573,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  #tree{align-items:start;padding-top:80px}
  .root,.root>ul>li{grid-template-columns:minmax(0,1fr);gap:10px}.root>a{font-size:42px}
  .root>ul{gap:20px;padding-left:34px;grid-template-columns:minmax(0,1fr)}#tree ul ul{padding-left:34px}
- #tree ul ul{grid-template-columns:minmax(0,1fr)}#tree li button{grid-template-columns:14px 58px minmax(0,1fr);gap:3px 12px;min-height:56px;padding:4px 6px}#tree img{width:58px;height:42px;grid-row:1/3;grid-column:2}#tree span{grid-row:1/3}#tree strong{overflow-wrap:anywhere;align-self:end;grid-column:3}#tree small{align-self:start;line-height:1.2;grid-column:3}
+ #tree ul ul{grid-template-columns:minmax(0,1fr)}#tree .project-leaf{grid-template-columns:14px 58px minmax(0,1fr);gap:3px 12px;min-height:56px;padding:4px 6px}#tree img{width:58px;height:42px;grid-row:1/3;grid-column:2}#tree span{grid-row:1/3}#tree strong{overflow-wrap:anywhere;align-self:end;grid-column:3}#tree small{align-self:start;line-height:1.2;grid-column:3}
  #menu[open]{grid-template-columns:minmax(0,1fr);align-content:safe center;gap:2.4svh;padding-block:54px 12px}
  .menu-masthead,#menu .close{top:6px}
  #menu ol a{font-size:clamp(26px,min(9.5vw,4.9svh),47px);line-height:1.04;gap:13px}
@@ -597,7 +598,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:360px){.cam{width:88px}.ex .head>div:last-child{width:100%}.ex .head>div>div:last-child{min-width:0}.nav .n i{display:none}.b{padding-inline:14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.pre{display:none}}
 
-@media (max-width:359px){.root>ul{padding-left:22px}#tree ul ul{padding-left:22px}#tree strong{font-size:17px}#tree li button{gap:3px 8px}}
+@media (max-width:359px){.root>ul{padding-left:22px}#tree ul ul{padding-left:22px}#tree strong{font-size:17px}#tree .project-leaf{gap:3px 8px}}
 
 /* Field journal */
 /* Shared neutral surfaces and blue accent. */
@@ -853,6 +854,10 @@ footer>.deva::after{
 @property --projects-detail{syntax:"<number>";inherits:false;initial-value:1}
 .work{--projects-start-scale:.8;--projects-tilt:3deg;--projects-swivel:-8deg;position:relative;isolation:isolate;scroll-margin-top:clamp(27px,3vw,40px)}
 .work-content{position:relative;z-index:2}
+.community-work{width:min(calc(100% - 2 * var(--g)),1100px);margin:clamp(32px,6vw,72px) auto 0;padding-block:clamp(18px,3vw,32px);border-block-start:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:10px 32px;align-items:baseline;scroll-margin-top:96px}
+.community-work h3{font-size:clamp(20px,2vw,28px);line-height:1.15}
+.community-work .t{margin:0;max-width:58ch}
+@media(max-width:600px){.community-work{grid-template-columns:1fr}}
 .work[data-entering] .work-content:not(:focus-within){pointer-events:none}
 .work[data-zooming] .project-track:not(:focus-within){pointer-events:none}
 .js.move .work-content:not(:focus-within){
@@ -1045,10 +1050,10 @@ footer>.deva::after{
  <img class="on portrait" src="photos/scarf.webp" alt="" loading="lazy">
  <img src="photos/previews/room.webp" alt="" loading="lazy">
  <div class="project-index" role="group" aria-label="Project previews" inert>
-  <button type="button" class="featured">
+  <a class="featured" href="#all-projects">
    <span class="cover"><img class="index-poster" src="photos/previews/projects.webp" alt="" loading="lazy"></span>
    <strong class="cond"></strong><small></small>
-  </button>
+  </a>
   <div class="project-names"></div>
  </div>
  <div class="dial" role="region" aria-roledescription="carousel" aria-label="Photographs" inert>
@@ -1165,7 +1170,7 @@ footer>.deva::after{
  </div>
  <div class="work-content">
  <div class="head work-heading">
-  <div><h2>Projects you can <i>try.</i></h2><p class="t">Mix spatial audio, light a 3D studio, or run a gaming café.</p><a class="work-jump" href="#all-projects">Browse all 11 projects <span aria-hidden="true">↓</span></a></div>
+  <div><h2>Projects you can <i>try.</i></h2><p class="t">Mix spatial audio, light a 3D studio, or run a gaming café.</p><a class="work-jump" href="#all-projects">Browse all 12 projects <span aria-hidden="true">↓</span></a></div>
   <a class="circuit-sticker" href="#room" aria-label="Try the ESP32 Smart Room">
    <svg class="circuit-trace" aria-hidden="true" viewBox="0 0 400 240" fill="none" stroke-linecap="round">
     <path d="M-80 39C18 43 36 158 137 152S251 63 338 76S405 157 520 136" stroke="#0f82ff" stroke-width="30"/>
@@ -1181,7 +1186,7 @@ footer>.deva::after{
  </div>
  <div class="project-carousel" id="all-projects" role="region" aria-label="Project carousel">
   <div class="project-toolbar">
-   <p class="project-position" aria-hidden="true"><span data-project-position>01</span><span> / <span data-project-total>11</span></span></p>
+   <p class="project-position" aria-hidden="true"><span data-project-position>01</span><span> / <span data-project-total>12</span></span></p>
    <div class="project-controls">
     <button type="button" data-project-prev aria-label="Previous project"><span aria-hidden="true">←</span></button>
     <button type="button" data-project-next aria-label="Next project"><span aria-hidden="true">→</span></button>
@@ -1189,22 +1194,27 @@ footer>.deva::after{
   </div>
   <div class="project-track">
    <ol class="reel project-showcase" aria-label="Featured projects">
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="AcousticRoom" aria-label="Enlarge AcousticRoom screenshot"><img loading="lazy" decoding="async" src="photos/previews/acousticroom.webp" alt="Six speakers around a listener in the AcousticRoom mixer" width="1440" height="900"></button><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3>AcousticRoom</h3><div class="act"><a class="b" href="projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a><a href="https://github.com/ImAnand007/AcousticRoom" target="_blank" rel="noopener" aria-label="AcousticRoom source on GitHub">GitHub</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LightRig" aria-label="Enlarge LightRig screenshot"><img loading="lazy" decoding="async" src="photos/lightrig.webp" alt="Studio lights surrounding a marble bust in LightRig" width="1440" height="900"></button><div class="info"><small>Studio lighting. Three.js, WebGL shaders</small><h3>LightRig</h3><div class="act"><a class="b" href="projects/lightrig/index.html" target="_blank" rel="noopener" aria-label="Try LightRig">Try it</a><a href="https://github.com/ImAnand007/LightRig" target="_blank" rel="noopener" aria-label="LightRig source on GitHub">GitHub</a></div><p class="t">Light a marble bust with four movable lamps, check the exposure and export a shot sheet for the set.</p></div></li>
-<li data-kind="play"><button type="button" class="shot" data-open data-cap="Pixel Parlour 3D" aria-label="Enlarge Pixel Parlour 3D screenshot"><img loading="lazy" decoding="async" src="photos/previews/pixel-parlour.webp" alt="The front desk and gaming stations in Pixel Parlour 3D" width="1280" height="720"></button><div class="info"><small>Café simulation. Godot, GDScript</small><h3>Pixel Parlour 3D</h3><div class="act"><a class="b" href="projects/pixel-parlour-3d/play/">Play in browser</a><a href="projects/pixel-parlour-3d/index.html">Game details</a></div><p class="t">Run a gaming café, seat guests and play nine games as you work towards the Grand Finals.</p></div></li>
+<li data-kind="web"><a class="shot" href="projects/acousticroom/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open AcousticRoom"><img loading="lazy" decoding="async" src="photos/previews/acousticroom.webp" alt="Six speakers around a listener in the AcousticRoom mixer" width="1440" height="900"></a><div class="info"><small>Spatial audio. JavaScript, Web Audio, Canvas</small><h3><a href="projects/acousticroom/index.html" target="_blank" rel="noopener">AcousticRoom</a></h3><div class="act"><a class="b" href="projects/acousticroom/index.html" target="_blank" rel="noopener" aria-label="Try AcousticRoom">Try it</a><a href="https://github.com/ImAnand007/AcousticRoom" target="_blank" rel="noopener" aria-label="AcousticRoom source on GitHub">GitHub</a></div><p class="t">Arrange speakers in 3D, hear the mix from the listener’s seat and export a multichannel WAV.</p></div></li>
+<li data-kind="web"><a class="shot" href="projects/lightrig/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open LightRig"><img loading="lazy" decoding="async" src="photos/lightrig.webp" alt="Studio lights surrounding a marble bust in LightRig" width="1440" height="900"></a><div class="info"><small>Studio lighting. Three.js, WebGL shaders</small><h3><a href="projects/lightrig/index.html" target="_blank" rel="noopener">LightRig</a></h3><div class="act"><a class="b" href="projects/lightrig/index.html" target="_blank" rel="noopener" aria-label="Try LightRig">Try it</a><a href="https://github.com/ImAnand007/LightRig" target="_blank" rel="noopener" aria-label="LightRig source on GitHub">GitHub</a></div><p class="t">Light a marble bust with four movable lamps, check the exposure and export a shot sheet for the set.</p></div></li>
+<li data-kind="play"><a class="shot" href="projects/pixel-parlour-3d/play/" tabindex="-1" aria-label="Open Pixel Parlour 3D"><img loading="lazy" decoding="async" src="photos/previews/pixel-parlour.webp" alt="The front desk and gaming stations in Pixel Parlour 3D" width="1280" height="720"></a><div class="info"><small>Café simulation. Godot, GDScript</small><h3><a href="projects/pixel-parlour-3d/play/">Pixel Parlour 3D</a></h3><div class="act"><a class="b" href="projects/pixel-parlour-3d/play/">Play in browser</a><a href="projects/pixel-parlour-3d/index.html">Game details</a><a href="https://github.com/ImAnand007/Pixel-Parlour-3D" target="_blank" rel="noopener" aria-label="Pixel Parlour 3D source on GitHub">GitHub</a></div><p class="t">Run a gaming café, seat guests and play nine games as you work towards the Grand Finals.</p></div></li>
  </ol>
   <ul class="reel project-list" aria-label="More projects">
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="GlyphTrace" aria-label="Enlarge GlyphTrace screenshot"><img loading="lazy" decoding="async" src="photos/previews/glyphtrace.webp" alt="Sample film clips arranged by colour in GlyphTrace" width="1440" height="900"></button><div class="info"><small>Video search. JavaScript, Canvas</small><h3>GlyphTrace</h3><div class="act"><a class="b" href="projects/glyphtrace/index.html" target="_blank" rel="noopener" aria-label="Try GlyphTrace">Try it</a><a href="https://github.com/ImAnand007/GlyphTrace" target="_blank" rel="noopener" aria-label="GlyphTrace source on GitHub">GitHub</a></div><p class="t">Find clips by colour and brightness, then export a cut list. The footage stays on your computer.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LifeOS" aria-label="Enlarge LifeOS screenshot"><img loading="lazy" decoding="async" src="photos/lifeos.webp" alt="LifeOS welcome screen beside a 3D apartment building" width="1440" height="900"></button><div class="info"><small>Personal planner. TypeScript, WebGL, no frameworks</small><h3>LifeOS</h3><div class="act"><a class="b" href="projects/lifeos/index.html" target="_blank" rel="noopener" aria-label="Try LifeOS">Try it</a><a href="https://github.com/ImAnand007/LifeOS" target="_blank" rel="noopener" aria-label="LifeOS source on GitHub">GitHub</a></div><p class="t">Plan a day around tasks, habits and goals. Try another schedule in LifeForge before committing to it.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="LensVeil" aria-label="Enlarge LensVeil screenshot"><img loading="lazy" decoding="async" src="photos/lensveil.webp" alt="LensVeil gallery controls and a portrait behind frosted glass" width="1440" height="900"></button><div class="info"><small>Photo gallery. Next.js, React, WebGL</small><h3>LensVeil</h3><div class="act"><a class="b" href="projects/lensveil/index.html" target="_blank" rel="noopener" aria-label="Try LensVeil">Try it</a><a href="https://github.com/ImAnand007/LensVeil" target="_blank" rel="noopener" aria-label="LensVeil source on GitHub">GitHub</a></div><p class="t">Explore a sample album in a grid or in 3D. Filter portraits by person and adjust the frosted glass effect.</p></div></li>
-<li data-kind="scroll"><button type="button" class="shot" data-open data-cap="Six Hands" aria-label="Enlarge Six Hands screenshot"><img loading="lazy" decoding="async" src="photos/sixhands.webp" alt="Six animated cursors building a smart room website" width="1440" height="900"></button><div class="info"><small>Scroll animation. JavaScript, Canvas</small><h3>Six Hands</h3><div class="act"><a class="b" href="projects/sixhands/index.html" target="_blank" rel="noopener" aria-label="Try Six Hands">Try it</a><a href="https://github.com/ImAnand007/SixHands" target="_blank" rel="noopener" aria-label="Six Hands source on GitHub">GitHub</a></div><p class="t">Scroll, and six cursors build a smart room’s website. At the end, one click turns its lamp on.</p></div></li>
-<li data-kind="desk"><button type="button" class="shot" data-open data-cap="Jarvis" aria-label="Enlarge Jarvis screenshot"><img loading="lazy" decoding="async" src="photos/jarvis.webp" alt="Jarvis with a glowing blue sphere, four gauges and a short conversation" width="1280" height="800"></button><div class="info"><small>Desktop assistant. Python, JavaScript, WebView2</small><h3>Jarvis</h3><div class="act"><a class="b" href="projects/jarvis/index.html" target="_blank" rel="noopener" aria-label="See Jarvis">See it</a><a href="https://github.com/ImAnand007/Jarvis" target="_blank" rel="noopener" aria-label="Jarvis source on GitHub">GitHub</a></div><p class="t">Say “Hey Jarvis” or type. It runs Windows shortcuts, sets reminders and works without an AI account.</p></div></li>
-<li data-kind="desk"><button type="button" class="shot" data-open data-cap="DeskTiller" aria-label="Enlarge DeskTiller screenshot"><img loading="lazy" decoding="async" src="photos/skydive.webp" alt="DeskTiller preview asking for approval to replace a file" width="1280" height="800"></button><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3>DeskTiller</h3><div class="act"><a class="b" href="projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See DeskTiller">See it</a><a href="https://github.com/ImAnand007/SkyDive" target="_blank" rel="noopener" aria-label="DeskTiller source on GitHub">GitHub</a></div><p class="t">Choose a window, preview a task or let DeskTiller carry it out. Review sensitive steps before they run.</p></div></li>
-<li data-kind="web"><button type="button" class="shot" data-open data-cap="Anand Portfolio" aria-label="Enlarge Anand Portfolio preview"><img loading="lazy" decoding="async" src="photos/previews/portfolio.webp" alt="Homepage of Anand Kumar’s portfolio with a collage of photographs" width="960" height="600"></button><div class="info"><small>Interactive portfolio. JavaScript, Three.js</small><h3>Anand Portfolio</h3><div class="act"><a class="b" href="https://github.com/ImAnand007/Anand-Portfolio" target="_blank" rel="noopener">View source</a></div><p class="t">The site you’re on. Scroll through an animated introduction, try the 3D Smart Room and explore my photography.</p></div></li>
-<li data-kind="ongoing"><button type="button" class="shot" data-open data-cap="Society360" aria-label="Enlarge Society360 preview"><img loading="lazy" decoding="async" src="photos/previews/society360.webp" alt="Illustrated Society360 project cover showing an apartment building" width="960" height="600"></button><div class="info"><small>In development. Resident portal</small><h3>Society360</h3><p class="t">I’m building a bilingual portal to help housing societies manage resident records, invitations and maintenance billing.</p></div></li>
+<li data-kind="web"><a class="shot" href="projects/glyphtrace/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open GlyphTrace"><img loading="lazy" decoding="async" src="photos/previews/glyphtrace.webp" alt="Sample film clips arranged by colour in GlyphTrace" width="1440" height="900"></a><div class="info"><small>Video search. JavaScript, Canvas</small><h3><a href="projects/glyphtrace/index.html" target="_blank" rel="noopener">GlyphTrace</a></h3><div class="act"><a class="b" href="projects/glyphtrace/index.html" target="_blank" rel="noopener" aria-label="Try GlyphTrace">Try it</a><a href="https://github.com/ImAnand007/GlyphTrace" target="_blank" rel="noopener" aria-label="GlyphTrace source on GitHub">GitHub</a></div><p class="t">Find clips by colour and brightness, then export a cut list. The footage stays on your computer.</p></div></li>
+<li data-kind="web"><a class="shot" href="projects/lifeos/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open LifeOS"><img loading="lazy" decoding="async" src="photos/lifeos.webp" alt="LifeOS welcome screen beside a 3D apartment building" width="1440" height="900"></a><div class="info"><small>Personal planner. TypeScript, WebGL, no frameworks</small><h3><a href="projects/lifeos/index.html" target="_blank" rel="noopener">LifeOS</a></h3><div class="act"><a class="b" href="projects/lifeos/index.html" target="_blank" rel="noopener" aria-label="Try LifeOS">Try it</a><a href="https://github.com/ImAnand007/LifeOS" target="_blank" rel="noopener" aria-label="LifeOS source on GitHub">GitHub</a></div><p class="t">Plan a day around tasks, habits and goals. Try another schedule in LifeForge before committing to it.</p></div></li>
+<li data-kind="web"><a class="shot" href="projects/lensveil/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open LensVeil"><img loading="lazy" decoding="async" src="photos/lensveil.webp" alt="LensVeil gallery controls and a portrait behind frosted glass" width="1440" height="900"></a><div class="info"><small>Photo gallery. Next.js, React, WebGL</small><h3><a href="projects/lensveil/index.html" target="_blank" rel="noopener">LensVeil</a></h3><div class="act"><a class="b" href="projects/lensveil/index.html" target="_blank" rel="noopener" aria-label="Try LensVeil">Try it</a><a href="https://github.com/ImAnand007/LensVeil" target="_blank" rel="noopener" aria-label="LensVeil source on GitHub">GitHub</a></div><p class="t">Explore a sample album in a grid or in 3D. Filter portraits by person and adjust the frosted glass effect.</p></div></li>
+<li data-kind="scroll"><a class="shot" href="projects/sixhands/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open Six Hands"><img loading="lazy" decoding="async" src="photos/sixhands.webp" alt="Six animated cursors building a smart room website" width="1440" height="900"></a><div class="info"><small>Scroll animation. JavaScript, Canvas</small><h3><a href="projects/sixhands/index.html" target="_blank" rel="noopener">Six Hands</a></h3><div class="act"><a class="b" href="projects/sixhands/index.html" target="_blank" rel="noopener" aria-label="Try Six Hands">Try it</a><a href="https://github.com/ImAnand007/SixHands" target="_blank" rel="noopener" aria-label="Six Hands source on GitHub">GitHub</a></div><p class="t">Scroll, and six cursors build a smart room’s website. At the end, one click turns its lamp on.</p></div></li>
+<li data-kind="desk"><a class="shot" href="projects/jarvis/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open Jarvis"><img loading="lazy" decoding="async" src="photos/jarvis.webp" alt="Jarvis with a glowing blue sphere, four gauges and a short conversation" width="1280" height="800"></a><div class="info"><small>Desktop assistant. Python, JavaScript, WebView2</small><h3><a href="projects/jarvis/index.html" target="_blank" rel="noopener">Jarvis</a></h3><div class="act"><a class="b" href="projects/jarvis/index.html" target="_blank" rel="noopener" aria-label="See Jarvis">See it</a><a href="https://github.com/ImAnand007/Jarvis" target="_blank" rel="noopener" aria-label="Jarvis source on GitHub">GitHub</a></div><p class="t">Say “Hey Jarvis” or type. It runs Windows shortcuts, sets reminders and works without an AI account.</p></div></li>
+<li data-kind="desk"><a class="shot" href="projects/skydive/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open DeskTiller"><img loading="lazy" decoding="async" src="photos/skydive.webp" alt="DeskTiller preview asking for approval to replace a file" width="1280" height="800"></a><div class="info"><small>Desktop agent. Rust, Tauri, React</small><h3><a href="projects/skydive/index.html" target="_blank" rel="noopener">DeskTiller</a></h3><div class="act"><a class="b" href="projects/skydive/index.html" target="_blank" rel="noopener" aria-label="See DeskTiller">See it</a><a href="https://github.com/ImAnand007/SkyDive" target="_blank" rel="noopener" aria-label="DeskTiller source on GitHub">GitHub</a></div><p class="t">Choose a window, preview a task or let DeskTiller carry it out. Review sensitive steps before they run.</p></div></li>
+<li data-kind="web"><a class="shot" href="https://github.com/ImAnand007/Anand-Portfolio" target="_blank" rel="noopener" tabindex="-1" aria-label="Open Anand Portfolio"><img loading="lazy" decoding="async" src="photos/previews/portfolio.webp" alt="Homepage of Anand Kumar’s portfolio with a collage of photographs" width="960" height="600"></a><div class="info"><small>Interactive portfolio. JavaScript, Three.js</small><h3><a href="https://github.com/ImAnand007/Anand-Portfolio" target="_blank" rel="noopener">Anand Portfolio</a></h3><div class="act"><a class="b" href="https://github.com/ImAnand007/Anand-Portfolio" target="_blank" rel="noopener">View source</a></div><p class="t">The site you’re on. Scroll through an animated introduction, try the 3D Smart Room and explore my photography.</p></div></li>
+<li data-kind="ongoing"><div class="shot"><img loading="lazy" decoding="async" src="photos/previews/society360.webp" alt="Illustrated Society360 project cover showing an apartment building" width="960" height="600"></div><div class="info"><small>In development. Resident portal</small><h3 tabindex="-1">Society360</h3><p class="t">I’m building a bilingual portal to help housing societies manage resident records, invitations and maintenance billing.</p></div></li>
+<li data-kind="ongoing"><a class="shot" href="projects/handoff/index.html" target="_blank" rel="noopener" tabindex="-1" aria-label="Open HandOff"><img loading="lazy" decoding="async" src="photos/previews/handoff.png" alt="Illustration of a patient reviewing a summary before sharing it with a clinician" width="960" height="600"></a><div class="info"><small>In development. Patient handoff</small><h3><a href="projects/handoff/index.html" target="_blank" rel="noopener">HandOff</a></h3><div class="act"><a class="b" href="projects/handoff/index.html" target="_blank" rel="noopener">Project overview</a></div><p class="t">Answer intake questions in English or Hindi, then review the visit summary before sharing it with a clinician.</p></div></li>
      </ul>
   </div>
  </div>
+ <aside class="community-work" id="community" aria-labelledby="community-title">
+  <h3 id="community-title">Developer community</h3>
+  <p class="t">I’m helping a developer community put together programming challenges and resources for people learning to code.</p>
+ </aside>
  </div>
 </section>
 
@@ -1288,8 +1298,8 @@ footer>.deva::after{
    <p class="big" data-in>I’m from Bokaro, and I study Electronics and Communication Engineering at Haldia Institute of Technology.</p>
    <p class="t" data-in>My <a href="#room">Smart Room</a> started with an ESP32 and two sensors. I like seeing a line of code do something I can test in the room, like switching on the fan when someone walks in.</p>
    <p class="t" data-in>I’ve photographed Kshitij at IIT Kharagpur and filmed conversations with faculty at Haldia. That interest in light and framing carries into LightRig, where anyone can experiment with studio lighting in a browser.</p>
-   <p class="t" data-in>I’m also working with a developer community.</p>
-  <ul class="stats"><li data-in><b class="cond" data-n="11">11</b><span>projects to look through here</span></li><li data-in><b class="cond" data-n="8">8</b><span>of them run in your browser</span></li><li data-in><b class="cond" data-n="2">2</b><span>sensors run the smart room</span></li><li data-in><b class="cond">2029</b><span>when I finish my B.Tech</span></li></ul></div>
+   <p class="t" data-in>I’m also working with a <a href="#community">developer community</a>.</p>
+  <ul class="stats"><li data-in><b class="cond" data-n="12">12</b><span>projects to look through here</span></li><li data-in><b class="cond" data-n="7">7</b><span>of them run in your browser</span></li><li data-in><b class="cond" data-n="2">2</b><span>sensors run the smart room</span></li><li data-in><b class="cond">2029</b><span>when I finish my B.Tech</span></li></ul></div>
  </div>
 </section>
 
@@ -1350,7 +1360,7 @@ footer>.deva::after{
  <div role="status"><div id="note" hidden><b></b><span></span><p><a id="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a><button type="button" id="copytext">Copy message</button></p></div></div></div>
 </section>
 </main>
-<footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
+<footer><span class="deva" lang="hi">आनन्द</span><div><a href="trial.html">Phone &amp; tablet trial</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=38c4fb5e36c5" defer></script>
+<script src="site.js?v=26b02fbb6f5d" defer></script>
 </body></html>

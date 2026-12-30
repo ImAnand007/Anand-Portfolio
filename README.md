@@ -6,7 +6,7 @@ Electronics, software and photography, collected in one interactive portfolio.
 
 [Explore the portfolio](https://imanand007.github.io/Anand-Portfolio/?from=github) | [Browse projects](https://imanand007.github.io/Anand-Portfolio/#projects) | [Project board](https://github.com/users/ImAnand007/projects/2)
 
-[![The portfolio homepage with a hanging lamp and a portrait by Howrah Bridge](.github/portfolio.jpg)](https://imanand007.github.io/Anand-Portfolio/?from=github)
+[![Anand Kumar's electric-blue portfolio homepage with eight photographs](.github/portfolio.jpg)](https://imanand007.github.io/Anand-Portfolio/?from=github)
 
 I study electronics and communication engineering at Haldia Institute of Technology. This is where I share the circuits I build, the software I write and the photographs I take.
 

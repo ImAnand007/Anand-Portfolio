@@ -6,7 +6,7 @@ export const palettes = [
     make('sorbet', 'Sorbet', 'FF7A6B FFC2D1 FFF07A A8F0D1 C9B6FF 2B1E3A FF7A6B FFC2D1'),
     make('ember', 'Mono Ember', 'FF5A1F E9DFCF D9CBB4 A3A39E 3A3A3A 141414 FF5A1F FF5A1F'),
 ];
-const modes = { light: { n: '#ffffff', k: '#161616', ground: '#d5d8df' }, dark: { n: '#23211e', k: '#2d2a26', ground: '#1b1a18' } };
+const modes = { light: { n: '#ffffff', k: '#161616', ground: '#d5d8df' }, dark: { n: '#1a1a1a', k: '#242424', ground: '#0b0b0c' } };
 const rgb = (hex) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 export const mix = (from, to, t) => { const a = rgb(from), b = rgb(to); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const light = (hex) => { const [r, g, b] = rgb(hex).map(v => { const x = v / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
@@ -36,31 +36,19 @@ export function colours(p, dark) {
 const tints = { forest: '#bdebcb', citrus: '#fbe78a', cobalt: '#a9c4ff', sorbet: '#ffc2d1', ember: '#e3cfae' };
 /** The colours of everything outside the tiles: pages, menus, buttons, fields and skies. */
 export function shell(p, dark) {
-    if (p.id === 'portfolio' && dark) return p.darkShell;
-    const tint = p.tint ?? tints[p.id], bg = dark ? mix('#111315', p.f, .55) : mix('#ffffff', tint, .2), ink = dark ? '#f1f4f5' : '#14181b', btn = dark ? p.glow : p.f;
+    const tint = tints[p.id], bg = dark ? mix('#111315', p.f, .55) : mix('#ffffff', tint, .2), ink = dark ? '#f1f4f5' : '#14181b', btn = dark ? p.glow : p.f;
     const card = dark ? mix(bg, ink, .06) : mix('#ffffff', tint, .05);
     return { bg, ink, card, sunk: mix(bg, ink, dark ? .08 : .05), line: mix(bg, ink, .13), strong: mix(bg, ink, .3), edge: mix(bg, ink, .11), page: mix(bg, ink, dark ? .1 : .04), muted: readable(mix(bg, ink, .08), ink, .55), btn, 'btn-ink': inkOn(btn),
         'sky-top': dark ? mix('#1a2138', p.f, .65) : mix('#c9dcea', tint, .7), 'sky-low': dark ? mix('#39415f', p.f, .55) : mix('#f4f6f5', tint, .25) };
 }
 /** Tints the sky over the day clock: pale colours by day, the deep one by night. */
-export function skyTint(hex) { const day = Math.min(1, Math.max(0, (light(hex) - .1) / .4)); return mix(hex, mix(chosen.f, chosen.tint ?? tints[chosen.id], day), .5); }
-function portfolioPalette() {
-    const style = getComputedStyle(document.documentElement);
-    const read = name => style.getPropertyValue('--portfolio-' + name).trim();
-    const bg = read('bg'), ink = read('ink'), accent = read('accent');
-    const paper = read('paper'), surface = read('surface'), line = read('line');
-    const soft = read('soft'), sand = read('sand'), glow = read('glow'), wash = read('wash');
-    return {
-        id: 'portfolio', tint: accent,
-        a: surface, b: glow, c: wash, d: paper, e: sand, f: bg, pop: glow, glow: accent,
-        darkShell: {
-            bg, ink, card: paper, sunk: surface, line, strong: line, edge: line, page: sand,
-            muted: soft, btn: accent, 'btn-ink': bg, 'sky-top': sand, 'sky-low': glow,
-        },
-    };
+export function skyTint(hex) { const day = Math.min(1, Math.max(0, (light(hex) - .1) / .4)); return mix(hex, mix(chosen.f, tints[chosen.id], day), .5); }
+const KEY = 'lifeos.palette';
+let chosen = palettes[0];
+try {
+    chosen = palettes.find(p => p.id === localStorage.getItem(KEY)) ?? chosen;
 }
-
-let chosen = portfolioPalette();
+catch { /* Forest it is. */ }
 /** Colours the whole app for the theme that is on. */
 export function applyPalette() {
     const dark = document.body.classList.contains('dark'), outside = shell(chosen, dark), tiles = { ...colours(chosen, dark), ground: dark ? mix(outside.bg, '#000000', .35) : mix(outside.bg, outside.ink, .1) };
@@ -69,8 +57,7 @@ export function applyPalette() {
     for (const [k, c] of Object.entries(outside))
         document.body.style.setProperty('--' + k, c);
 }
-export function nextPalette() {
-    // Local choices cycle back to the portfolio without changing the site palette.
-    chosen = palettes[palettes.indexOf(chosen) + 1] ?? portfolioPalette();
-    applyPalette();
+export function nextPalette() { chosen = palettes[(palettes.indexOf(chosen) + 1) % palettes.length]; try {
+    localStorage.setItem(KEY, chosen.id);
 }
+catch { /* Lasts for this visit. */ } applyPalette(); }

@@ -86,7 +86,7 @@ function size() {
   Object.assign(V, { w, h, d, small, mx: w / 2, my: BAR + room / 2, near: small ? Math.max(.5, w / 780) : clamp(w / 1290, .6, 1.3), whole: Math.min((w - 30) / PAGE.w, (room - 40) / PAGE.h), first: Math.min((w - (small ? 0 : 60)) / PAGE.w, (room - 130) / 740), travel: stage.offsetHeight - h });
   for (const k of crew) k.wide = {};
   const tile = document.createElement("canvas"), q = tile.getContext("2d"); tile.width = tile.height = Math.round(48 * d);
-  q.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--table").trim(); q.fillRect(0, 0, tile.width, tile.width); q.fillStyle = "#ffffff12"; q.fillRect(0, 0, tile.width, d); q.fillRect(0, d, d, tile.width);
+  q.fillStyle = "#1b2150"; q.fillRect(0, 0, tile.width, tile.width); q.fillStyle = "#ffffff12"; q.fillRect(0, 0, tile.width, d); q.fillRect(0, d, d, tile.width);
   V.table = c.createPattern(tile, "repeat");
 }
 const glide = (a, b, t) => { // between two camera views, without the picture sliding sideways

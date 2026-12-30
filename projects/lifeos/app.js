@@ -234,8 +234,8 @@ onRecolour(recolour);
     try {
         saved = localStorage.getItem('lifeos.theme');
     }
-    catch { /* Keep the default theme. */ }
-    theme(saved !== 'light');
+    catch { /* Follow the system. */ }
+    theme(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
 }
 $('theme').addEventListener('click', flip);
 $('colours').prepend(h('i', { class: 'swatch' }));

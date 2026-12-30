@@ -253,7 +253,8 @@ html:has(dialog[open]){overflow:hidden}
 .board-traces path,.trace-pads circle{vector-effect:non-scaling-stroke}
 .trace-route,.trace-pads{stroke:#36b6ff90;stroke-width:2}
 .trace-pads{fill:#123659}
-.trace-signal{stroke:#ccefff;stroke-width:2.5;stroke-dasharray:24 360;stroke-dashoffset:var(--signal);stroke-linecap:round}
+.trace-signal{stroke:#ccefff;stroke-width:2.5;stroke-dasharray:24 360;stroke-dashoffset:var(--signal,0);stroke-linecap:round}
+@media(max-width:690px){.trace-signal{stroke-dashoffset:192}}
 .board-core{
  position:absolute;left:50%;top:50%;translate:-50% -50%;
  width:clamp(66px,16%,320px);height:clamp(56px,17%,170px);
@@ -651,7 +652,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
    background-size:200% 100%;background-clip:text;color:transparent;
    animation:headline-sweep 6s linear infinite;
   }
-  .front[inert] .headline-accent{animation-play-state:paused}
+  :is(.front[inert],.mobile-handoff) .headline-accent{animation-play-state:paused}
  }
 }
 @keyframes headline-sweep{from{background-position:0 0}to{background-position:200% 0}}
@@ -845,6 +846,11 @@ footer>.deva::after{
 @media(prefers-reduced-motion:reduce){.js [data-in]{opacity:1;transform:none}}
 
 /* A circuit-board illustration marks the entrance to the project reel. */
+@property --projects-visible{syntax:"<number>";inherits:false;initial-value:1}
+@property --projects-zoom{syntax:"<number>";inherits:false;initial-value:1}
+@property --projects-turn{syntax:"<number>";inherits:false;initial-value:0}
+@property --projects-lift{syntax:"<length>";inherits:false;initial-value:0px}
+@property --projects-detail{syntax:"<number>";inherits:false;initial-value:1}
 .work{--projects-start-scale:.8;--projects-tilt:3deg;--projects-swivel:-8deg;position:relative;isolation:isolate;scroll-margin-top:clamp(27px,3vw,40px)}
 .work-content{position:relative;z-index:2}
 .work[data-entering] .work-content:not(:focus-within){pointer-events:none}
@@ -856,11 +862,8 @@ footer>.deva::after{
   scale(calc(var(--projects-start-scale) + (1 - var(--projects-start-scale)) * var(--projects-zoom,1)));
  opacity:var(--projects-visible,1);
 }
-.js.move .work > :is(.project-slope,.project-seam){
- opacity:clamp(0,calc(4 * var(--projects-zoom,1)),1);
-}
 .js.move .work-content:not(:focus-within) :is(.work-heading,.project-carousel)>*{
- opacity:min(1,calc(.5 + 3 * var(--projects-zoom,1)));
+ opacity:var(--projects-detail,1);
 }
 @media(max-width:690px){
  .work{--projects-start-scale:.86;--projects-tilt:2deg;--projects-swivel:-7deg}
@@ -1348,5 +1351,5 @@ footer>.deva::after{
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=f1024e6de293" defer></script>
+<script src="site.js?v=f27f6d9e9b6e" defer></script>
 </body></html>

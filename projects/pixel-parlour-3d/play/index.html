@@ -39,9 +39,9 @@
         <span><kbd>E</kbd> Talk or interact</span>
       </div>
       <p>Use a desktop browser with a keyboard and mouse. Progress saves in this browser.</p>
-      <button id="play" type="button">Start game</button>
+      <button id="play" type="button" disabled>Start game</button>
       <progress id="progress" aria-label="Game download progress" hidden></progress>
-      <p id="status" role="status"></p>
+      <p id="status" role="status">Preparing the game…</p>
       <a href="../">Game details</a>
       <noscript>Enable JavaScript to load the game.</noscript>
     </main>
@@ -53,18 +53,13 @@
     const play = document.querySelector("#play");
     const status = document.querySelector("#status");
     const progress = document.querySelector("#progress");
-    const engine = new Engine(config);
-    const missingFeatures = Engine.getMissingFeatures({ threads: false });
 
-    if (missingFeatures.length) {
-      play.disabled = true;
-      status.textContent = "This game needs WebGL 2 and WebAssembly. Try a current desktop browser with graphics acceleration enabled.";
-    }
-    play.addEventListener("click", async () => {
+    async function startGame() {
       play.disabled = true;
       progress.hidden = false;
       status.textContent = "Loading the café…";
       try {
+        const engine = new Engine(config);
         await engine.startGame({
           canvas,
           onProgress(current, total) {
@@ -81,7 +76,17 @@
         status.textContent = "The game could not load. Reload the page and try again.";
         progress.hidden = true;
       }
-    });
+    }
+
+    if (typeof Engine === "undefined") {
+      status.textContent = "The game could not load. Reload the page and try again.";
+    } else if (Engine.getMissingFeatures({ threads: false }).length) {
+      status.textContent = "This game needs WebGL 2 and WebAssembly. Try a current desktop browser with graphics acceleration enabled.";
+    } else {
+      play.addEventListener("click", startGame);
+      status.textContent = "";
+      play.disabled = false;
+    }
   </script>
 </body>
 </html>

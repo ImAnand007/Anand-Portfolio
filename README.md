@@ -2,22 +2,22 @@
 
 **I make tools you can open.**
 
-Electronics, software and photography, collected in one interactive portfolio.
+Electronics, software, photography, videography and video editing in one interactive portfolio.
 
 [Explore the portfolio](https://imanand007.github.io/Anand-Portfolio/?from=github) | [Browse projects](https://imanand007.github.io/Anand-Portfolio/#projects) | [Project board](https://github.com/users/ImAnand007/projects/2)
 
 [![Anand Kumar's electric-blue portfolio homepage with eight photographs](.github/portfolio.jpg)](https://imanand007.github.io/Anand-Portfolio/?from=github)
 
-I study electronics and communication engineering at Haldia Institute of Technology. This is where I share the circuits I build, the software I write and the photographs I take.
+I study electronics and communication engineering at Haldia Institute of Technology. This is where I share the circuits I build, the software I write, and the photos and videos I make.
 
 ---
 
 ## Explore the site
 
-| [01 / Smart Room](https://imanand007.github.io/Anand-Portfolio/#room) | [02 / Photographs](https://imanand007.github.io/Anand-Portfolio/#photos) |
+| [01 / Smart Room](https://imanand007.github.io/Anand-Portfolio/#room) | [02 / Media](https://imanand007.github.io/Anand-Portfolio/#photos) |
 | --- | --- |
 | ![Interactive Smart Room](photos/previews/room.webp) | ![Photographs in the portfolio menu](.github/photographs.jpg) |
-| Aim the lamp at the gold sensor to turn off the lights; hold it still for two seconds to stop the fan. Select Expand to rotate the ESP32 model. | Open Menu and point to Photographs. On a phone, open the menu, then swipe through the prints or select the center photo to enlarge it. |
+| Aim the lamp at the gold sensor to turn off the lights; hold it still for two seconds to stop the fan. Select Expand to rotate the ESP32 model. | Open Media to [watch Recap – Photos](https://imanand007.github.io/Anand-Portfolio/#reel) and browse the photo gallery. |
 
 ## Projects
 

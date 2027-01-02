@@ -223,7 +223,7 @@ export function planAll() {
 export function late() {
     let n = 0;
     app().save(d => { n = runLate(d, localDate(), minuteNow()); });
-    toast(n ? `${plural(n, 'task')} moved back` : 'Nothing with a set time is left to move.', n ? app().undo : undefined);
+    toast(n ? `${plural(n, 'task')} moved back` : 'No tasks could be moved back today.', n ? app().undo : undefined);
 }
 function timeline(date) {
     const d = data(), items = itemsOn(date), now = minuteNow(), timed = items.filter(i => i.start !== null).sort((a, b) => a.start - b.start), loose = items.filter(i => i.start === null && !i.done);

@@ -33,14 +33,22 @@ export function planDay(d, date, from) {
 export function runLate(d, date, now, by = 30) {
     const left = d.tasks.filter(t => t.date === date && !t.done && t.time && minutesAt(t.time) + t.minutes > now).sort((a, b) => a.time.localeCompare(b.time));
     const busy = busyOn(d, date, left.map(t => t.id));
+    const moves = left.map(t => {
+        const start = minutesAt(t.time);
+        const at = freeSlot(busy, t.minutes, start + by) ?? start;
+        busy.push({ start: at, end: at + t.minutes });
+        return { t, start, at };
+    });
+    // A task that stays put can block an earlier move, all the way back through a chain.
+    const kept = [];
     let moved = 0;
-    for (const t of left) {
-        const at = freeSlot(busy, t.minutes, minutesAt(t.time) + by);
-        if (at !== null) {
-            t.time = time(at);
-            moved++;
+    for (const { t, start, at } of moves.reverse()) {
+        if (at === start || kept.some(b => b.start < at + t.minutes && b.end > at)) {
+            kept.push({ start, end: start + t.minutes });
+            continue;
         }
-        busy.push({ start: minutesAt(t.time), end: minutesAt(t.time) + t.minutes });
+        t.time = time(at);
+        moved++;
     }
     return moved;
 }

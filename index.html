@@ -105,7 +105,7 @@ section{position:relative}
 /* nav */
 .nav{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;height:var(--bar);padding:0 var(--g)}
 .nav:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);border-bottom:1px solid var(--line);opacity:0;transition:opacity .3s}
-.nav:before{opacity:.86;backdrop-filter:blur(16px)}
+.nav:before{opacity:.86}
 @media(max-width:740px),(pointer:coarse){
  .nav:before,.nav.solid:before{opacity:1;backdrop-filter:none}
 }
@@ -237,8 +237,8 @@ html:has(dialog[open]){overflow:hidden}
 
 /* Pin the collage while it shrinks into the Projects reveal. */
 .hero{--stage-height:max(100svh,480px);height:var(--stage-height)}
-.js.move .hero{height:calc(var(--stage-height) + clamp(200px,45svh,420px))}
-@media(max-width:690px){.js.move .hero{height:calc(var(--stage-height) + clamp(120px,28svh,260px))}}
+.js.move .hero{height:calc(var(--stage-height) + clamp(260px,60svh,560px))}
+@media(max-width:690px){.js.move .hero{height:calc(var(--stage-height) + clamp(180px,45svh,390px))}}
 .stage{position:sticky;top:0;height:var(--stage-height);overflow:hidden;background:var(--bg)}
 .js.move .stage{z-index:3;background:transparent;pointer-events:none}
 .js.move .front:not([inert]){pointer-events:auto}
@@ -246,6 +246,7 @@ html:has(dialog[open]){overflow:hidden}
 .project-board{display:none}
 .js.move .project-board{
  display:block;position:absolute;inset:var(--bar) 0 0;opacity:0;pointer-events:none;
+ will-change:opacity;
  background:radial-gradient(ellipse at center,#0064bc55,transparent 73%),
  radial-gradient(#36b6ff22 1px,transparent 1px) center / 20px 20px;
 }
@@ -253,8 +254,7 @@ html:has(dialog[open]){overflow:hidden}
 .board-traces path,.trace-pads circle{vector-effect:non-scaling-stroke}
 .trace-route,.trace-pads{stroke:#36b6ff90;stroke-width:2}
 .trace-pads{fill:#123659}
-.trace-signal{stroke:#ccefff;stroke-width:2.5;stroke-dasharray:24 360;stroke-dashoffset:var(--signal,0);stroke-linecap:round}
-@media(max-width:690px){.trace-signal{stroke-dashoffset:192}}
+.trace-signal{stroke:#ccefff;stroke-width:2.5;stroke-dasharray:24 360;stroke-dashoffset:192;stroke-linecap:round}
 .board-core{
  position:absolute;left:50%;top:50%;translate:-50% -50%;
  width:clamp(66px,16%,320px);height:clamp(56px,17%,170px);
@@ -262,12 +262,6 @@ html:has(dialog[open]){overflow:hidden}
  box-shadow:0 0 26px #39ceff66,0 0 100px #0672ff66,inset 0 0 0 5px #114573;
 }
 .board-core::before,.board-core::after{content:"";position:absolute;z-index:-1}
-/* Clear the area underneath the incoming frame, including its translucent cards. */
-.project-board.arrived{
- mask-image:linear-gradient(90deg,#000 10%,transparent 19% 81%,#000 90%),
- linear-gradient(#000 12%,transparent 28%);
-}
-.project-board.arrived .board-core{visibility:hidden}
 .board-core::before{inset:-11px 10%;--pins:repeating-linear-gradient(90deg,var(--accent) 0 6%,transparent 6% 10%);background:var(--pins) top/100% 9px no-repeat,var(--pins) bottom/100% 9px no-repeat}
 .board-core::after{inset:10% -11px;--pins:repeating-linear-gradient(var(--accent) 0 10%,transparent 10% 20%);background:var(--pins) left/9px 100% no-repeat,var(--pins) right/9px 100% no-repeat}
 .board-sticker{
@@ -283,7 +277,6 @@ html:has(dialog[open]){overflow:hidden}
 .board-light{stroke:#fffaf4}
 .board-line{stroke:var(--accent)}
 @media (max-aspect-ratio:1/1){
- .project-board.arrived{mask-image:linear-gradient(#000 15%,transparent 26%)}
  .board-sticker{width:min(26vw,17svh)}
  .board-sound,.board-play{left:19%}
  .board-camera,.board-pc{left:81%}
@@ -870,6 +863,7 @@ footer>.deva::after{
 .community-work .t{margin:0;max-width:58ch}
 @media(max-width:600px){.community-work{grid-template-columns:1fr}}
 .work[data-entering] .work-content:not(:focus-within){pointer-events:none}
+.js.move .work[data-turning] .work-content{will-change:transform,opacity}
 .work[data-zooming] .project-track:not(:focus-within){pointer-events:none}
 .js.move .work-content:not(:focus-within){
  transform-origin:50% 0;
@@ -1386,5 +1380,5 @@ footer>.deva::after{
 </main>
 <footer><span class="deva" lang="hi">आनन्द</span><div><a href="trial.html">Phone &amp; tablet trial</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></footer>
 <dialog id="view" aria-label="Image viewer"><img alt=""><p><span></span> <a target="_blank" rel="noopener noreferrer">See the post</a></p><button id="vx" type="button" autofocus aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><button id="vp" type="button" aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 7 7 7"/></svg></button><button id="vn" type="button" aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></dialog>
-<script src="site.js?v=26b02fbb6f5d" defer></script>
+<script src="site.js?v=687bb29bb964" defer></script>
 </body></html>

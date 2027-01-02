@@ -90,6 +90,9 @@ section{position:relative}
  border:1px solid var(--intro-line);border-radius:16px;box-shadow:0 0 0 10vmax var(--intro-matte);
 }
 .loading :is(.stage,.nav),.loading .pre::before{scale:var(--intro-start);transform-origin:50% 50svh}
+/* Paint the Projects artwork beneath the opening cover before the first swipe. */
+.loading.move :is(.project-board,.work-content,.project-seam,.project-slope){animation:prime-projects 480ms linear}
+@keyframes prime-projects{from{opacity:.02}to{opacity:.005}}
 .revealing .pre::after{animation:intro-vanish var(--intro-fade) ease-out both}
 .opening :is(.stage,.nav){animation:intro-zoom var(--intro-grow) var(--e) var(--intro-hold) both}
 .opening .pre::before{
@@ -864,6 +867,8 @@ footer>.deva::after{
 @media(max-width:600px){.community-work{grid-template-columns:1fr}}
 .work[data-entering] .work-content:not(:focus-within){pointer-events:none}
 .js.move .work[data-turning] .work-content{will-change:transform,opacity}
+/* Fade the seam and gradient independently while the cards turn. */
+.js.move .work[data-turning] :is(.project-slope,.project-seam){will-change:opacity}
 .work[data-zooming] .project-track:not(:focus-within){pointer-events:none}
 .js.move .work-content:not(:focus-within){
  transform-origin:50% 0;
